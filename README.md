@@ -1,0 +1,48 @@
+# Family Trivia
+
+Trivia games and spaced-repetition flashcards for the family, built on one shared question bank.
+It's an installable web app (PWA) that runs on Cloudflare Pages, with a D1 database for sync.
+
+## How it works
+
+- **The app** (`public/`) is plain HTML, CSS and JavaScript, with no build step. It keeps all data on the device in IndexedDB, so it works offline. A service worker caches the app itself.
+- **Sync** (`public/store.js`): changes go into an outbox and are sent to `/api/sync` when online. Other devices' changes are pulled by timestamp. Each record is last-write-wins.
+- **The API** (`functions/api/`) runs as Cloudflare Pages Functions. A single `records` table stores JSON by kind (`questions`, `players`, `cards`, `games`). The table is created automatically on the first request.
+- **Sign-in** is a shared family passphrase, stored in the `FAMILY_PASSPHRASE` secret. Each device asks for it once.
+- **Starter deck**: if the database has never held questions, the first device to sync loads `public/starter.json` (100 questions).
+
+## Data model
+
+| Kind | Id | Fields |
+| --- | --- | --- |
+| questions | random or `s001`… | `q`, `type` (`mc`, `tf`, `short`), `a`, `wrong[]`, `cat`, `diff` (1 to 3), `tags[]`, `note`, `at` |
+| players | random | `name`, `color`, `at` |
+| cards | `<playerId>~<questionId>` | `pid`, `qid`, `e` (ease), `i` (interval in days), `d` (due time in ms), `r` (reps), `l` (lapses) |
+| games | random | `at`, `cat`, `diff`, `players[]` {`id`, `name`, `score`, `right`, `total`} |
+
+## Deploy (Cloudflare dashboard, one time)
+
+1. **D1 database:** go to Workers & Pages, then D1, then Create, and name it `family-trivia`.
+2. **Pages project:** go to Workers & Pages, then Create, then Pages, then Connect to Git, and pick this repo. Set the framework preset to None, leave the build command empty, and set the build output directory to `public`.
+3. **Settings, then Bindings:** add a D1 database binding with the variable name `DB` pointing to `family-trivia`.
+4. **Settings, then Variables and secrets:** add `FAMILY_PASSPHRASE` as a secret. Use a long phrase that's easy to remember.
+5. Redeploy from the Deployments tab, then open the site and enter the passphrase.
+6. (Optional) **Custom domains:** add `trivia.<your domain>`.
+
+After that, every push to `main` deploys automatically.
+
+## Install on phones
+
+- **iPhone or iPad:** open the site in Safari, tap Share, then Add to Home Screen.
+- **Android:** open it in Chrome, then use the menu and tap Install app.
+
+## Local development
+
+```
+npm install
+npm run dev   # http://localhost:8788, passphrase: dev-passphrase
+```
+
+## Backups
+
+On the Players tab, Download a backup saves everything as JSON. You can also export from D1 in the Cloudflare dashboard.
