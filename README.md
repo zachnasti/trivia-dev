@@ -11,11 +11,23 @@ It's an installable web app (PWA) that runs on Cloudflare Pages, with a D1 datab
 - **Sign-in** is a shared family passphrase, stored in the `FAMILY_PASSPHRASE` secret. Each device asks for it once.
 - **Starter deck**: if the database has never held questions, the first device to sync loads `public/starter.json` (100 questions).
 
+## Voice mode
+
+In both the game and flashcard setup screens, you can pick **Voice, hands-free**. `public/voice.js` handles it entirely in the browser:
+
+- **Reading aloud** uses the browser's `speechSynthesis`. It works on iPhone, iPad, Android and desktop browsers.
+- **Listening** uses the browser's `SpeechRecognition`. It's available in Safari (iOS 14.5 and later) and in Chrome or Edge. Firefox doesn't support it. When it's unavailable, questions are still read aloud and players tap their answers. The browser's speech service may send audio to Apple or Google for recognition.
+- **Matching** ignores case, accents, punctuation, "the/a/an" and filler words. It turns spoken numbers into digits ("nineteen sixty nine" becomes 1969, "three point one four" becomes 3.14) and allows small mispronunciations. Multiple choice also accepts "A", "B", "option C" or "the first one". True/false accepts yes and no. Each question has an optional **Also accept** list for other valid answers.
+- **Commands:** "repeat", "skip" and "pause". In flashcards, after the answer you say "again", "hard", "good" or "easy". If you stay silent, it picks Good for a right answer and Again for a wrong one.
+- If the app mishears a right answer, tap **Count it as right**.
+
+To test matching, run `node test/voice.test.cjs`.
+
 ## Data model
 
 | Kind | Id | Fields |
 | --- | --- | --- |
-| questions | random or `s001`… | `q`, `type` (`mc`, `tf`, `short`), `a`, `wrong[]`, `cat`, `diff` (1 to 3), `tags[]`, `note`, `at` |
+| questions | random or `s001`… | `q`, `type` (`mc`, `tf`, `short`), `a`, `wrong[]`, `alt[]` (also accept), `cat`, `diff` (1 to 3), `tags[]`, `note`, `at` |
 | players | random | `name`, `color`, `at` |
 | cards | `<playerId>~<questionId>` | `pid`, `qid`, `e` (ease), `i` (interval in days), `d` (due time in ms), `r` (reps), `l` (lapses) |
 | games | random | `at`, `cat`, `diff`, `players[]` {`id`, `name`, `score`, `right`, `total`} |
