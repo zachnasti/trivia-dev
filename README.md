@@ -47,7 +47,8 @@ How it works: `functions/api/room/[[path]].js` stores each room's state and even
 3. **Settings, then Bindings:** add a D1 database binding with the variable name `DB` pointing to `family-trivia`.
 4. **Settings, then Variables and secrets:** add `FAMILY_PASSPHRASE` as a secret. Use a long phrase that's easy to remember.
 5. Redeploy from the Deployments tab, then open the site and enter the passphrase.
-6. (Optional) **Custom domains:** add `trivia.<your domain>`.
+6. **Custom domains:** in the Pages project, add `virtue.nalaspace.com`. Because nalaspace.com's DNS is on the same Cloudflare account, the CNAME record and certificate are created for you (allow a few minutes).
+7. (Optional) Link to `https://virtue.nalaspace.com` from the nalaspace.com family site.
 
 After that, every push to `main` deploys automatically.
 
