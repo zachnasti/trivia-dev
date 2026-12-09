@@ -36,7 +36,7 @@ function home(){
   const recent=S.games.slice(0,6).map(g=>{const ps=(g.players||[]).slice().sort((a,b)=>b.score-a.score);
     return `<div class="item"><div><b>${esc(ps[0]?.name||'Game')}</b> won${ps.length>1?` against ${ps.slice(1).map(p=>esc(p.name)).join(', ')}`:''}<div class="mut small">${esc(g.cat||'All categories')} · ${new Date(g.at).toLocaleDateString()}</div></div><b>${esc(ps[0]?.score??0)} pts</b></div>`}).join('');
   const due=S.players.map(p=>{const d=deckStats(p.id);return `<div class="item"><div>${pName(p)}<div class="mut small">${d.learned} cards learned</div></div><a class="btn" href="#flashcards" data-act="drillfor" data-id="${esc(p.id)}">${d.due?d.due+' due':'Practice'}</a></div>`}).join('');
-  main.innerHTML=`<section class="band blue"><div class="wrap hero"><div><h1>Family Trivia</h1>
+  main.innerHTML=`<section class="band blue"><div class="wrap hero"><div><h1>zTrivia</h1>
   <p>${n} questions in ${c} ${c===1?'category':'categories'}. Play a game together, or practice on your own with flashcards that come back just before you forget them.</p>
   <div class="row"><a class="btn big sun" href="#play">Start a game</a><a class="btn big ghost" href="#flashcards">Practice flashcards</a></div></div>
   <div class="stack" aria-hidden="true"><div class="qc"></div><div class="qc"></div><div class="qc">${s?`<div class="meta"><span class="tag">${esc(s.cat)}</span><span class="tag dots">${dots(s.diff)}</span></div><h2>${esc(s.q)}</h2>`:'<h2>Add your first question to get started</h2>'}</div></div></div></section>
@@ -333,7 +333,7 @@ function tvRender(){const T=S.T;
   const u=T.set,seated=tvSeated(T);
   if(T.phase==='lobby'){main.innerHTML=`<section class="band blue tvband"><div class="tvlobby"><div>
     <p class="tvlabel">Join code</p><p class="tvcode">${esc(T.code)}</p>
-    <p class="tvhelp">On each phone, open Family Trivia, tap <b>Play</b>, then <b>Join a TV game</b> and enter this code.</p>
+    <p class="tvhelp">On each phone, open zTrivia, tap <b>Play</b>, then <b>Join a TV game</b> and enter this code.</p>
     <div class="score" style="margin-top:14px">${seated.map(p=>`<span>${pName(p)}</span>`).join('')||'<span>Waiting for phones to join…</span>'}</div></div>
     <div class="panel form tvset"><label class="f">Category${catSel('tcat',u.cat)}</label>
     <div><h3>Difficulty</h3><div class="row">${seg('tdiff',[0,1,2,3],u.diff,DIFF)}</div></div>
@@ -469,7 +469,7 @@ function derive(){const M=Store.mem;
   if(S.D)p[S.D.pid]={...(p[S.D.pid]||{}),...S.D.cards};S.prog=p;
   S.games=[...M.games].map(([id,x])=>({...x,id})).sort((a,b)=>b.at-a.at).slice(0,200)}
 function showSync(st){const el=$('#sync');el.textContent=st.text+(st.pending&&st.state!=='syncing'?` · ${st.pending} waiting`:'');el.className='sync '+(st.state==='offline'?'off':st.state==='error'||st.state==='login'?'err':'')}
-function loginView(msg){document.body.innerHTML=`<div class="login"><form class="panel form" id="login"><h1 style="color:var(--ink)">Family Trivia</h1>
+function loginView(msg){document.body.innerHTML=`<div class="login"><form class="panel form" id="login"><h1 style="color:var(--ink)">zTrivia</h1>
   <p class="mut" style="margin:0">Enter the family passphrase to join. You only need to do this once on each device.</p>
   <label class="f">Family passphrase<input name="p" type="password" autocomplete="current-password" required autofocus></label>
   <p id="lerr" class="small" style="color:var(--bad);margin:0">${esc(msg||'')}</p><button class="btn big pink">Join</button></form></div>`;

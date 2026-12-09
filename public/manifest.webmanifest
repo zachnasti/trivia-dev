@@ -1,6 +1,6 @@
 {
-  "name": "Family Trivia",
-  "short_name": "Trivia",
+  "name": "zTrivia",
+  "short_name": "zTrivia",
   "description": "Family trivia games and flashcards from one shared question bank.",
   "start_url": "/",
   "scope": "/",

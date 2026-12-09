@@ -1,4 +1,4 @@
-# Family Trivia
+# zTrivia
 
 Trivia games and spaced-repetition flashcards for the family, built on one shared question bank.
 It's an installable web app (PWA) that runs on Cloudflare Pages, with a D1 database for sync.

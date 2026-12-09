@@ -1,4 +1,4 @@
-/* Family Trivia styles: cobalt game-show field, sunflower question cards, pink accent. */
+/* zTrivia styles: cobalt game-show field, sunflower question cards, pink accent. */
 :root{color-scheme:light dark;--bg:#f3f5ff;--ink:#141a33;--mut:#566086;--card:#fff;--line:#dbe0f5;--blue:#2348d8;--blue2:#1b39b3;--sun:#ffc93c;--sun2:#f2b000;--pink:#ff4f81;--ok:#17924d;--bad:#dc3049;--okbg:#e3f6ea;--badbg:#fde6ea}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1430;--ink:#eef1ff;--mut:#a9b2d8;--card:#182148;--line:#2b3668;--blue:#2a4ad6;--blue2:#1d3299;--okbg:#123a26;--badbg:#4a1a24}}
 *{box-sizing:border-box;min-width:0}
