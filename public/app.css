@@ -103,3 +103,32 @@ code{font-size:14px;overflow-wrap:anywhere}
 .vs .btn{min-height:40px;padding:6px 12px;font-size:14px}
 @keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
 @media(prefers-reduced-motion:reduce){.vs.on i{animation:none}}
+/* TV mode */
+.tvlobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;max-width:1200px;margin:0 auto}
+.tvhelp{color:#e3e8ff;font-size:clamp(16px,1.8vw,22px);margin:8px 0 0}
+.tvset{gap:10px}.tvset h3{font-size:16px;margin-bottom:6px}
+.tvlabel{margin:0;font-size:20px;font-weight:800;color:#e3e8ff}
+.tvcode{margin:0;font-size:clamp(64px,10vw,140px);font-weight:900;letter-spacing:.12em;line-height:1;color:var(--sun)}
+.tvq h2{font-size:clamp(30px,4vw,56px)}
+.tvchoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tvchoices .choice{font-size:clamp(20px,2.4vw,30px);cursor:default}
+.tvturn{font-size:clamp(22px,2.4vw,32px)}
+.tvscore>span{font-size:18px;padding:8px 14px}
+.tvfb,.tvwait{font-size:clamp(18px,2vw,26px)}
+.tvlist .item{font-size:22px}
+.tvh{font-size:clamp(44px,6vw,80px)}
+@media(max-width:720px){.tvlobby{grid-template-columns:1fr}.tvchoices{grid-template-columns:1fr}}
+.is-tv :focus-visible,.is-tv :focus{outline:5px solid var(--pink);outline-offset:3px}
+.is-tv .btn,.is-tv .chip{min-height:56px;font-size:20px}
+
+.tvmode .top{display:none}
+.tvmode .band{padding:clamp(14px,2.5vw,32px) 4vw}
+.tvmode main{padding-bottom:0}
+.tvmode .tvband{min-height:100vh;display:grid;align-items:center}
+.tvgame .qc{padding:clamp(16px,2vw,28px)}
+.tvgame .choices{margin-top:12px;gap:10px}
+.tvgame .choice{min-height:48px;padding:8px 16px}
+.tvgame .turn{margin:4px 0 10px}
+.tvgame .score{margin-bottom:6px}
+.tvset,.tvlobby .score>span{color:var(--ink)}
+.tvgame .tvq h2{font-size:clamp(26px,3.4vw,52px)}

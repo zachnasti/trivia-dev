@@ -52,7 +52,8 @@ const addPlayerForm=`<form class="row" data-form="addp" style="margin-top:12px">
 function play(){
   if(S.G)return game();
   const u=S.setup,pool=poolFor(u.cat,u.diff).length;
-  main.innerHTML=`<section class="band blue"><div class="narrow"><h1>New game</h1><p style="color:#e3e8ff">Pass the device around. Each player gets their own questions, and harder ones score more.</p></div></section>
+  main.innerHTML=`<section class="band blue"><div class="narrow"><h1>New game</h1><p style="color:#e3e8ff">Pass the device around. Each player gets their own questions, and harder ones score more.</p>
+  <div class="row"><a class="btn ghost" href="#tv">Play on a TV</a><a class="btn ghost" href="#join">Join a TV game</a></div></div></section>
   <section class="band"><div class="narrow form panel">
   <div><h3>Who's playing?</h3><div class="row" style="margin-top:10px">${playerChips(u.pids,true)||'<span class="mut">No players yet.</span>'}</div>${addPlayerForm}</div>
   <div class="fg"><label class="f">Category${catSel('gcat',u.cat)}</label></div>
@@ -123,10 +124,7 @@ function game(){const G=S.G;if(G.phase==='end')return results();
 function answer(ok){const G=S.G,q=G.qs[G.i],P=G.players[G.i%G.players.length];
   G.right=ok;P.total++;if(ok){P.right++;P.score+=q.diff}else P.missed.push(q.id);G.phase='done';game()}
 
-function endGame(){const G=S.G;G.phase='end';results();
-  if(!G.players.some(p=>p.total))return;
-  W('games',uid(),{at:Date.now(),cat:G.cat||'',diff:G.diff,players:G.players.map(p=>({id:p.id,name:p.name,score:p.score,right:p.right,total:p.total}))});
-  for(const p of G.players)for(const id of p.missed){const c=(S.prog[p.id]||{})[id];saveCard(p.id,id,c?{...c,d:Math.min(c.d,Date.now())}:{e:2.5,i:0,d:Date.now(),r:0,l:0})}}
+function endGame(){const G=S.G;G.phase='end';results();saveGame(G.players,G.cat,G.diff)}
 
 function results(){cancelVoice();const G=S.G,ps=G.players.slice().sort((a,b)=>b.score-a.score),top=ps[0],tie=ps.filter(p=>p.score===top.score).length>1;
   main.innerHTML=`<section class="band blue"><div class="narrow"><h1>${tie?"It's a tie!":esc(top.name)+' wins!'}</h1><p style="color:#e3e8ff">${G.players.some(p=>p.missed.length)?'Missed questions have been added to each player\'s flashcards.':'A perfect game. Nothing to review.'}</p></div></section>
@@ -240,12 +238,12 @@ function players(){
   <div class="row"><button class="btn" data-act="syncnow">Sync now</button><button class="btn" data-act="export">Download a backup</button><button class="btn danger" data-act="forget">Sign out this device</button></div></div></div></section>`}
 
 /* ---------- routing & events ---------- */
-const VIEWS={home,play,flashcards:drill,questions:bank,players};
-function route(){cancelVoice();const v=location.hash.slice(1);S.view=VIEWS[v]?v:'home';
+const VIEWS={home,play,flashcards:drill,questions:bank,players,tv,join};
+function route(){cancelVoice();document.body.classList.remove('tvmode');const v=location.hash.slice(1);S.view=VIEWS[v]?v:'home';
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+S.view));
   render();window.scrollTo(0,0)}
 function render(){VIEWS[S.view]()}
-function refresh(){if(!S.ready)return;if(S.view==='questions')return bankList();if((S.view==='play'&&S.G)||(S.view==='flashcards'&&S.D))return;render()}
+function refresh(){if(!S.ready)return;if(S.view==='tv'&&S.T&&S.T.phase!=='lobby')return;if(S.view==='join'&&S.R&&S.R.state)return;if(S.view==='questions')return bankList();if((S.view==='play'&&S.G)||(S.view==='flashcards'&&S.D))return;render()}
 addEventListener('hashchange',route);
 
 function addPlayer(f){const name=f.name.value.trim();if(!name)return;
@@ -255,13 +253,14 @@ function addPlayer(f){const name=f.name.value.trim();if(!name)return;
 
 document.addEventListener('submit',async e=>{const f=e.target;e.preventDefault();const k=f.dataset.form;
   if(k==='addp')return addPlayer(f);
+  if(k==='join')return joinRoom(f.code.value,S.jpid||ls.get('me')||'');
   if(k==='q'){const q=readQ(f);if(typeof q==='string'){$('#ferr').textContent=q;return}q.at=Date.now();W('questions',f.dataset.id||uid(),q);modal.innerHTML=''}
   if(k==='imp'){const qs=rowsToQs(parseRows(f.t.value)),out=$('#ferr');if(!qs.length){out.textContent='No questions found. Check that each row has a question and an answer.';return}
     const now=Date.now();qs.forEach((q,i)=>W('questions',uid()+i,{...q,at:now+i}));
     out.textContent=`Imported ${qs.length} questions.`;f.t.value=''}});
 
 document.addEventListener('change',e=>{const t=e.target;
-  if(t.id==='gcat'){S.setup.cat=t.value;play()}if(t.id==='dcat'){S.dset.cat=t.value;drill()}
+  if(t.id==='gcat'){S.setup.cat=t.value;play()}if(t.id==='tcat'&&S.T){S.T.set.cat=t.value;tv()}if(t.id==='dcat'){S.dset.cat=t.value;drill()}
   if(t.id==='bcat'){S.bank.cat=t.value;S.bank.n=60;bankList()}if(t.id==='btype'){S.bank.type=t.value;S.bank.n=60;bankList()}});
 document.addEventListener('input',e=>{if(e.target.id==='bq'){S.bank.q=e.target.value;S.bank.n=60;bankList()}});
 
@@ -270,6 +269,20 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'tp':u.pids=u.pids.includes(id)?u.pids.filter(x=>x!==id):[...u.pids,id];play();break;
   case 'gdiff':u.diff=+v;play();break;case 'grounds':u.rounds=+v;play();break;
   case 'gstart':startGame();break;
+  case 'tvopen':tvOpen();break;
+  case 'tdiff':S.T.set.diff=+v;tv();break;case 'trounds':S.T.set.rounds=+v;tv();break;case 'tread':S.T.set.read=v;tv();break;
+  case 'tvstart':tvStart();break;case 'tvnext':S.T.paused=false;tvNext();break;case 'tvoverride':tvOverride();break;
+  case 'tvrepeat':cancelVoice();tvAsk(true);break;case 'tvskip':cancelVoice();tvJudge(false,'');break;
+  case 'tvpause':{const T=S.T;T.paused=!T.paused;if(T.paused){cancelVoice();tvPublish()}else if(T.phase==='done')tvNext();else tvAsk(true);break}
+  case 'tvend':cancelVoice();tvEnd();break;
+  case 'tvagain':S.T.phase='lobby';S.T.qs=[];S.T.players=[];tvPublish();break;
+  case 'tvclose':{const T=S.T;cancelVoice();clearTimeout(T&&T.timer);S.T=null;tv();document.body.classList.remove('tvmode');break}
+  case 'jp':S.jcode=document.querySelector('[data-form=join] [name=code]')?.value||'';S.jpid=id;join();break;
+  case 'jstart':sendEv({t:'start'});break;case 'jnext':sendEv({t:'next'});break;case 'joverride':sendEv({t:'override'});break;
+  case 'jpick':sendEv({t:'answer',i:S.R.state.i,pid:S.R.pid,choice:+v});b.classList.add('ok');break;
+  case 'jself':sendEv({t:'answer',i:S.R.state.i,pid:S.R.pid,selfJudge:v==='1'});break;
+  case 'jlisten':{cancelVoice();const st=S.R.state;S.R.heardKey=st.i+':'+st.retry;phoneTurn({...st,say:null});break}
+  case 'jleave':{const R=S.R;if(R){sendEv({t:'leave'});clearTimeout(R.timer)}cancelVoice();S.R=null;join();break}
   case 'gvoice':u.voice=v==='1';ls.set('voice',v);play();break;
   case 'dvoice':S.dset.voice=v==='1';ls.set('dvoice',v);drill();break;
   case 'vpause':{const X=S.G&&S.view==='play'?S.G:S.D;if(!X)break;X.paused=!X.paused;cancelVoice();if(S.view==='play')game();else session();break}
@@ -299,6 +312,153 @@ document.addEventListener('keydown',e=>{if(S.view!=='flashcards'||!S.D||modal.in
   if(e.key===' '||e.key==='Enter'){e.preventDefault();doFlip()}
   else if(S.D.flip&&'1234'.includes(e.key)&&e.key.length===1)rate(+e.key-1)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.innerHTML)modal.innerHTML=''});
+
+/* ---------- TV mode: the TV shows and reads the game, phones are the microphones ---------- */
+function saveGame(players,cat,diff){if(!players.some(p=>p.total))return;
+  W('games',uid(),{at:Date.now(),cat:cat||'',diff,players:players.map(p=>({id:p.id,name:p.name,score:p.score,right:p.right,total:p.total}))});
+  for(const p of players)for(const id of p.missed){const c=(S.prog[p.id]||{})[id];saveCard(p.id,id,c?{...c,d:Math.min(c.d,Date.now())}:{e:2.5,i:0,d:Date.now(),r:0,l:0})}}
+async function rapi(method,path,body){const r=await fetch('/api/room'+path,{method,cache:'no-store',headers:{authorization:'Bearer '+(ls.get('ft-passphrase')||''),...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Error '+r.status),{status:r.status});return j}
+const DEV=ls.get('ft-dev')||(()=>{const d=uid();ls.set('ft-dev',d);return d})();
+const IS_TV=/AFT|AFTM|AFTS|Silk\/.*TV|SMART-TV|SmartTV|BRAVIA|Android TV|GoogleTV|CrKey|Tizen|Web0S/i.test(navigator.userAgent);
+const tvPrompt=(T,q,P)=>`${T.players.length>1?P.name+', ':''}question ${T.i+1}. ${q.cat}. ${q.q}${q.type==='mc'?' '+q.opts.map((o,k)=>`${'ABCD'[k]}: ${o}.`).join(' '):q.type==='tf'?' True or false?':''}`;
+
+/* ----- TV (host) ----- */
+function tv(){const a=document.activeElement,fk=a&&a.dataset&&a.dataset.act?`[data-act="${a.dataset.act}"]${a.dataset.v!=null?`[data-v="${a.dataset.v}"]`:''}`:null;document.body.classList.toggle('tvmode',!!S.T&&S.view==='tv');tvRender();const t=fk&&document.querySelector(fk);if(t)t.focus({preventScroll:true});else if(IS_TV)document.querySelector('main .btn.pink:not([disabled]),main .btn.sun:not([disabled])')?.focus({preventScroll:true})}
+function tvRender(){const T=S.T;
+  if(!T){main.innerHTML=`<section class="band blue tvband"><div class="wrap"><h1>Play on the TV</h1>
+    <p style="color:#e3e8ff;max-width:40em">The TV shows each question and reads it aloud. Each player answers into their own phone. Open this on the TV, then join from your phones.</p>
+    <div class="row"><button class="btn big sun" data-act="tvopen">Open a TV game</button></div>
+    <p style="color:#e3e8ff" class="small">Using a remote? Move with the arrow keys and press Select.</p></div></section>`;return}
+  const u=T.set,seated=tvSeated(T);
+  if(T.phase==='lobby'){main.innerHTML=`<section class="band blue tvband"><div class="tvlobby"><div>
+    <p class="tvlabel">Join code</p><p class="tvcode">${esc(T.code)}</p>
+    <p class="tvhelp">On each phone, open Family Trivia, tap <b>Play</b>, then <b>Join a TV game</b> and enter this code.</p>
+    <div class="score" style="margin-top:14px">${seated.map(p=>`<span>${pName(p)}</span>`).join('')||'<span>Waiting for phones to join…</span>'}</div></div>
+    <div class="panel form tvset"><label class="f">Category${catSel('tcat',u.cat)}</label>
+    <div><h3>Difficulty</h3><div class="row">${seg('tdiff',[0,1,2,3],u.diff,DIFF)}</div></div>
+    <div><h3>Questions each</h3><div class="row">${seg('trounds',[3,5,10],u.rounds)}</div></div>
+    <div><h3>Read aloud on</h3><div class="row">${seg('tread',['tv','phone'],u.read,['The TV','Player\'s phone'])}</div></div>
+    <div class="row"><button class="btn big pink" data-act="tvstart" ${seated.length?'':'disabled'}>${seated.length?'Start the game':'Waiting for players'}</button><button class="btn" data-act="tvclose">Close</button></div></div></div></section>`;return}
+  if(T.phase==='end'){const ps=T.players.slice().sort((a,b)=>b.score-a.score),tie=ps.length>1&&ps[0].score===ps[1].score;
+    main.innerHTML=`<section class="band blue tvband"><div class="wrap"><h1 class="tvh">${tie?"It's a tie!":esc(ps[0].name)+' wins!'}</h1></div></section>
+    <section class="band"><div class="wrap"><div class="list podium tvlist">${ps.map(p=>`<div class="item"><div>${pName(p)}<div class="mut small">${p.right} of ${p.total} right</div></div><b>${p.score} pts</b></div>`).join('')}</div>
+    <div class="row" style="margin-top:24px"><button class="btn big pink" data-act="tvagain">Play again</button><button class="btn big" data-act="tvclose">Close the game</button></div></div></section>`;return}
+  const q=T.qs[T.i],P=T.players[T.i%T.players.length],R=T.result,done=T.phase==='done';
+  main.innerHTML=`<section class="band tvgame"><div class="wrap">
+    <div class="score tvscore">${T.players.map(p=>`<span class="${p===P?'on':''}">${pName(p)} ${p.score}</span>`).join('')}<span class="mut" style="margin-left:auto">Code ${esc(T.code)}</span></div>
+    <p class="turn tvturn">Question ${T.i+1} of ${T.qs.length} · <span style="color:${esc(P.color)}">${esc(P.name)}</span>'s turn</p>
+    <article class="qc tvq"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots">${dots(q.diff)}</span></div><h2>${esc(q.q)}</h2></article>
+    ${q.opts?`<div class="choices tvchoices">${q.opts.map((o,k)=>`<div class="choice ${done?(o===q.a?'ok':k===R.pick?'no':''):''}"><b class="mut">${'ABCD'[k]}</b>&nbsp; ${esc(o)}</div>`).join('')}</div>`:''}
+    ${done?`<div class="fb ${R.ok?'ok':'no'} tvfb">${R.heard?`<p class="small" style="margin:0 0 6px">${esc(P.name)} said “${esc(R.heard)}”</p>`:''}${R.ok?`Correct! +${q.diff} for ${esc(P.name)}.`:`The answer is <b>${esc(q.a)}</b>.`}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>`
+      :`<div class="vs ${T.phase==='listen'?'on':'talk'} tvwait"><i></i><span>${T.phase==='listen'?`${esc(P.name)}, answer on your phone${T.hint?' · '+esc(T.hint):''}`:'Reading the question…'}</span></div>`}
+    <div class="row" style="margin-top:20px">${done?`<button class="btn big pink" data-act="tvnext">${T.i+1<T.qs.length?'Next question':'See the results'}</button>${!R.ok&&R.heard?'<button class="btn big" data-act="tvoverride">Count it as right</button>':''}`:`<button class="btn" data-act="tvrepeat">Read it again</button><button class="btn" data-act="tvskip">Skip</button>`}<button class="btn" data-act="tvpause">${T.paused?'Resume':'Pause'}</button><button class="btn" data-act="tvend">End game</button></div></div></section>`}
+function tvSeated(T){const seen=new Set(),out=[];for(const s of Object.values(T.seats)){const p=pById(s.pid);if(p&&!seen.has(p.id)){seen.add(p.id);out.push(p)}}return out}
+function tvState(T){const base={code:T.code,phase:T.phase,read:T.set.read,players:(T.phase==='lobby'?tvSeated(T).map(p=>({id:p.id,name:p.name,color:p.color,score:0})):T.players.map(p=>({id:p.id,name:p.name,color:p.color,score:p.score,right:p.right,total:p.total}))),seats:T.seats,say:T.say||null,hint:T.hint||'',retry:T.retry||0,paused:!!T.paused};
+  if(T.phase==='lobby'||T.phase==='end')return base;
+  const q=T.qs[T.i],P=T.players[T.i%T.players.length];
+  return{...base,i:T.i,total:T.qs.length,turn:P.id,q:{q:q.q,cat:q.cat,diff:q.diff,type:q.type,opts:q.opts},result:T.phase==='done'?{...T.result,answer:q.a,note:q.note||''}:null}}
+let tvPub=Promise.resolve();
+function tvPublish(){const T=S.T;if(!T)return;const st=tvState(T);tvPub=tvPub.then(()=>rapi('PUT','/'+T.code,{state:st})).catch(e=>note('TV game: '+e.message));if(S.view==='tv')tv()}
+async function tvOpen(){Voice.speak(' ');let r;try{r=await rapi('POST','')}catch(e){return note('Could not open a TV game: '+e.message)}
+  S.T={code:r.code,phase:'lobby',seats:{},set:{cat:'',diff:0,rounds:3,read:'tv'},lastEv:0,players:[],qs:[],i:0};tvPublish();tvPoll()}
+function tvPoll(){const T=S.T;if(!T)return;clearTimeout(T.timer);
+  T.timer=setTimeout(async()=>{if(S.T!==T)return;try{const{events}=await rapi('GET',`/${T.code}/events?after=${T.lastEv}`);for(const ev of events){T.lastEv=ev.id;tvEvent(T,ev)}}catch(e){}tvPoll()},T.phase==='listen'?600:1000)}
+function tvEvent(T,ev){
+  if(ev.t==='join'){if(pById(ev.pid))T.seats[ev.dev]={pid:ev.pid};tvPublish();return}
+  if(ev.t==='leave'){delete T.seats[ev.dev];tvPublish();return}
+  if(ev.t==='start'&&T.phase==='lobby')return tvStart();
+  if(ev.t==='next'&&T.phase==='done')return tvNext();
+  if(ev.t==='override'&&T.phase==='done')return tvOverride();
+  if(T.phase!=='listen')return;
+  const P=T.players[T.i%T.players.length];if(ev.pid!==P.id||(ev.i!=null&&ev.i!==T.i))return;
+  if(ev.cmd==='repeat')return tvAsk(true);
+  if(ev.cmd==='skip')return tvJudge(false,'');
+  if(ev.cmd==='pause'){T.paused=true;tvPublish();return}
+  const q=T.qs[T.i];
+  if(Number.isInteger(ev.choice)&&q.opts)return tvJudge(q.opts[ev.choice]===q.a,q.opts[ev.choice],ev.choice);
+  if(ev.selfJudge!=null)return tvJudge(!!ev.selfJudge,ev.selfJudge?'(said it out loud)':'');
+  const m=Voice.match(q,ev.alts||[]);
+  if(m.unclear){T.retry=(T.retry||0)+1;T.hint=ev.alts&&ev.alts.length?`heard “${ev.alts[0]}”, try again`:'didn\'t catch that, try again';if(T.set.read==='tv')Voice.speak('Sorry, try again.');tvPublish();return}
+  tvJudge(m.ok,(ev.alts||[])[0]||'',m.index)}
+function tvStart(){const T=S.T,u=T.set,players=tvSeated(T);if(!players.length)return;
+  const pool=shuffle(poolFor(u.cat,u.diff)),n=Math.min(pool.length,players.length*u.rounds),even=n-n%players.length;
+  T.qs=pool.slice(0,even||n).map(q=>({...q,opts:q.type==='mc'?shuffle([q.a,...(q.wrong||[])]):q.type==='tf'?['True','False']:null}));
+  T.players=players.map(p=>({id:p.id,name:p.name,color:p.color,score:0,right:0,total:0,missed:[]}));T.i=0;T.paused=false;tvAsk()}
+const sayTime=t=>1200+t.length*65;
+async function tvSay(T,text){if(T.set.read==='tv'){await Voice.speak(text)}else{T.say={id:uid(),text};tvPublish();await wait(sayTime(text))}}
+async function tvAsk(again){const T=S.T,tok=++VT.tok,q=T.qs[T.i],P=T.players[T.i%T.players.length],prompt=tvPrompt(T,q,P);
+  if(!again){T.retry=0;T.hint=''}T.result=null;
+  if(T.set.read==='tv'){T.phase='ask';T.say=null;tvPublish();await Voice.speak(prompt);if(!live(tok)||S.T!==T)return;T.phase='listen';T.retry=(T.retry||0)+(again?1:0);tvPublish()}
+  else{T.phase='listen';T.say={id:uid(),text:prompt,listen:true};T.retry=(T.retry||0)+(again?1:0);tvPublish()}}
+async function tvJudge(ok,heard,pick){const T=S.T,q=T.qs[T.i],P=T.players[T.i%T.players.length],tok=++VT.tok;
+  P.total++;if(ok){P.right++;P.score+=q.diff}else P.missed.push(q.id);
+  T.result={ok,heard,pick:pick??-1};T.phase='done';T.hint='';T.say=null;tvPublish();
+  await tvSay(T,(ok?'Correct! ':'')+`The answer is ${q.a}. ${q.note||''}`);if(!live(tok)||S.T!==T)return;
+  await wait(1500);if(!live(tok)||S.T!==T||T.paused||T.phase!=='done')return;tvNext()}
+function tvNext(){const T=S.T;cancelVoice();T.i++;if(T.i>=T.qs.length)return tvEnd();tvAsk()}
+function tvOverride(){const T=S.T,q=T.qs[T.i],P=T.players[T.i%T.players.length];if(T.result.ok)return;cancelVoice();
+  T.result.ok=true;P.right++;P.score+=q.diff;P.missed=P.missed.filter(x=>x!==q.id);T.paused=true;tvPublish()}
+async function tvEnd(){const T=S.T;cancelVoice();T.phase='end';T.say=null;saveGame(T.players,T.set.cat,T.set.diff);tvPublish();
+  const ps=T.players.slice().sort((a,b)=>b.score-a.score),tie=ps.length>1&&ps[0].score===ps[1].score;
+  await tvSay(T,(tie?"It's a tie! ":ps[0].name+' wins! ')+ps.map(p=>`${p.name}, ${p.score} ${p.score===1?'point':'points'}.`).join(' '))}
+
+/* ----- phone (remote) ----- */
+function join(){const R=S.R;
+  if(!R||!R.state){main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Join a TV game</h1><p style="color:#e3e8ff">Enter the code shown on the TV.</p></div></section>
+    <section class="band"><form class="narrow panel form" data-form="join"><label class="f">Join code<input name="code" maxlength="4" autocomplete="off" autocapitalize="characters" style="font-size:32px;letter-spacing:8px;text-transform:uppercase" value="${esc(R?.code||S.jcode||'')}" required></label>
+    <div><h3>Who are you?</h3><div class="row" style="margin-top:10px">${playerChips(S.jpid||ls.get('me')||'',false).replace(/data-act="dp"/g,'data-act="jp"')||'<span class="mut">Add yourself on the Players tab first.</span>'}</div></div>
+    <p id="jerr" class="small" style="color:var(--bad);margin:0"></p><button class="btn big pink">Join</button></form></section>`;return}
+  const st=R.state,me=st.players.find(p=>p.id===R.pid)||pById(R.pid)||{name:'?',color:'#999'};
+  const head=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="turn" style="margin:0">${pName(me)}</span><span class="mut">TV game ${esc(R.code)}</span></div>`;
+  const scores=`<div class="score">${st.players.map(p=>`<span class="${p.id===st.turn?'on':''}">${pName(p)} ${p.score}</span>`).join('')}</div>`;
+  let body='';
+  if(st.phase==='lobby')body=`<div class="panel"><h2>You're in!</h2><p class="mut">Waiting for everyone to join. Start when you're ready, from here or the TV.</p><div class="list">${st.players.map(p=>`<div class="item"><div>${pName(p)}</div></div>`).join('')}</div>
+    <div class="row" style="margin-top:16px"><button class="btn big pink" data-act="jstart">Start the game</button></div></div>`;
+  else if(st.phase==='end'){const ps=st.players.slice().sort((a,b)=>b.score-a.score);body=`<div class="panel"><h2>${esc(ps[0]?.name||'')} wins!</h2><div class="list podium">${ps.map(p=>`<div class="item"><div>${pName(p)}</div><b>${p.score} pts</b></div>`).join('')}</div><p class="mut">Start another round from the TV.</p></div>`}
+  else{const mine=st.turn===R.pid,q=st.q,res=st.result;
+    body=`${scores}<article class="qc"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots">${dots(q.diff)}</span><span class="tag">${st.i+1} of ${st.total}</span></div><h2>${esc(q.q)}</h2></article>`;
+    if(st.phase==='done')body+=`<div class="fb ${res.ok?'ok':'no'}">${res.ok?'Correct!':'The answer is <b>'+esc(res.answer)+'</b>.'}${res.note?`<p style="margin:8px 0 0;font-weight:600">${esc(res.note)}</p>`:''}</div>
+      <div class="row" style="margin-top:14px"><button class="btn big pink" data-act="jnext">Next question</button>${mine&&!res.ok&&res.heard?'<button class="btn" data-act="joverride">Count it as right</button>':''}</div>`;
+    else if(!mine)body+=`<div class="vs talk"><i></i><span>${esc(st.players.find(p=>p.id===st.turn)?.name||'')} is answering…</span></div>`;
+    else if(st.phase==='ask')body+=`<div class="vs talk"><i></i><span>Listen to the TV…</span></div>`;
+    else body+=`<div id="vs" class="vs"><i></i><span>Your turn!</span>${Voice.canListen?'<button class="btn small" data-act="jlisten">Speak</button>':''}</div>
+      ${q.opts?`<div class="choices">${q.opts.map((o,k)=>`<button class="choice" data-act="jpick" data-v="${k}"><b class="mut">${'ABCD'[k]}</b>&nbsp; ${esc(o)}</button>`).join('')}</div>`
+        :`<div class="row" style="margin-top:14px"><button class="btn" data-act="jself" data-v="1">I said it right</button><button class="btn" data-act="jself" data-v="0">I don't know</button></div>`}
+      ${Voice.canListen?'':'<p class="mut small">This browser can\'t listen, so tap your answer.</p>'}`}
+  main.innerHTML=`<section class="band"><div class="narrow">${head}${body}<p style="margin-top:24px"><button class="btn small" data-act="jleave">Leave the TV game</button></p></div></section>`;
+  if(st.phase==='listen'&&st.turn===R.pid&&!st.paused){const key=st.i+':'+st.retry;if(R.heardKey!==key){R.heardKey=key;phoneTurn(st)}}}
+async function phoneTurn(st){const R=S.R,tok=++VT.tok;
+  if(st.say&&st.say.listen&&st.read==='phone'&&R.said!==st.say.id){R.said=st.say.id;vstate('Reading the question…','talk');await Voice.speak(st.say.text);if(!live(tok))return}
+  if(!Voice.canListen)return;
+  vstate('Listening… say your answer','on');
+  const r=await Voice.listen(8000,t=>live(tok)&&vstate('“'+t+'”','on'));if(!live(tok))return;
+  if(['not-allowed','service-not-allowed','start-failed','audio-capture'].includes(r.error)){vstate('Tap Speak to answer','');return}
+  if(!r.alts.length){vstate('Didn\'t hear anything. Tap Speak to try again','');return}
+  vstate('“'+r.alts[0]+'”','talk');
+  const cmd=Voice.command(r.alts);sendEv(cmd?{t:'answer',i:st.i,pid:R.pid,cmd}:{t:'answer',i:st.i,pid:R.pid,alts:r.alts})}
+function sendEv(ev){const R=S.R;if(!R)return;rapi('POST',`/${R.code}/events`,{event:{...ev,dev:DEV}}).catch(e=>note('Could not reach the TV game: '+e.message))}
+function joinPoll(){const R=S.R;if(!R)return;clearTimeout(R.timer);
+  R.timer=setTimeout(async()=>{if(S.R!==R)return;try{const j=await rapi('GET',`/${R.code}?v=${R.v}`);if(j.state){R.v=j.v;const prev=R.state;R.state=j.state;
+      if(R.state.read==='phone'&&R.state.say&&!R.state.say.listen&&R.state.say.id!==R.said&&(R.state.turn===R.pid||R.state.phase==='end'&&R.state.players[0]?.id===R.pid)){R.said=R.state.say.id;Voice.speak(R.state.say.text)}
+      if(S.view==='join')join()}}
+    catch(e){if(e.status===404){S.R=null;note('That TV game has closed.');if(S.view==='join')join();return}}joinPoll()},900)}
+async function joinRoom(code,pid){code=code.trim().toUpperCase();const err=$('#jerr');
+  if(!pid){if(err)err.textContent='Pick who you are.';return}
+  try{const j=await rapi('GET','/'+code+'?v=-1');S.R={code,pid,v:j.v,state:j.state};ls.set('me',pid);Voice.speak(' ');sendEv({t:'join',pid});join();joinPoll()}
+  catch(e){if(err)err.textContent=e.status===404?'No TV game with that code.':e.message}}
+
+/* ----- remote-control friendly arrows (TVs) ----- */
+function spatialNav(e){const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;
+  if(/INPUT|TEXTAREA/.test(e.target.tagName)&&d[1]===0)return;
+  const els=[...document.querySelectorAll('button:not([disabled]),a[href],select,input')].filter(el=>el.offsetParent),cur=document.activeElement;
+  if(!els.includes(cur)){(document.querySelector('main .btn.pink:not([disabled]),main .btn.sun:not([disabled])')||document.querySelector('main button:not([disabled])')||els[0])?.focus();e.preventDefault();return}
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
+  for(const el of els){if(el===cur)continue;const b=el.getBoundingClientRect(),x=b.left+b.width/2-cx,y=b.top+b.height/2-cy,along=x*d[0]+y*d[1];if(along<=4)continue;
+    const sc=along+2*Math.abs(d[0]?y:x);if(sc<bs){bs=sc;best=el}}
+  if(best){best.focus();best.scrollIntoView({block:'nearest'});e.preventDefault()}}
+document.addEventListener('keydown',e=>{if(IS_TV||S.view==='tv')spatialNav(e)});
+if(IS_TV)document.documentElement.classList.add('is-tv');
 
 /* ---------- data, sync and sign-in ---------- */
 function derive(){const M=Store.mem;

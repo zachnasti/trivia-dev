@@ -23,6 +23,14 @@ In both the game and flashcard setup screens, you can pick **Voice, hands-free**
 
 To test matching, run `node test/voice.test.cjs`.
 
+## TV mode (TV screen, phones as microphones)
+
+1. On the TV (for example Silk on a Fire TV Stick), open the site, then go to **Play**, then **Play on a TV**, then **Open a TV game**. The TV shows a 4-letter join code. A remote works: the arrow keys move between buttons and Select presses them.
+2. Each player opens the app on their phone, goes to **Play**, then **Join a TV game**, enters the code and picks who they are.
+3. Start the game from the TV or from any phone. The TV shows each question and reads it aloud, or the current player's phone reads it if you pick "Read aloud on: Player's phone" in case the TV browser can't speak. The current player answers by speaking into their phone, or by tapping.
+
+How it works: `functions/api/room/[[path]].js` stores each room's state and events in two small D1 tables (`rooms` and `room_events`). The TV is in charge of the game. It publishes the state, and the phones check it about once a second. Phones send their answers as events, and the TV checks for those every 0.6 seconds while waiting for an answer. Rooms are deleted after a day. Results and missed questions are saved like any other game.
+
 ## Data model
 
 | Kind | Id | Fields |
