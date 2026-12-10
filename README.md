@@ -16,8 +16,8 @@ It's an installable web app (PWA) that runs on Cloudflare Pages, with a D1 datab
 In both the game and flashcard setup screens, you can pick **Voice, hands-free**. `public/voice.js` handles it entirely in the browser:
 
 - **Reading aloud** uses the browser's `speechSynthesis`. It works on iPhone, iPad, Android and desktop browsers.
-- **Listening** uses the browser's `SpeechRecognition`. It's available in Safari (iOS 14.5 and later) and in Chrome or Edge. Firefox doesn't support it. When it's unavailable, questions are still read aloud and players tap their answers. The browser's speech service may send audio to Apple or Google for recognition.
-- **Matching** ignores case, accents, punctuation, "the/a/an" and filler words. It turns spoken numbers into digits ("nineteen sixty nine" becomes 1969, "three point one four" becomes 3.14) and allows small mispronunciations. Multiple choice also accepts "A", "B", "option C" or "the first one". True/false accepts yes and no. Each question has an optional **Also accept** list for other valid answers.
+- **Listening** uses the browser's `SpeechRecognition`. It's available in Safari (iOS 14.5 and later) and in Chrome or Edge. Firefox doesn't support it. When it's unavailable, questions are still read aloud and players type their answers. The browser's speech service may send audio to Apple or Google for recognition.
+- **Matching** ignores case, accents, punctuation, "the/a/an" and filler words. It turns spoken numbers into digits ("nineteen sixty nine" becomes 1969, "three point one four" becomes 3.14) and allows small mispronunciations. Each question has an optional **Also accept** list for other valid answers.
 - **Commands:** "repeat", "skip" and "pause". In flashcards, after the answer you say "again", "hard", "good" or "easy". If you stay silent, it picks Good for a right answer and Again for a wrong one.
 - If the app mishears a right answer, tap **Count it as right**.
 
