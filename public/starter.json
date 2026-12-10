@@ -1,1 +1,1713 @@
-[{"id":"s001","q":"What gas do plants take in from the air to make food?","a":"Carbon dioxide","type":"mc","wrong":["Oxygen","Nitrogen","Helium"],"cat":"Science","diff":1,"tags":["plants"],"note":"Plants use sunlight to turn carbon dioxide and water into sugar, and they give off oxygen.","at":1796659900001},{"id":"s002","q":"Water boils at 100 degrees Celsius at sea level.","a":"True","type":"tf","wrong":[],"cat":"Science","diff":1,"tags":["water"],"note":"That's 212 degrees Fahrenheit.","at":1796659900002},{"id":"s003","q":"What is the chemical symbol for gold?","a":"Au","type":"mc","wrong":["Go","Gd","Ag"],"cat":"Science","diff":2,"tags":["elements"],"note":"Au comes from the Latin word aurum. Ag is silver.","at":1796659900003},{"id":"s004","q":"What is the hardest natural substance?","a":"Diamond","type":"mc","wrong":["Granite","Iron","Quartz"],"cat":"Science","diff":1,"tags":["rocks"],"note":"Diamond is pure carbon, the same element as pencil graphite.","at":1796659900004},{"id":"s005","q":"How many bones are in the adult human body?","a":"206","type":"mc","wrong":["106","186","256"],"cat":"Science","diff":2,"tags":["body"],"note":"Babies are born with around 300 bones, and some fuse together as they grow.","at":1796659900005},{"id":"s006","q":"What part of the cell contains DNA?","a":"Nucleus","type":"mc","wrong":["Membrane","Ribosome","Cytoplasm"],"cat":"Science","diff":2,"tags":["cells"],"note":"","at":1796659900006},{"id":"s007","q":"Sound travels faster through water than through air.","a":"True","type":"tf","wrong":[],"cat":"Science","diff":2,"tags":["sound"],"note":"Sound moves about four times faster in water than in air.","at":1796659900007},{"id":"s008","q":"What is the most common gas in Earth's atmosphere?","a":"Nitrogen","type":"mc","wrong":["Oxygen","Carbon dioxide","Argon"],"cat":"Science","diff":2,"tags":["air"],"note":"Air is about 78 percent nitrogen and 21 percent oxygen.","at":1796659900008},{"id":"s009","q":"What force keeps us on the ground?","a":"Gravity","type":"short","wrong":[],"cat":"Science","diff":1,"tags":["physics"],"note":"","at":1796659900009},{"id":"s010","q":"What is H2O better known as?","a":"Water","type":"short","wrong":[],"cat":"Science","diff":1,"tags":["elements"],"note":"Two hydrogen atoms and one oxygen atom.","at":1796659900010},{"id":"s011","q":"Which organ pumps blood around the body?","a":"Heart","type":"mc","wrong":["Lungs","Liver","Kidneys"],"cat":"Science","diff":1,"tags":["body"],"note":"An adult heart beats about 100,000 times a day.","at":1796659900011},{"id":"s012","q":"What is the speed of light, roughly, in kilometres per second?","a":"300,000","type":"mc","wrong":["3,000","30,000","3,000,000"],"cat":"Science","diff":3,"tags":["physics","light"],"note":"Light from the Sun takes about 8 minutes to reach Earth.","at":1796659900012},{"id":"s013","q":"What is the largest organ of the human body?","a":"Skin","type":"mc","wrong":["Liver","Brain","Lungs"],"cat":"Science","diff":2,"tags":["body"],"note":"","at":1796659900013},{"id":"s014","q":"What is the capital of Australia?","a":"Canberra","type":"mc","wrong":["Sydney","Melbourne","Perth"],"cat":"Geography","diff":2,"tags":["capitals"],"note":"Canberra was purpose-built as a compromise between Sydney and Melbourne.","at":1796659900014},{"id":"s015","q":"What is the longest river in South America?","a":"Amazon","type":"mc","wrong":["Orinoco","Paraná","Magdalena"],"cat":"Geography","diff":1,"tags":["rivers"],"note":"","at":1796659900015},{"id":"s016","q":"Which is the largest ocean on Earth?","a":"Pacific","type":"mc","wrong":["Atlantic","Indian","Arctic"],"cat":"Geography","diff":1,"tags":["oceans"],"note":"The Pacific covers about a third of Earth's surface.","at":1796659900016},{"id":"s017","q":"How many continents are there?","a":"7","type":"mc","wrong":["5","6","8"],"cat":"Geography","diff":1,"tags":["continents"],"note":"","at":1796659900017},{"id":"s018","q":"Mount Everest sits on the border of Nepal and which other country's region?","a":"China (Tibet)","type":"mc","wrong":["India","Bhutan","Pakistan"],"cat":"Geography","diff":2,"tags":["mountains"],"note":"Everest is about 8,849 metres tall.","at":1796659900018},{"id":"s019","q":"What is the largest country in the world by area?","a":"Russia","type":"mc","wrong":["Canada","China","United States"],"cat":"Geography","diff":1,"tags":["countries"],"note":"","at":1796659900019},{"id":"s020","q":"What is the capital of Canada?","a":"Ottawa","type":"mc","wrong":["Toronto","Vancouver","Montreal"],"cat":"Geography","diff":2,"tags":["capitals"],"note":"","at":1796659900020},{"id":"s021","q":"The Sahara is the largest hot desert in the world.","a":"True","type":"tf","wrong":[],"cat":"Geography","diff":2,"tags":["deserts"],"note":"Antarctica is the largest desert overall, because desert means very little rain or snow.","at":1796659900021},{"id":"s022","q":"Which US state is made up entirely of islands?","a":"Hawaii","type":"mc","wrong":["Alaska","Florida","Rhode Island"],"cat":"Geography","diff":1,"tags":["usa"],"note":"","at":1796659900022},{"id":"s023","q":"What is the smallest country in the world?","a":"Vatican City","type":"mc","wrong":["Monaco","San Marino","Liechtenstein"],"cat":"Geography","diff":2,"tags":["countries"],"note":"","at":1796659900023},{"id":"s024","q":"Which country has the most people?","a":"India","type":"mc","wrong":["China","United States","Indonesia"],"cat":"Geography","diff":2,"tags":["countries","people"],"note":"India passed China in 2023.","at":1796659900024},{"id":"s025","q":"What is the capital of Japan?","a":"Tokyo","type":"short","wrong":[],"cat":"Geography","diff":1,"tags":["capitals"],"note":"","at":1796659900025},{"id":"s026","q":"Which river runs through Egypt?","a":"Nile","type":"mc","wrong":["Congo","Niger","Zambezi"],"cat":"Geography","diff":1,"tags":["rivers","africa"],"note":"","at":1796659900026},{"id":"s027","q":"Who was the first President of the United States?","a":"George Washington","type":"mc","wrong":["Thomas Jefferson","Abraham Lincoln","John Adams"],"cat":"History","diff":1,"tags":["usa","presidents"],"note":"","at":1796659900027},{"id":"s028","q":"In what year did humans first land on the Moon?","a":"1969","type":"mc","wrong":["1959","1965","1972"],"cat":"History","diff":1,"tags":["space"],"note":"Neil Armstrong and Buzz Aldrin landed with Apollo 11 on July 20, 1969.","at":1796659900028},{"id":"s029","q":"Which ancient people built the pyramids at Giza?","a":"Egyptians","type":"mc","wrong":["Romans","Greeks","Mayans"],"cat":"History","diff":1,"tags":["ancient"],"note":"","at":1796659900029},{"id":"s030","q":"The Great Wall of China was built in a single dynasty.","a":"False","type":"tf","wrong":[],"cat":"History","diff":2,"tags":["ancient","china"],"note":"It was built and rebuilt over many dynasties across about 2,000 years.","at":1796659900030},{"id":"s031","q":"What ship sank on its first voyage in 1912?","a":"Titanic","type":"mc","wrong":["Lusitania","Britannic","Mayflower"],"cat":"History","diff":1,"tags":["ships"],"note":"","at":1796659900031},{"id":"s032","q":"Who wrote the Declaration of Independence's first draft?","a":"Thomas Jefferson","type":"mc","wrong":["Benjamin Franklin","George Washington","John Adams"],"cat":"History","diff":2,"tags":["usa"],"note":"","at":1796659900032},{"id":"s033","q":"In which city did the Berlin Wall stand?","a":"Berlin","type":"short","wrong":[],"cat":"History","diff":1,"tags":["europe"],"note":"It fell in 1989.","at":1796659900033},{"id":"s034","q":"Julius Caesar was a leader of which ancient civilization?","a":"Rome","type":"mc","wrong":["Greece","Egypt","Persia"],"cat":"History","diff":1,"tags":["ancient"],"note":"","at":1796659900034},{"id":"s035","q":"Who invented the telephone, receiving the first US patent in 1876?","a":"Alexander Graham Bell","type":"mc","wrong":["Thomas Edison","Nikola Tesla","Samuel Morse"],"cat":"History","diff":2,"tags":["inventions"],"note":"","at":1796659900035},{"id":"s036","q":"What were the Wright brothers famous for?","a":"First powered airplane flight","type":"mc","wrong":["First car","First telephone","First steamship"],"cat":"History","diff":1,"tags":["inventions"],"note":"Their first flight in 1903 lasted 12 seconds.","at":1796659900036},{"id":"s037","q":"Which civilization built Machu Picchu?","a":"Inca","type":"mc","wrong":["Aztec","Maya","Olmec"],"cat":"History","diff":2,"tags":["ancient","south america"],"note":"","at":1796659900037},{"id":"s038","q":"World War II ended in which year?","a":"1945","type":"mc","wrong":["1939","1944","1950"],"cat":"History","diff":2,"tags":["wars"],"note":"","at":1796659900038},{"id":"s039","q":"Who was the British queen with the longest reign?","a":"Elizabeth II","type":"mc","wrong":["Victoria","Elizabeth I","Anne"],"cat":"History","diff":2,"tags":["royalty"],"note":"She reigned for 70 years, from 1952 to 2022.","at":1796659900039},{"id":"s040","q":"How many legs does a spider have?","a":"8","type":"mc","wrong":["6","10","12"],"cat":"Animals","diff":1,"tags":["bugs"],"note":"","at":1796659900040},{"id":"s041","q":"What is the largest animal that has ever lived?","a":"Blue whale","type":"mc","wrong":["African elephant","Megalodon","Brachiosaurus"],"cat":"Animals","diff":1,"tags":["ocean"],"note":"A blue whale can be about 30 metres long.","at":1796659900041},{"id":"s042","q":"A group of lions is called a what?","a":"Pride","type":"mc","wrong":["Pack","Herd","Flock"],"cat":"Animals","diff":1,"tags":["groups"],"note":"","at":1796659900042},{"id":"s043","q":"Bats are mammals.","a":"True","type":"tf","wrong":[],"cat":"Animals","diff":1,"tags":["mammals"],"note":"They are the only mammals that can truly fly.","at":1796659900043},{"id":"s044","q":"What is the fastest land animal?","a":"Cheetah","type":"mc","wrong":["Lion","Pronghorn","Greyhound"],"cat":"Animals","diff":1,"tags":["speed"],"note":"Cheetahs can reach about 100 km/h in short bursts.","at":1796659900044},{"id":"s045","q":"How many hearts does an octopus have?","a":"3","type":"mc","wrong":["1","2","8"],"cat":"Animals","diff":2,"tags":["ocean"],"note":"","at":1796659900045},{"id":"s046","q":"What do you call a baby kangaroo?","a":"Joey","type":"mc","wrong":["Kit","Cub","Calf"],"cat":"Animals","diff":1,"tags":["babies"],"note":"","at":1796659900046},{"id":"s047","q":"Which bird is known for copying human speech?","a":"Parrot","type":"mc","wrong":["Owl","Penguin","Eagle"],"cat":"Animals","diff":1,"tags":["birds"],"note":"","at":1796659900047},{"id":"s048","q":"A tomato is a fruit.","a":"True","type":"tf","wrong":[],"cat":"Science","diff":1,"tags":["plants","trick"],"note":"Botanists call it a fruit because it grows from a flower and holds seeds, even though we cook it like a vegetable.","at":1796659900048},{"id":"s049","q":"What is a group of crows called?","a":"Murder","type":"mc","wrong":["Gaggle","School","Parliament"],"cat":"Animals","diff":3,"tags":["groups","birds"],"note":"A group of owls is called a parliament.","at":1796659900049},{"id":"s050","q":"What is the tallest animal in the world?","a":"Giraffe","type":"mc","wrong":["Elephant","Horse","Ostrich"],"cat":"Animals","diff":1,"tags":["mammals"],"note":"","at":1796659900050},{"id":"s051","q":"Penguins live at the North Pole.","a":"False","type":"tf","wrong":[],"cat":"Animals","diff":1,"tags":["birds"],"note":"Wild penguins live almost entirely in the Southern Hemisphere.","at":1796659900051},{"id":"s052","q":"Which egg-laying mammal has a bill like a duck?","a":"Platypus","type":"mc","wrong":["Armadillo","Sloth","Pangolin"],"cat":"Animals","diff":2,"tags":["mammals"],"note":"Echidnas are the only other mammals that lay eggs.","at":1796659900052},{"id":"s053","q":"Which planet is known as the Red Planet?","a":"Mars","type":"mc","wrong":["Venus","Jupiter","Saturn"],"cat":"Space","diff":1,"tags":["planets"],"note":"Its red colour comes from iron oxide, which is rust.","at":1796659900053},{"id":"s054","q":"What is the largest planet in our solar system?","a":"Jupiter","type":"mc","wrong":["Saturn","Neptune","Earth"],"cat":"Space","diff":1,"tags":["planets"],"note":"","at":1796659900054},{"id":"s055","q":"How many planets are in our solar system?","a":"8","type":"mc","wrong":["7","9","10"],"cat":"Space","diff":1,"tags":["planets"],"note":"Pluto was reclassified as a dwarf planet in 2006.","at":1796659900055},{"id":"s056","q":"What is the closest star to Earth?","a":"The Sun","type":"mc","wrong":["Proxima Centauri","Sirius","Polaris"],"cat":"Space","diff":1,"tags":["stars","trick"],"note":"The next closest is Proxima Centauri, about 4.2 light-years away.","at":1796659900056},{"id":"s057","q":"Which planet has the most famous rings?","a":"Saturn","type":"mc","wrong":["Uranus","Jupiter","Neptune"],"cat":"Space","diff":1,"tags":["planets"],"note":"All four giant planets have rings, but Saturn's are the brightest.","at":1796659900057},{"id":"s058","q":"What is the name of our galaxy?","a":"Milky Way","type":"mc","wrong":["Andromeda","Whirlpool","Sombrero"],"cat":"Space","diff":1,"tags":["galaxies"],"note":"","at":1796659900058},{"id":"s059","q":"Venus is the hottest planet in the solar system.","a":"True","type":"tf","wrong":[],"cat":"Space","diff":2,"tags":["planets"],"note":"Its thick atmosphere traps heat, making it hotter than Mercury.","at":1796659900059},{"id":"s060","q":"Who was the first person to travel into space?","a":"Yuri Gagarin","type":"mc","wrong":["Neil Armstrong","John Glenn","Alan Shepard"],"cat":"Space","diff":2,"tags":["astronauts"],"note":"He orbited Earth in 1961.","at":1796659900060},{"id":"s061","q":"How long does it take Earth to orbit the Sun?","a":"About 365 days","type":"mc","wrong":["About 30 days","About 24 hours","About 100 days"],"cat":"Space","diff":1,"tags":["earth"],"note":"","at":1796659900061},{"id":"s062","q":"What is a light-year a measure of?","a":"Distance","type":"mc","wrong":["Time","Brightness","Speed"],"cat":"Space","diff":2,"tags":["units"],"note":"It's how far light travels in one year.","at":1796659900062},{"id":"s063","q":"Which planet spins on its side?","a":"Uranus","type":"mc","wrong":["Neptune","Mars","Mercury"],"cat":"Space","diff":3,"tags":["planets"],"note":"","at":1796659900063},{"id":"s064","q":"What is the Moon's gravity compared to Earth's, roughly?","a":"One sixth","type":"mc","wrong":["One half","One tenth","The same"],"cat":"Space","diff":3,"tags":["moon"],"note":"","at":1796659900064},{"id":"s065","q":"How many sides does a hexagon have?","a":"6","type":"mc","wrong":["5","7","8"],"cat":"Words & Numbers","diff":1,"tags":["shapes"],"note":"","at":1796659900065},{"id":"s066","q":"What is 7 times 8?","a":"56","type":"mc","wrong":["54","63","48"],"cat":"Words & Numbers","diff":1,"tags":["math"],"note":"","at":1796659900066},{"id":"s067","q":"What is the opposite of 'ancient'?","a":"Modern","type":"short","wrong":[],"cat":"Words & Numbers","diff":1,"tags":["words"],"note":"","at":1796659900067},{"id":"s068","q":"What is the square root of 144?","a":"12","type":"mc","wrong":["11","14","16"],"cat":"Words & Numbers","diff":2,"tags":["math"],"note":"","at":1796659900068},{"id":"s069","q":"A palindrome reads the same forwards and backwards.","a":"True","type":"tf","wrong":[],"cat":"Words & Numbers","diff":1,"tags":["words"],"note":"Like 'racecar' or 'level'.","at":1796659900069},{"id":"s070","q":"How many minutes are in a day?","a":"1,440","type":"mc","wrong":["1,240","1,600","2,400"],"cat":"Words & Numbers","diff":2,"tags":["math","time"],"note":"","at":1796659900070},{"id":"s071","q":"What is the plural of 'mouse'?","a":"Mice","type":"short","wrong":[],"cat":"Words & Numbers","diff":1,"tags":["words"],"note":"","at":1796659900071},{"id":"s072","q":"What is the value of pi to two decimal places?","a":"3.14","type":"mc","wrong":["3.41","3.16","3.12"],"cat":"Words & Numbers","diff":2,"tags":["math"],"note":"","at":1796659900072},{"id":"s073","q":"What is a word that means the same as another word called?","a":"Synonym","type":"mc","wrong":["Antonym","Homonym","Acronym"],"cat":"Words & Numbers","diff":2,"tags":["words"],"note":"","at":1796659900073},{"id":"s074","q":"What is the Roman numeral for 50?","a":"L","type":"mc","wrong":["V","C","D"],"cat":"Words & Numbers","diff":2,"tags":["numbers"],"note":"","at":1796659900074},{"id":"s075","q":"How many zeros are in one million?","a":"6","type":"mc","wrong":["5","7","9"],"cat":"Words & Numbers","diff":1,"tags":["numbers"],"note":"","at":1796659900075},{"id":"s076","q":"What is the only even prime number?","a":"2","type":"mc","wrong":["0","4","1"],"cat":"Words & Numbers","diff":3,"tags":["math"],"note":"","at":1796659900076},{"id":"s077","q":"Who painted the Mona Lisa?","a":"Leonardo da Vinci","type":"mc","wrong":["Michelangelo","Vincent van Gogh","Pablo Picasso"],"cat":"Arts & Music","diff":1,"tags":["painting"],"note":"","at":1796659900077},{"id":"s078","q":"How many keys are on a standard piano?","a":"88","type":"mc","wrong":["76","92","100"],"cat":"Arts & Music","diff":2,"tags":["instruments"],"note":"52 white keys and 36 black keys.","at":1796659900078},{"id":"s079","q":"Which instrument has 4 strings and is played with a bow, held under the chin?","a":"Violin","type":"mc","wrong":["Cello","Guitar","Harp"],"cat":"Arts & Music","diff":1,"tags":["instruments"],"note":"","at":1796659900079},{"id":"s080","q":"Beethoven kept composing after he lost his hearing.","a":"True","type":"tf","wrong":[],"cat":"Arts & Music","diff":2,"tags":["composers"],"note":"He wrote his famous Ninth Symphony while almost completely deaf.","at":1796659900080},{"id":"s081","q":"Which artist cut off part of his own ear?","a":"Vincent van Gogh","type":"mc","wrong":["Claude Monet","Salvador Dalí","Rembrandt"],"cat":"Arts & Music","diff":2,"tags":["painting"],"note":"","at":1796659900081},{"id":"s082","q":"What are the three primary colours of paint, traditionally?","a":"Red, yellow, blue","type":"mc","wrong":["Red, green, blue","Orange, green, purple","Black, white, grey"],"cat":"Arts & Music","diff":1,"tags":["colours"],"note":"","at":1796659900082},{"id":"s083","q":"Who wrote Romeo and Juliet?","a":"William Shakespeare","type":"mc","wrong":["Charles Dickens","Jane Austen","Mark Twain"],"cat":"Arts & Music","diff":1,"tags":["books"],"note":"","at":1796659900083},{"id":"s084","q":"How many musicians play in a quartet?","a":"4","type":"mc","wrong":["3","5","6"],"cat":"Arts & Music","diff":1,"tags":["music"],"note":"","at":1796659900084},{"id":"s085","q":"Which Dutch artist painted Girl with a Pearl Earring?","a":"Johannes Vermeer","type":"mc","wrong":["Rembrandt","Van Gogh","Rubens"],"cat":"Arts & Music","diff":3,"tags":["painting"],"note":"","at":1796659900085},{"id":"s086","q":"Who wrote the Harry Potter books?","a":"J.K. Rowling","type":"mc","wrong":["Roald Dahl","C.S. Lewis","J.R.R. Tolkien"],"cat":"Arts & Music","diff":1,"tags":["books"],"note":"","at":1796659900086},{"id":"s087","q":"What do you call a drawing of a person's face?","a":"Portrait","type":"mc","wrong":["Landscape","Still life","Mural"],"cat":"Arts & Music","diff":1,"tags":["painting"],"note":"","at":1796659900087},{"id":"s088","q":"Which composer wrote The Four Seasons?","a":"Vivaldi","type":"mc","wrong":["Mozart","Bach","Handel"],"cat":"Arts & Music","diff":3,"tags":["composers"],"note":"","at":1796659900088},{"id":"s089","q":"How many players are on a soccer team on the field?","a":"11","type":"mc","wrong":["9","10","12"],"cat":"Sports & Games","diff":1,"tags":["soccer"],"note":"","at":1796659900089},{"id":"s090","q":"In which sport do you hit a shuttlecock?","a":"Badminton","type":"mc","wrong":["Tennis","Squash","Volleyball"],"cat":"Sports & Games","diff":1,"tags":["racket"],"note":"","at":1796659900090},{"id":"s091","q":"How many squares are on a chessboard?","a":"64","type":"mc","wrong":["36","49","81"],"cat":"Sports & Games","diff":1,"tags":["chess","board games"],"note":"","at":1796659900091},{"id":"s092","q":"The Olympic Games are held every 4 years.","a":"True","type":"tf","wrong":[],"cat":"Sports & Games","diff":1,"tags":["olympics"],"note":"Summer and Winter Games alternate, two years apart.","at":1796659900092},{"id":"s093","q":"How many points is a touchdown worth in American football?","a":"6","type":"mc","wrong":["3","7","2"],"cat":"Sports & Games","diff":2,"tags":["football"],"note":"The extra point after can make it 7.","at":1796659900093},{"id":"s094","q":"Which chess piece can only move diagonally?","a":"Bishop","type":"mc","wrong":["Rook","Knight","Queen"],"cat":"Sports & Games","diff":1,"tags":["chess"],"note":"","at":1796659900094},{"id":"s095","q":"How many rings are on the Olympic flag?","a":"5","type":"mc","wrong":["4","6","7"],"cat":"Sports & Games","diff":1,"tags":["olympics"],"note":"","at":1796659900095},{"id":"s096","q":"In basketball, how many points is a shot from behind the arc?","a":"3","type":"mc","wrong":["2","4","1"],"cat":"Sports & Games","diff":1,"tags":["basketball"],"note":"","at":1796659900096},{"id":"s097","q":"What is the highest possible score with three darts?","a":"180","type":"mc","wrong":["150","170","200"],"cat":"Sports & Games","diff":3,"tags":["darts"],"note":"Three treble 20s.","at":1796659900097},{"id":"s098","q":"How many dots are on a standard six-sided die in total?","a":"21","type":"mc","wrong":["18","24","36"],"cat":"Sports & Games","diff":2,"tags":["dice","math"],"note":"","at":1796659900098},{"id":"s099","q":"In tennis, what is a score of zero called?","a":"Love","type":"mc","wrong":["Nil","Duck","Blank"],"cat":"Sports & Games","diff":2,"tags":["tennis"],"note":"","at":1796659900099},{"id":"s100","q":"Which country invented the game of cricket?","a":"England","type":"mc","wrong":["Australia","India","South Africa"],"cat":"Sports & Games","diff":2,"tags":["cricket"],"note":"","at":1796659900100}]
+[
+ {
+  "id": "s001",
+  "q": "What is the most abundant gas in Earth's atmosphere?",
+  "a": "Nitrogen",
+  "type": "short",
+  "alt": [],
+  "cat": "Science",
+  "diff": 1,
+  "tags": [
+   "atmosphere"
+  ],
+  "note": "Nitrogen makes up about 78 percent of dry air; oxygen about 21 percent.",
+  "v": 2,
+  "at": 1796900000001
+ },
+ {
+  "id": "s002",
+  "q": "What is the chemical symbol for tungsten?",
+  "a": "W",
+  "type": "short",
+  "alt": [
+   "double u",
+   "double-u",
+   "double you"
+  ],
+  "cat": "Science",
+  "diff": 2,
+  "tags": [
+   "elements"
+  ],
+  "note": "From its German name, Wolfram.",
+  "v": 2,
+  "at": 1796900000002
+ },
+ {
+  "id": "s003",
+  "q": "Which organelle produces most of a cell's ATP?",
+  "a": "Mitochondrion",
+  "type": "short",
+  "alt": [
+   "mitochondria",
+   "the mitochondria",
+   "the mitochondrion"
+  ],
+  "cat": "Science",
+  "diff": 1,
+  "tags": [
+   "biology",
+   "cells"
+  ],
+  "note": "Mitochondria carry their own DNA, inherited from the mother.",
+  "v": 2,
+  "at": 1796900000003
+ },
+ {
+  "id": "s004",
+  "q": "What is the SI unit of electrical resistance?",
+  "a": "Ohm",
+  "type": "short",
+  "alt": [
+   "ohms"
+  ],
+  "cat": "Science",
+  "diff": 1,
+  "tags": [
+   "physics",
+   "units"
+  ],
+  "note": "Named for Georg Ohm, who related voltage, current and resistance (V = IR).",
+  "v": 2,
+  "at": 1796900000004
+ },
+ {
+  "id": "s005",
+  "q": "Which element has atomic number 26?",
+  "a": "Iron",
+  "type": "short",
+  "alt": [
+   "Fe"
+  ],
+  "cat": "Science",
+  "diff": 2,
+  "tags": [
+   "elements"
+  ],
+  "note": "Iron-56 is among the most tightly bound nuclei, which is why stars stop fusing at iron.",
+  "v": 2,
+  "at": 1796900000005
+ },
+ {
+  "id": "s006",
+  "q": "To the nearest thousand, how many kilometres per second does light travel in a vacuum?",
+  "a": "300,000",
+  "type": "short",
+  "alt": [
+   "299,792",
+   "299792",
+   "300000"
+  ],
+  "cat": "Science",
+  "diff": 2,
+  "tags": [
+   "physics"
+  ],
+  "note": "Exactly 299,792.458 km/s. The metre is defined from this value.",
+  "v": 2,
+  "at": 1796900000006
+ },
+ {
+  "id": "s007",
+  "q": "Who published the general theory of relativity in 1915?",
+  "a": "Albert Einstein",
+  "type": "short",
+  "alt": [],
+  "cat": "Science",
+  "diff": 1,
+  "tags": [
+   "physics",
+   "people"
+  ],
+  "note": "It describes gravity as the curvature of spacetime by mass and energy.",
+  "v": 2,
+  "at": 1796900000007
+ },
+ {
+  "id": "s008",
+  "q": "What type of cell division produces four genetically distinct gametes?",
+  "a": "Meiosis",
+  "type": "short",
+  "alt": [],
+  "cat": "Science",
+  "diff": 2,
+  "tags": [
+   "biology",
+   "cells"
+  ],
+  "note": "Mitosis produces two identical cells; meiosis halves the chromosome count.",
+  "v": 2,
+  "at": 1796900000008
+ },
+ {
+  "id": "s009",
+  "q": "Who formulated the three laws of motion in the Principia (1687)?",
+  "a": "Isaac Newton",
+  "type": "short",
+  "alt": [],
+  "cat": "Science",
+  "diff": 1,
+  "tags": [
+   "physics",
+   "people"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000009
+ },
+ {
+  "id": "s010",
+  "q": "What is the pH of pure water at 25 °C?",
+  "a": "7",
+  "type": "short",
+  "alt": [
+   "seven"
+  ],
+  "cat": "Science",
+  "diff": 1,
+  "tags": [
+   "chemistry"
+  ],
+  "note": "Neutral: equal concentrations of hydrogen and hydroxide ions.",
+  "v": 2,
+  "at": 1796900000010
+ },
+ {
+  "id": "s011",
+  "q": "Which blood vessels carry blood away from the heart?",
+  "a": "Arteries",
+  "type": "short",
+  "alt": [
+   "artery"
+  ],
+  "cat": "Science",
+  "diff": 1,
+  "tags": [
+   "anatomy"
+  ],
+  "note": "Veins return blood to the heart. The pulmonary artery is the one artery carrying deoxygenated blood.",
+  "v": 2,
+  "at": 1796900000011
+ },
+ {
+  "id": "s012",
+  "q": "What is the hardest naturally occurring mineral?",
+  "a": "Diamond",
+  "type": "short",
+  "alt": [],
+  "cat": "Science",
+  "diff": 1,
+  "tags": [
+   "geology"
+  ],
+  "note": "It scores 10 on the Mohs scale.",
+  "v": 2,
+  "at": 1796900000012
+ },
+ {
+  "id": "s013",
+  "q": "What iron-containing protein carries oxygen in red blood cells?",
+  "a": "Hemoglobin",
+  "type": "short",
+  "alt": [
+   "haemoglobin"
+  ],
+  "cat": "Science",
+  "diff": 2,
+  "tags": [
+   "biology"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000013
+ },
+ {
+  "id": "s014",
+  "q": "Who discovered penicillin in 1928?",
+  "a": "Alexander Fleming",
+  "type": "short",
+  "alt": [],
+  "cat": "Science",
+  "diff": 1,
+  "tags": [
+   "medicine",
+   "people"
+  ],
+  "note": "He noticed mould killing bacteria on a culture plate he had left out.",
+  "v": 2,
+  "at": 1796900000014
+ },
+ {
+  "id": "s015",
+  "q": "In what year did the Berlin Wall fall?",
+  "a": "1989",
+  "type": "short",
+  "alt": [],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "20th century",
+   "europe"
+  ],
+  "note": "9 November 1989. Germany reunified the following October.",
+  "v": 2,
+  "at": 1796900000015
+ },
+ {
+  "id": "s016",
+  "q": "Who was the first Roman emperor?",
+  "a": "Augustus",
+  "type": "short",
+  "alt": [
+   "Octavian",
+   "Caesar Augustus",
+   "Gaius Octavius"
+  ],
+  "cat": "History",
+  "diff": 2,
+  "tags": [
+   "rome"
+  ],
+  "note": "He ruled from 27 BC to AD 14.",
+  "v": 2,
+  "at": 1796900000016
+ },
+ {
+  "id": "s017",
+  "q": "Which 1919 treaty formally ended World War I with Germany?",
+  "a": "Treaty of Versailles",
+  "type": "short",
+  "alt": [
+   "Versailles",
+   "the Treaty of Versailles"
+  ],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "20th century",
+   "war"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000017
+ },
+ {
+  "id": "s018",
+  "q": "In what year was the Battle of Hastings?",
+  "a": "1066",
+  "type": "short",
+  "alt": [],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "england",
+   "medieval"
+  ],
+  "note": "William of Normandy defeated Harold II.",
+  "v": 2,
+  "at": 1796900000018
+ },
+ {
+  "id": "s019",
+  "q": "Who wrote the Ninety-five Theses in 1517?",
+  "a": "Martin Luther",
+  "type": "short",
+  "alt": [],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "reformation",
+   "people"
+  ],
+  "note": "Often taken as the start of the Protestant Reformation.",
+  "v": 2,
+  "at": 1796900000019
+ },
+ {
+  "id": "s020",
+  "q": "Suleiman the Magnificent ruled which empire?",
+  "a": "Ottoman Empire",
+  "type": "short",
+  "alt": [
+   "Ottoman",
+   "the Ottomans",
+   "Ottomans"
+  ],
+  "cat": "History",
+  "diff": 2,
+  "tags": [
+   "empires"
+  ],
+  "note": "He reigned from 1520 to 1566, the empire's height.",
+  "v": 2,
+  "at": 1796900000020
+ },
+ {
+  "id": "s021",
+  "q": "What 1215 charter limited the power of King John of England?",
+  "a": "Magna Carta",
+  "type": "short",
+  "alt": [
+   "the Magna Carta",
+   "Great Charter"
+  ],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "england",
+   "medieval",
+   "law"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000021
+ },
+ {
+  "id": "s022",
+  "q": "In what year did the storming of the Bastille begin the French Revolution?",
+  "a": "1789",
+  "type": "short",
+  "alt": [],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "france",
+   "revolutions"
+  ],
+  "note": "14 July, now France's national day.",
+  "v": 2,
+  "at": 1796900000022
+ },
+ {
+  "id": "s023",
+  "q": "Which civilization built Machu Picchu?",
+  "a": "Inca",
+  "type": "short",
+  "alt": [
+   "the Inca",
+   "Incas",
+   "the Incas",
+   "Inca Empire"
+  ],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "americas"
+  ],
+  "note": "Built in the 15th century, probably as an estate for the emperor Pachacuti.",
+  "v": 2,
+  "at": 1796900000023
+ },
+ {
+  "id": "s024",
+  "q": "Who was Britain's prime minister for most of World War II?",
+  "a": "Winston Churchill",
+  "type": "short",
+  "alt": [],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "20th century",
+   "war",
+   "people"
+  ],
+  "note": "From May 1940 to July 1945.",
+  "v": 2,
+  "at": 1796900000024
+ },
+ {
+  "id": "s025",
+  "q": "Which Roman city was buried by Mount Vesuvius in AD 79 and rediscovered in the 1700s?",
+  "a": "Pompeii",
+  "type": "short",
+  "alt": [
+   "Herculaneum"
+  ],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "rome"
+  ],
+  "note": "Herculaneum was buried in the same eruption.",
+  "v": 2,
+  "at": 1796900000025
+ },
+ {
+  "id": "s026",
+  "q": "Whose expedition made the first circumnavigation of the globe, completed in 1522?",
+  "a": "Ferdinand Magellan",
+  "type": "short",
+  "alt": [
+   "Magellan",
+   "Juan Sebastian Elcano",
+   "Elcano"
+  ],
+  "cat": "History",
+  "diff": 2,
+  "tags": [
+   "exploration",
+   "people"
+  ],
+  "note": "Magellan was killed in the Philippines in 1521; Juan Sebastián Elcano completed the voyage.",
+  "v": 2,
+  "at": 1796900000026
+ },
+ {
+  "id": "s027",
+  "q": "In what year did the United States declare independence?",
+  "a": "1776",
+  "type": "short",
+  "alt": [],
+  "cat": "History",
+  "diff": 1,
+  "tags": [
+   "americas",
+   "revolutions"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000027
+ },
+ {
+  "id": "s028",
+  "q": "Which dynasty built most of the Great Wall of China that stands today?",
+  "a": "Ming",
+  "type": "short",
+  "alt": [
+   "the Ming",
+   "Ming dynasty"
+  ],
+  "cat": "History",
+  "diff": 2,
+  "tags": [
+   "china"
+  ],
+  "note": "The Ming (1368 to 1644) rebuilt it in brick and stone.",
+  "v": 2,
+  "at": 1796900000028
+ },
+ {
+  "id": "s029",
+  "q": "What is the capital of Australia?",
+  "a": "Canberra",
+  "type": "short",
+  "alt": [],
+  "cat": "Geography",
+  "diff": 1,
+  "tags": [
+   "capitals"
+  ],
+  "note": "Chosen in 1908 as a compromise between Sydney and Melbourne.",
+  "v": 2,
+  "at": 1796900000029
+ },
+ {
+  "id": "s030",
+  "q": "What is the longest river in South America?",
+  "a": "Amazon",
+  "type": "short",
+  "alt": [
+   "Amazon River",
+   "the Amazon"
+  ],
+  "cat": "Geography",
+  "diff": 1,
+  "tags": [
+   "rivers"
+  ],
+  "note": "It carries more water than any other river on Earth.",
+  "v": 2,
+  "at": 1796900000030
+ },
+ {
+  "id": "s031",
+  "q": "What is the capital of Canada?",
+  "a": "Ottawa",
+  "type": "short",
+  "alt": [],
+  "cat": "Geography",
+  "diff": 1,
+  "tags": [
+   "capitals"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000031
+ },
+ {
+  "id": "s032",
+  "q": "What is the highest mountain in Africa?",
+  "a": "Kilimanjaro",
+  "type": "short",
+  "alt": [
+   "Mount Kilimanjaro",
+   "Mt Kilimanjaro"
+  ],
+  "cat": "Geography",
+  "diff": 1,
+  "tags": [
+   "mountains"
+  ],
+  "note": "About 5,895 metres, in Tanzania.",
+  "v": 2,
+  "at": 1796900000032
+ },
+ {
+  "id": "s033",
+  "q": "Which country has the largest population in Africa?",
+  "a": "Nigeria",
+  "type": "short",
+  "alt": [],
+  "cat": "Geography",
+  "diff": 1,
+  "tags": [
+   "population"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000033
+ },
+ {
+  "id": "s034",
+  "q": "Counting polar deserts, what is the largest desert in the world?",
+  "a": "Antarctica",
+  "type": "short",
+  "alt": [
+   "Antarctic",
+   "Antarctic Desert",
+   "the Antarctic"
+  ],
+  "cat": "Geography",
+  "diff": 2,
+  "tags": [
+   "deserts"
+  ],
+  "note": "The Sahara is the largest hot desert.",
+  "v": 2,
+  "at": 1796900000034
+ },
+ {
+  "id": "s035",
+  "q": "What is the capital of Turkey?",
+  "a": "Ankara",
+  "type": "short",
+  "alt": [],
+  "cat": "Geography",
+  "diff": 2,
+  "tags": [
+   "capitals"
+  ],
+  "note": "Istanbul is the largest city, but Ankara has been the capital since 1923.",
+  "v": 2,
+  "at": 1796900000035
+ },
+ {
+  "id": "s036",
+  "q": "Which strait separates Europe from Africa?",
+  "a": "Strait of Gibraltar",
+  "type": "short",
+  "alt": [
+   "Gibraltar",
+   "the Strait of Gibraltar"
+  ],
+  "cat": "Geography",
+  "diff": 1,
+  "tags": [
+   "seas"
+  ],
+  "note": "About 14 km wide at its narrowest.",
+  "v": 2,
+  "at": 1796900000036
+ },
+ {
+  "id": "s037",
+  "q": "Counting overseas territories, which country spans the most time zones?",
+  "a": "France",
+  "type": "short",
+  "alt": [],
+  "cat": "Geography",
+  "diff": 3,
+  "tags": [
+   "time zones"
+  ],
+  "note": "Twelve, thanks to territories from French Polynesia to Réunion.",
+  "v": 2,
+  "at": 1796900000037
+ },
+ {
+  "id": "s038",
+  "q": "The Atacama Desert lies mainly in which country?",
+  "a": "Chile",
+  "type": "short",
+  "alt": [],
+  "cat": "Geography",
+  "diff": 2,
+  "tags": [
+   "deserts"
+  ],
+  "note": "One of the driest places on Earth.",
+  "v": 2,
+  "at": 1796900000038
+ },
+ {
+  "id": "s039",
+  "q": "What is the deepest lake in the world?",
+  "a": "Lake Baikal",
+  "type": "short",
+  "alt": [
+   "Baikal"
+  ],
+  "cat": "Geography",
+  "diff": 1,
+  "tags": [
+   "lakes"
+  ],
+  "note": "Over 1,600 metres deep; it holds about a fifth of Earth's unfrozen fresh surface water.",
+  "v": 2,
+  "at": 1796900000039
+ },
+ {
+  "id": "s040",
+  "q": "What is the capital of New Zealand?",
+  "a": "Wellington",
+  "type": "short",
+  "alt": [],
+  "cat": "Geography",
+  "diff": 1,
+  "tags": [
+   "capitals"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000040
+ },
+ {
+  "id": "s041",
+  "q": "What is the smallest country in the world by area?",
+  "a": "Vatican City",
+  "type": "short",
+  "alt": [
+   "the Vatican",
+   "Vatican"
+  ],
+  "cat": "Geography",
+  "diff": 1,
+  "tags": [
+   "countries"
+  ],
+  "note": "About 0.44 square kilometres.",
+  "v": 2,
+  "at": 1796900000041
+ },
+ {
+  "id": "s042",
+  "q": "Who wrote One Hundred Years of Solitude?",
+  "a": "Gabriel García Márquez",
+  "type": "short",
+  "alt": [
+   "Garcia Marquez",
+   "Gabriel Garcia Marquez",
+   "Marquez"
+  ],
+  "cat": "Literature",
+  "diff": 2,
+  "tags": [
+   "novels",
+   "authors"
+  ],
+  "note": "Published in 1967; a landmark of magical realism.",
+  "v": 2,
+  "at": 1796900000042
+ },
+ {
+  "id": "s043",
+  "q": "Who wrote Pride and Prejudice?",
+  "a": "Jane Austen",
+  "type": "short",
+  "alt": [],
+  "cat": "Literature",
+  "diff": 1,
+  "tags": [
+   "novels",
+   "authors"
+  ],
+  "note": "Published in 1813.",
+  "v": 2,
+  "at": 1796900000043
+ },
+ {
+  "id": "s044",
+  "q": "Who is the narrator of Moby-Dick?",
+  "a": "Ishmael",
+  "type": "short",
+  "alt": [],
+  "cat": "Literature",
+  "diff": 2,
+  "tags": [
+   "novels",
+   "characters"
+  ],
+  "note": "The book opens with “Call me Ishmael.”",
+  "v": 2,
+  "at": 1796900000044
+ },
+ {
+  "id": "s045",
+  "q": "Who wrote Crime and Punishment?",
+  "a": "Fyodor Dostoevsky",
+  "type": "short",
+  "alt": [
+   "Dostoyevsky",
+   "Dostoevsky"
+  ],
+  "cat": "Literature",
+  "diff": 1,
+  "tags": [
+   "novels",
+   "authors"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000045
+ },
+ {
+  "id": "s046",
+  "q": "Who wrote Nineteen Eighty-Four?",
+  "a": "George Orwell",
+  "type": "short",
+  "alt": [
+   "Orwell",
+   "Eric Blair",
+   "Eric Arthur Blair"
+  ],
+  "cat": "Literature",
+  "diff": 1,
+  "tags": [
+   "novels",
+   "authors"
+  ],
+  "note": "Orwell was the pen name of Eric Arthur Blair.",
+  "v": 2,
+  "at": 1796900000046
+ },
+ {
+  "id": "s047",
+  "q": "In which Shakespeare play does Iago deceive his general?",
+  "a": "Othello",
+  "type": "short",
+  "alt": [],
+  "cat": "Literature",
+  "diff": 1,
+  "tags": [
+   "shakespeare",
+   "plays"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000047
+ },
+ {
+  "id": "s048",
+  "q": "Who wrote the epic poem Paradise Lost?",
+  "a": "John Milton",
+  "type": "short",
+  "alt": [],
+  "cat": "Literature",
+  "diff": 2,
+  "tags": [
+   "poetry",
+   "authors"
+  ],
+  "note": "First published in 1667.",
+  "v": 2,
+  "at": 1796900000048
+ },
+ {
+  "id": "s049",
+  "q": "Who wrote War and Peace?",
+  "a": "Leo Tolstoy",
+  "type": "short",
+  "alt": [
+   "Tolstoy",
+   "Lev Tolstoy"
+  ],
+  "cat": "Literature",
+  "diff": 1,
+  "tags": [
+   "novels",
+   "authors"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000049
+ },
+ {
+  "id": "s050",
+  "q": "Who wrote Things Fall Apart?",
+  "a": "Chinua Achebe",
+  "type": "short",
+  "alt": [],
+  "cat": "Literature",
+  "diff": 2,
+  "tags": [
+   "novels",
+   "authors"
+  ],
+  "note": "Published in 1958; set among the Igbo of Nigeria.",
+  "v": 2,
+  "at": 1796900000050
+ },
+ {
+  "id": "s051",
+  "q": "Who wrote The Canterbury Tales?",
+  "a": "Geoffrey Chaucer",
+  "type": "short",
+  "alt": [],
+  "cat": "Literature",
+  "diff": 2,
+  "tags": [
+   "poetry",
+   "authors"
+  ],
+  "note": "Written in Middle English in the late 1300s.",
+  "v": 2,
+  "at": 1796900000051
+ },
+ {
+  "id": "s052",
+  "q": "What was Samuel Langhorne Clemens's pen name?",
+  "a": "Mark Twain",
+  "type": "short",
+  "alt": [],
+  "cat": "Literature",
+  "diff": 1,
+  "tags": [
+   "authors"
+  ],
+  "note": "A riverboat call meaning two fathoms deep.",
+  "v": 2,
+  "at": 1796900000052
+ },
+ {
+  "id": "s053",
+  "q": "In which language did Dante write the Divine Comedy?",
+  "a": "Italian",
+  "type": "short",
+  "alt": [
+   "Tuscan",
+   "Tuscan Italian",
+   "Florentine"
+  ],
+  "cat": "Literature",
+  "diff": 2,
+  "tags": [
+   "poetry"
+  ],
+  "note": "Writing in the vernacular instead of Latin helped shape modern Italian.",
+  "v": 2,
+  "at": 1796900000053
+ },
+ {
+  "id": "s054",
+  "q": "Who wrote the Nicomachean Ethics?",
+  "a": "Aristotle",
+  "type": "short",
+  "alt": [],
+  "cat": "Philosophy",
+  "diff": 1,
+  "tags": [
+   "ethics",
+   "virtue",
+   "ancient"
+  ],
+  "note": "Named after Nicomachus, Aristotle's son or father.",
+  "v": 2,
+  "at": 1796900000054
+ },
+ {
+  "id": "s055",
+  "q": "Which Roman emperor wrote the private journal now called the Meditations?",
+  "a": "Marcus Aurelius",
+  "type": "short",
+  "alt": [],
+  "cat": "Philosophy",
+  "diff": 1,
+  "tags": [
+   "stoicism",
+   "ancient"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000055
+ },
+ {
+  "id": "s056",
+  "q": "Who wrote “I think, therefore I am”?",
+  "a": "René Descartes",
+  "type": "short",
+  "alt": [
+   "Descartes",
+   "Rene Descartes"
+  ],
+  "cat": "Philosophy",
+  "diff": 1,
+  "tags": [
+   "modern"
+  ],
+  "note": "In Latin, cogito, ergo sum.",
+  "v": 2,
+  "at": 1796900000056
+ },
+ {
+  "id": "s057",
+  "q": "Zeno of Citium founded which school of philosophy?",
+  "a": "Stoicism",
+  "type": "short",
+  "alt": [
+   "Stoic",
+   "the Stoics",
+   "Stoics",
+   "the Stoa"
+  ],
+  "cat": "Philosophy",
+  "diff": 2,
+  "tags": [
+   "stoicism",
+   "ancient"
+  ],
+  "note": "Named after the Stoa Poikile, the painted porch in Athens where he taught.",
+  "v": 2,
+  "at": 1796900000057
+ },
+ {
+  "id": "s058",
+  "q": "Who wrote The Republic?",
+  "a": "Plato",
+  "type": "short",
+  "alt": [],
+  "cat": "Philosophy",
+  "diff": 1,
+  "tags": [
+   "ancient",
+   "politics"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000058
+ },
+ {
+  "id": "s059",
+  "q": "Whose ethics centres on the categorical imperative?",
+  "a": "Immanuel Kant",
+  "type": "short",
+  "alt": [
+   "Kant"
+  ],
+  "cat": "Philosophy",
+  "diff": 2,
+  "tags": [
+   "ethics",
+   "modern"
+  ],
+  "note": "Act only on maxims you could will to become universal law.",
+  "v": 2,
+  "at": 1796900000059
+ },
+ {
+  "id": "s060",
+  "q": "Who was Plato's teacher?",
+  "a": "Socrates",
+  "type": "short",
+  "alt": [],
+  "cat": "Philosophy",
+  "diff": 1,
+  "tags": [
+   "ancient"
+  ],
+  "note": "Socrates left no writings; we know him mainly through Plato and Xenophon.",
+  "v": 2,
+  "at": 1796900000060
+ },
+ {
+  "id": "s061",
+  "q": "Who wrote Leviathan (1651)?",
+  "a": "Thomas Hobbes",
+  "type": "short",
+  "alt": [
+   "Hobbes"
+  ],
+  "cat": "Philosophy",
+  "diff": 2,
+  "tags": [
+   "politics",
+   "modern"
+  ],
+  "note": "Life in the state of nature is “solitary, poor, nasty, brutish, and short.”",
+  "v": 2,
+  "at": 1796900000061
+ },
+ {
+  "id": "s062",
+  "q": "What Greek word, often translated as flourishing, names the highest human good in Aristotle's ethics?",
+  "a": "Eudaimonia",
+  "type": "short",
+  "alt": [],
+  "cat": "Philosophy",
+  "diff": 3,
+  "tags": [
+   "ethics",
+   "virtue",
+   "ancient"
+  ],
+  "note": "For Aristotle it is activity of the soul in accordance with virtue.",
+  "v": 2,
+  "at": 1796900000062
+ },
+ {
+  "id": "s063",
+  "q": "In Aristotle's ethics, each virtue is a mean between which two things?",
+  "a": "Two vices",
+  "type": "short",
+  "alt": [
+   "vices",
+   "excess and deficiency",
+   "deficiency and excess",
+   "two extremes"
+  ],
+  "cat": "Philosophy",
+  "diff": 2,
+  "tags": [
+   "ethics",
+   "virtue",
+   "ancient"
+  ],
+  "note": "Courage, for example, lies between cowardice and rashness.",
+  "v": 2,
+  "at": 1796900000063
+ },
+ {
+  "id": "s064",
+  "q": "Who wrote Beyond Good and Evil?",
+  "a": "Friedrich Nietzsche",
+  "type": "short",
+  "alt": [
+   "Nietzsche"
+  ],
+  "cat": "Philosophy",
+  "diff": 2,
+  "tags": [
+   "modern"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000064
+ },
+ {
+  "id": "s065",
+  "q": "Whose teachings are collected in the Analects?",
+  "a": "Confucius",
+  "type": "short",
+  "alt": [
+   "Kongzi",
+   "Kong Fuzi"
+  ],
+  "cat": "Philosophy",
+  "diff": 1,
+  "tags": [
+   "eastern",
+   "ethics"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000065
+ },
+ {
+  "id": "s066",
+  "q": "Who wrote The Prince?",
+  "a": "Niccolò Machiavelli",
+  "type": "short",
+  "alt": [
+   "Machiavelli",
+   "Niccolo Machiavelli"
+  ],
+  "cat": "Philosophy",
+  "diff": 1,
+  "tags": [
+   "politics"
+  ],
+  "note": "Written in 1513 and published after his death.",
+  "v": 2,
+  "at": 1796900000066
+ },
+ {
+  "id": "s067",
+  "q": "Which Stoic philosopher, once enslaved, taught the dichotomy of control in the Enchiridion?",
+  "a": "Epictetus",
+  "type": "short",
+  "alt": [],
+  "cat": "Philosophy",
+  "diff": 2,
+  "tags": [
+   "stoicism",
+   "ancient"
+  ],
+  "note": "The Enchiridion was compiled by his student Arrian.",
+  "v": 2,
+  "at": 1796900000067
+ },
+ {
+  "id": "s068",
+  "q": "Who painted The Night Watch?",
+  "a": "Rembrandt",
+  "type": "short",
+  "alt": [
+   "Rembrandt van Rijn"
+  ],
+  "cat": "Arts & Music",
+  "diff": 1,
+  "tags": [
+   "painting",
+   "dutch"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000068
+ },
+ {
+  "id": "s069",
+  "q": "Who composed The Four Seasons?",
+  "a": "Antonio Vivaldi",
+  "type": "short",
+  "alt": [
+   "Vivaldi"
+  ],
+  "cat": "Arts & Music",
+  "diff": 1,
+  "tags": [
+   "baroque",
+   "composers"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000069
+ },
+ {
+  "id": "s070",
+  "q": "Who sculpted the marble David in Florence (1501 to 1504)?",
+  "a": "Michelangelo",
+  "type": "short",
+  "alt": [
+   "Michelangelo Buonarroti"
+  ],
+  "cat": "Arts & Music",
+  "diff": 1,
+  "tags": [
+   "sculpture",
+   "renaissance"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000070
+ },
+ {
+  "id": "s071",
+  "q": "Who painted Guernica?",
+  "a": "Pablo Picasso",
+  "type": "short",
+  "alt": [
+   "Picasso"
+  ],
+  "cat": "Arts & Music",
+  "diff": 1,
+  "tags": [
+   "painting",
+   "20th century"
+  ],
+  "note": "A response to the 1937 bombing of the Basque town.",
+  "v": 2,
+  "at": 1796900000071
+ },
+ {
+  "id": "s072",
+  "q": "Who composed the opera The Magic Flute?",
+  "a": "Wolfgang Amadeus Mozart",
+  "type": "short",
+  "alt": [
+   "Mozart"
+  ],
+  "cat": "Arts & Music",
+  "diff": 1,
+  "tags": [
+   "opera",
+   "composers"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000072
+ },
+ {
+  "id": "s073",
+  "q": "Who painted The Persistence of Memory, with its melting clocks?",
+  "a": "Salvador Dalí",
+  "type": "short",
+  "alt": [
+   "Dali",
+   "Salvador Dali"
+  ],
+  "cat": "Arts & Music",
+  "diff": 1,
+  "tags": [
+   "painting",
+   "surrealism"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000073
+ },
+ {
+  "id": "s074",
+  "q": "How many symphonies did Beethoven complete?",
+  "a": "9",
+  "type": "short",
+  "alt": [
+   "nine"
+  ],
+  "cat": "Arts & Music",
+  "diff": 1,
+  "tags": [
+   "composers"
+  ],
+  "note": "The Ninth ends with a choral setting of Schiller's Ode to Joy.",
+  "v": 2,
+  "at": 1796900000074
+ },
+ {
+  "id": "s075",
+  "q": "Which architect designed the Guggenheim Museum in New York?",
+  "a": "Frank Lloyd Wright",
+  "type": "short",
+  "alt": [
+   "Lloyd Wright"
+  ],
+  "cat": "Arts & Music",
+  "diff": 2,
+  "tags": [
+   "architecture"
+  ],
+  "note": "It opened in 1959, months after his death.",
+  "v": 2,
+  "at": 1796900000075
+ },
+ {
+  "id": "s076",
+  "q": "Who painted Girl with a Pearl Earring?",
+  "a": "Johannes Vermeer",
+  "type": "short",
+  "alt": [
+   "Vermeer",
+   "Jan Vermeer"
+  ],
+  "cat": "Arts & Music",
+  "diff": 1,
+  "tags": [
+   "painting",
+   "dutch"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000076
+ },
+ {
+  "id": "s077",
+  "q": "Claude Monet is most associated with which art movement?",
+  "a": "Impressionism",
+  "type": "short",
+  "alt": [
+   "Impressionist",
+   "Impressionists"
+  ],
+  "cat": "Arts & Music",
+  "diff": 1,
+  "tags": [
+   "painting",
+   "movements"
+  ],
+  "note": "The name comes from his painting Impression, Sunrise.",
+  "v": 2,
+  "at": 1796900000077
+ },
+ {
+  "id": "s078",
+  "q": "Who composed The Rite of Spring?",
+  "a": "Igor Stravinsky",
+  "type": "short",
+  "alt": [
+   "Stravinsky"
+  ],
+  "cat": "Arts & Music",
+  "diff": 2,
+  "tags": [
+   "composers",
+   "20th century"
+  ],
+  "note": "Its 1913 Paris premiere nearly caused a riot.",
+  "v": 2,
+  "at": 1796900000078
+ },
+ {
+  "id": "s079",
+  "q": "Who composed the Brandenburg Concertos?",
+  "a": "Johann Sebastian Bach",
+  "type": "short",
+  "alt": [
+   "Bach",
+   "J.S. Bach",
+   "JS Bach"
+  ],
+  "cat": "Arts & Music",
+  "diff": 2,
+  "tags": [
+   "baroque",
+   "composers"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000079
+ },
+ {
+  "id": "s080",
+  "q": "What is the term for a word or phrase that reads the same backward as forward?",
+  "a": "Palindrome",
+  "type": "short",
+  "alt": [],
+  "cat": "Language",
+  "diff": 1,
+  "tags": [
+   "terms"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000080
+ },
+ {
+  "id": "s081",
+  "q": "What figure of speech is deliberate exaggeration?",
+  "a": "Hyperbole",
+  "type": "short",
+  "alt": [],
+  "cat": "Language",
+  "diff": 1,
+  "tags": [
+   "rhetoric"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000081
+ },
+ {
+  "id": "s082",
+  "q": "What does the Latin phrase carpe diem mean?",
+  "a": "Seize the day",
+  "type": "short",
+  "alt": [
+   "pluck the day",
+   "seize the moment"
+  ],
+  "cat": "Language",
+  "diff": 1,
+  "tags": [
+   "latin"
+  ],
+  "note": "From Horace's Odes.",
+  "v": 2,
+  "at": 1796900000082
+ },
+ {
+  "id": "s083",
+  "q": "What is the plural of criterion?",
+  "a": "Criteria",
+  "type": "short",
+  "alt": [],
+  "cat": "Language",
+  "diff": 1,
+  "tags": [
+   "grammar"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000083
+ },
+ {
+  "id": "s084",
+  "q": "What figure of speech compares two things using like or as?",
+  "a": "Simile",
+  "type": "short",
+  "alt": [],
+  "cat": "Language",
+  "diff": 1,
+  "tags": [
+   "rhetoric"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000084
+ },
+ {
+  "id": "s085",
+  "q": "What is the name of the & symbol?",
+  "a": "Ampersand",
+  "type": "short",
+  "alt": [],
+  "cat": "Language",
+  "diff": 2,
+  "tags": [
+   "typography"
+  ],
+  "note": "A slurred form of “and per se and.”",
+  "v": 2,
+  "at": 1796900000085
+ },
+ {
+  "id": "s086",
+  "q": "What does the prefix hemi- mean?",
+  "a": "Half",
+  "type": "short",
+  "alt": [
+   "one half"
+  ],
+  "cat": "Language",
+  "diff": 2,
+  "tags": [
+   "roots"
+  ],
+  "note": "As in hemisphere.",
+  "v": 2,
+  "at": 1796900000086
+ },
+ {
+  "id": "s087",
+  "q": "What do you call a word formed from initials and pronounced as a word, like NASA?",
+  "a": "Acronym",
+  "type": "short",
+  "alt": [],
+  "cat": "Language",
+  "diff": 2,
+  "tags": [
+   "terms"
+  ],
+  "note": "An initialism, like FBI, is read letter by letter.",
+  "v": 2,
+  "at": 1796900000087
+ },
+ {
+  "id": "s088",
+  "q": "What does the Latin phrase a priori mean, in philosophy?",
+  "a": "Before experience",
+  "type": "short",
+  "alt": [
+   "from what comes before",
+   "prior to experience",
+   "independent of experience"
+  ],
+  "cat": "Language",
+  "diff": 2,
+  "tags": [
+   "latin"
+  ],
+  "note": "Knowledge that does not depend on observation.",
+  "v": 2,
+  "at": 1796900000088
+ },
+ {
+  "id": "s089",
+  "q": "What is the square root of 144?",
+  "a": "12",
+  "type": "short",
+  "alt": [
+   "twelve"
+  ],
+  "cat": "Math & Logic",
+  "diff": 1,
+  "tags": [
+   "arithmetic"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000089
+ },
+ {
+  "id": "s090",
+  "q": "What is pi to two decimal places?",
+  "a": "3.14",
+  "type": "short",
+  "alt": [],
+  "cat": "Math & Logic",
+  "diff": 1,
+  "tags": [
+   "constants"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000090
+ },
+ {
+  "id": "s091",
+  "q": "How many degrees do a triangle's interior angles add up to?",
+  "a": "180",
+  "type": "short",
+  "alt": [],
+  "cat": "Math & Logic",
+  "diff": 1,
+  "tags": [
+   "geometry"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000091
+ },
+ {
+  "id": "s092",
+  "q": "What is the smallest prime number?",
+  "a": "2",
+  "type": "short",
+  "alt": [
+   "two"
+  ],
+  "cat": "Math & Logic",
+  "diff": 1,
+  "tags": [
+   "primes"
+  ],
+  "note": "It is the only even prime.",
+  "v": 2,
+  "at": 1796900000092
+ },
+ {
+  "id": "s093",
+  "q": "What is 15 percent of 200?",
+  "a": "30",
+  "type": "short",
+  "alt": [
+   "thirty"
+  ],
+  "cat": "Math & Logic",
+  "diff": 1,
+  "tags": [
+   "arithmetic"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000093
+ },
+ {
+  "id": "s094",
+  "q": "How many sides does a dodecagon have?",
+  "a": "12",
+  "type": "short",
+  "alt": [
+   "twelve"
+  ],
+  "cat": "Math & Logic",
+  "diff": 2,
+  "tags": [
+   "geometry"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000094
+ },
+ {
+  "id": "s095",
+  "q": "What is 2 to the power of 10?",
+  "a": "1024",
+  "type": "short",
+  "alt": [],
+  "cat": "Math & Logic",
+  "diff": 2,
+  "tags": [
+   "powers"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000095
+ },
+ {
+  "id": "s096",
+  "q": "Which Greek mathematician is credited with a² + b² = c²?",
+  "a": "Pythagoras",
+  "type": "short",
+  "alt": [],
+  "cat": "Math & Logic",
+  "diff": 1,
+  "tags": [
+   "geometry",
+   "people"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000096
+ },
+ {
+  "id": "s097",
+  "q": "What is the next prime number after 31?",
+  "a": "37",
+  "type": "short",
+  "alt": [],
+  "cat": "Math & Logic",
+  "diff": 2,
+  "tags": [
+   "primes"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000097
+ },
+ {
+  "id": "s098",
+  "q": "What number is MCM in Roman numerals?",
+  "a": "1900",
+  "type": "short",
+  "alt": [],
+  "cat": "Math & Logic",
+  "diff": 2,
+  "tags": [
+   "numerals"
+  ],
+  "note": "M = 1000, CM = 900.",
+  "v": 2,
+  "at": 1796900000098
+ },
+ {
+  "id": "s099",
+  "q": "What is the sum of the whole numbers from 1 to 100?",
+  "a": "5050",
+  "type": "short",
+  "alt": [],
+  "cat": "Math & Logic",
+  "diff": 3,
+  "tags": [
+   "arithmetic"
+  ],
+  "note": "Gauss's trick: 50 pairs that each add up to 101.",
+  "v": 2,
+  "at": 1796900000099
+ },
+ {
+  "id": "s100",
+  "q": "What is the name for the logical fallacy of attacking the person instead of the argument?",
+  "a": "Ad hominem",
+  "type": "short",
+  "alt": [
+   "ad hominem attack",
+   "argumentum ad hominem"
+  ],
+  "cat": "Math & Logic",
+  "diff": 2,
+  "tags": [
+   "logic"
+  ],
+  "note": "",
+  "v": 2,
+  "at": 1796900000100
+ }
+]

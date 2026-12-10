@@ -1,32 +1,41 @@
-// Run: node test/voice.test.cjs  (checks spoken-answer matching against the starter deck)
+// Run: node test/voice.test.cjs  (checks typed and spoken free-recall matching against the starter deck)
 const V = require('../public/voice.js');
 const deck = require('../public/starter.json');
-const q = id => { const x = deck.find(d => d.id === id); return { ...x, opts: x.type === 'mc' ? [x.a, ...x.wrong] : x.type === 'tf' ? ['True', 'False'] : null } };
+const q = s => { const x = deck.find(d => d.q.includes(s)); if (!x) throw new Error('No question containing: ' + s); return x };
 let pass = 0, failN = 0;
-function t(id, said, want, unclear = false) {
-  const r = V.match(q(id), Array.isArray(said) ? said : [said]);
-  const okv = unclear ? !!r.unclear : (r.ok === want && !r.unclear);
-  okv ? pass++ : (failN++, console.log('FAIL', id, JSON.stringify(said), '->', JSON.stringify(r), 'wanted', unclear ? 'unclear' : want));
+function t(s, said, want) {
+  const r = V.match(q(s), Array.isArray(said) ? said : [said]);
+  r.ok === want ? pass++ : (failN++, console.log('FAIL', JSON.stringify(s), JSON.stringify(said), '->', JSON.stringify(r), 'wanted', want));
 }
-t('s053', 'mars', true); t('s053', 'is it Mars', true); t('s053', 'Venus', false); t('s053', 'a', true); t('s053', 'option B', false); t('s053', 'bee', false);
-t('s053', 'the first one', true); t('s053', 'banana', null, true);
-t('s002', 'true', true); t('s002', "that's false", false); t('s030', 'false', true); t('s030', 'not true', true); t('s030', 'yes', false);
-t('s009', 'gravity', true); t('s009', 'it is gravity', true); t('s009', 'magnetism', false); t('s009', 'gravitee', true);
-t('s025', 'Tokyo', true); t('s025', 'Kyoto', false); t('s025', 'tokio', true);
-t('s033', 'berlin', true); t('s071', 'mice', true); t('s071', 'mouses', false); t('s067', 'modern', true);
-t('s028', 'nineteen sixty nine', true); t('s028', '1969', true); t('s028', '1959', false);
-t('s070', 'one thousand four hundred forty', true); t('s070', 'fourteen forty', true); t('s070', '1,440', true); t('s070', '1240', false);
-t('s012', 'three hundred thousand', true); t('s005', 'two hundred and six', true); t('s005', 'two hundred six', true);
-t('s072', 'three point one four', true); t('s072', '3.14', true); t('s072', '3.41', false);
-t('s083', 'Shakespeare', true); t('s083', 'William Shakespeare', true); t('s083', 'Dickens', false);
-t('s018', 'China', true); t('s018', 'Tibet', true); t('s018', 'India', false);
-t('s077', 'da vinci', true); t('s077', 'Leonardo', true); t('s085', 'Vermeer', true); t('s085', 'Rembrandt', false);
-t('s066', 'fifty six', true); t('s066', '56', true); t('s066', 'sixty three', false);
-t('s040', 'eight', true); t('s040', ['8 legs'], true); t('s017', 'seven', true);
-t('s024', 'India', true); t('s024', 'China', false); t('s060', 'Gagarin', true); t('s060', 'yuri gagarin', true);
-t('s082', 'red yellow and blue', true); t('s082', 'red green blue', false);
-t('s061', '365 days', true); t('s036', 'the first airplane flight', true);
-console.log('commands', V.command(['say that again']), V.command(['skip']), V.command(['Mars']));
+// Every answer and accepted alternative matches itself.
+for (const x of deck) for (const a of [x.a, ...(x.alt || [])]) { const r = V.match(x, [a]); r.ok ? pass++ : (failN++, console.log('FAIL self', x.id, a)) }
+// No multiple choice or true/false left in the deck.
+for (const x of deck) (x.type === 'short' && !x.wrong && !/^(true|false)$/i.test(x.a)) ? pass++ : (failN++, console.log('FAIL type', x.id));
+
+t('abundant gas', 'nitrogen', true); t('abundant gas', 'oxygen', false); t('abundant gas', 'its nitrogen', true);
+t('general theory', 'Einstein', true); t('general theory', 'albert einstien', true); t('general theory', 'Newton', false);
+t('ATP', 'mitochondria', true); t('ATP', 'mitocondria', true); t('ATP', 'nucleus', false);
+t('Berlin Wall', '1989', true); t('Berlin Wall', 'nineteen eighty nine', true); t('Berlin Wall', '1988', false);
+t('Hastings', 'ten sixty six', true); t('Hastings', '1066', true);
+t('pi to two', 'three point one four', true); t('pi to two', '3.14', true); t('pi to two', '3.41', false);
+t('symphonies', 'nine', true); t('symphonies', '9', true); t('symphonies', 'ten', false);
+t('travel in a vacuum', '300,000', true); t('travel in a vacuum', 'three hundred thousand', true); t('travel in a vacuum', '200,000', false);
+t('Solitude', 'garcia marquez', true); t('Solitude', 'Borges', false);
+t('Crime and Punishment', 'dostoyevsky', true); t('Crime and Punishment', 'Tolstoy', false);
+t("Plato's teacher", 'Socrates', true); t("Plato's teacher", 'Plato', false);
+t('Republic', 'Plato', true); t('Republic', 'Aristotle', false);
+t('Nicomachean', 'aristotle', true); t('Zeno of Citium', 'the stoics', true); t('Zeno of Citium', 'Epicureanism', false);
+t('flourishing', 'eudaimonia', true); t('flourishing', 'you daimonia', true);
+t('carpe diem', 'seize the day', true); t('carpe diem', 'enjoy life', false);
+t('Guggenheim', 'Frank Lloyd Wright', true); t('Guggenheim', 'Frank Gehry', false);
+t('capital of Australia', 'Canberra', true); t('capital of Australia', 'Sydney', false);
+t('capital of Turkey', 'ankara', true); t('capital of Turkey', 'Istanbul', false);
+t('circumnavigation', 'Magellan', true); t('circumnavigation', 'Elcano', true); t('circumnavigation', 'Columbus', false);
+t('MCM', 'nineteen hundred', true); t('MCM', '1900', true); t('MCM', '2100', false);
+t('1 to 100', '5050', true); t('1 to 100', 'five thousand fifty', true);
+t('Vesuvius', 'pompeii', true); t('Vesuvius', 'pompei', true); t('Vesuvius', 'Rome', false);
+
+console.log('commands', V.command(['say that again']), V.command(['skip']), V.command(["i don't know"]), V.command(['Mars']));
 console.log('ratings', V.rating(['easy']), V.rating(['again']), V.rating(['okay']), V.rating(['mars']));
 console.log(`${pass} passed, ${failN} failed`);
 process.exit(failN ? 1 : 0);

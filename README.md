@@ -35,7 +35,7 @@ How it works: `functions/api/room/[[path]].js` stores each room's state and even
 
 | Kind | Id | Fields |
 | --- | --- | --- |
-| questions | random or `s001`… | `q`, `type` (`mc`, `tf`, `short`), `a`, `wrong[]`, `alt[]` (also accept), `cat`, `diff` (1 to 3), `tags[]`, `note`, `at` |
+| questions | random or `s001`… | `q`, `a`, `alt[]` (also accept), `type` (always `short`: free recall, no multiple choice), `cat`, `diff` (1 to 3), `tags[]`, `note`, `v` (starter deck version), `at` |
 | players | random | `name`, `color`, `at` |
 | cards | `<playerId>~<questionId>` | `pid`, `qid`, `e` (ease), `i` (interval in days), `d` (due time in ms), `r` (reps), `l` (lapses) |
 | games | random | `at`, `cat`, `diff`, `players[]` {`id`, `name`, `score`, `right`, `total`} |

@@ -132,3 +132,9 @@ code{font-size:14px;overflow-wrap:anywhere}
 .tvgame .score{margin-bottom:6px}
 .tvset,.tvlobby .score>span{color:var(--ink)}
 .tvgame .tvq h2{font-size:clamp(26px,3.4vw,52px)}
+
+/* Free-recall answer box */
+.ans{display:flex;gap:10px;margin-top:16px}
+.ans input{flex:1;min-width:0;font:inherit;font-size:20px;font-weight:700;padding:14px 16px;border-radius:14px;border:2px solid var(--line,#d6dcf5);background:var(--card,#fff);color:var(--ink)}
+.ans input:focus{outline:3px solid var(--sun,#ffd23f);outline-offset:1px}
+.ans .btn{flex:0 0 auto}

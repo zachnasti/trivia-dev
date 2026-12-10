@@ -1,5 +1,5 @@
 // Offline support: serve the app shell from cache, refresh it in the background.
-const VERSION = 'ft-v5';
+const VERSION = 'ft-v6';
 const SHELL = ['/', '/app.css', '/app.js', '/store.js', '/voice.js', '/manifest.webmanifest', '/starter.json',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 

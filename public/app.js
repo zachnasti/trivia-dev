@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), main=$('#main'), modal=$('#modal');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const DIFF=['Any','Easy','Medium','Hard'], TYPES={mc:'Multiple choice',tf:'True or false',short:'Short answer'};
+const DIFF=['Any','Easy','Medium','Hard'];
 const COLORS=['#ff4f81','#2348d8','#17924d','#ff8a1f','#8b5cf6','#0ea5b7','#dc3049','#a16207'];
 const DAY=864e5;
 const S={ready:false,qs:[],players:[],prog:{},games:[],view:'home',
@@ -64,7 +64,7 @@ function play(){
   <button class="btn big pink" data-act="gstart" ${!u.pids.length||!pool?'disabled':''}>${u.pids.length?'Start the game':'Pick at least one player'}</button></div></section>`}
 
 function modeChooser(act,on){if(!Voice.canSpeak)return '';
-  return `<div><h3>How to play</h3><div class="row" style="margin-top:10px"><button class="chip" data-act="${act}" data-v="0" aria-pressed="${!on}">Tap answers</button><button class="chip" data-act="${act}" data-v="1" aria-pressed="${on}">Voice, hands-free</button></div>
+  return `<div><h3>How to play</h3><div class="row" style="margin-top:10px"><button class="chip" data-act="${act}" data-v="0" aria-pressed="${!on}">Type answers</button><button class="chip" data-act="${act}" data-v="1" aria-pressed="${on}">Voice, hands-free</button></div>
   ${on?`<p class="mut small" style="margin:8px 0 0">${Voice.canListen?'Questions are read aloud and the app listens for the answer. Say "repeat", "skip" or "pause" at any time. Allow the microphone when asked.':'This browser can read questions aloud but can\'t listen, so you\'ll tap the answers.'}</p>`:''}</div>`}
 const VT={tok:0};const live=t=>t===VT.tok;
 function vstate(text,cls){const el=$('#vs');if(el){el.className='vs '+(cls||'');el.querySelector('span').textContent=text}}
@@ -86,7 +86,7 @@ async function askVoice(tok,prompt,q,onAnswer){
     return onAnswer({...m,heard:r.alts[0]||''})}
   vstate('Tap Listen to try again, or answer on screen.','')}
 function gamePrompt(G){const q=G.qs[G.i],P=G.players[G.i%G.players.length];
-  return `${G.players.length>1?P.name+', ':''}question ${G.i+1}. ${q.cat}. ${q.q}${q.type==='mc'?' '+q.opts.map((o,k)=>`${'ABCD'[k]}: ${o}.`).join(' '):q.type==='tf'?' True or false?':''}`}
+  return `${G.players.length>1?P.name+', ':''}question ${G.i+1}. ${q.cat}. ${q.q}`}
 async function voiceTurn(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],prompt=gamePrompt(G);
   vstate('Reading the question…','talk');await Voice.speak(prompt);if(!live(tok))return;
   await askVoice(tok,prompt,q,r=>{if(r.pause){G.paused=true;game();return}
@@ -102,13 +102,12 @@ function startGame(){const u=S.setup,pids=u.pids.filter(pById);if(!pids.length)r
   const pool=shuffle(poolFor(u.cat,u.diff)),n=Math.min(pool.length,pids.length*u.rounds);
   const even=n-n%pids.length,qs=pool.slice(0,even||n);
   S.G={voice:u.voice&&Voice.canSpeak,paused:false,cat:u.cat,diff:u.diff,i:0,phase:'ask',pick:null,players:pids.map(id=>({id,name:pById(id).name,color:pById(id).color,score:0,right:0,total:0,missed:[]})),
-    qs:qs.map(q=>({...q,opts:q.type==='mc'?shuffle([q.a,...(q.wrong||[])]):q.type==='tf'?['True','False']:null}))};game()}
+    qs};game()}
 
 function game(){const G=S.G;if(G.phase==='end')return results();
   const q=G.qs[G.i],P=G.players[G.i%G.players.length],done=G.phase==='done';
   let ans='';
-  if(q.opts){ans=`<div class="choices">${q.opts.map((o,k)=>{let c='';if(done){if(o===q.a)c='ok';else if(k===G.pick)c='no'}return `<button class="choice ${c}" data-act="pick" data-v="${k}" ${done?'disabled':''}>${G.voice?`<b class="mut">${'ABCD'[k]}</b>&nbsp; `:''}${esc(o)}</button>`}).join('')}</div>`}
-  else if(G.phase==='ask')ans=`<div class="choices"><button class="btn big sun" data-act="reveal">Show the answer</button><p class="mut small">Say your answer out loud first, then check.</p></div>`;
+  if(G.phase==='ask')ans=answerBox('ga',G.voice?'Or say it out loud':'')+`<div class="row" style="margin-top:10px"><button class="btn" data-act="giveup">I don't know</button><button class="btn" data-act="reveal">Answered out loud? Show the answer</button></div>`;
   else if(G.phase==='judge')ans=`<div class="fb"><div class="mut small">Answer</div><h2>${esc(q.a)}</h2></div><div class="row" style="margin-top:14px"><button class="btn big sun" data-act="judge" data-v="1">${esc(P.name)} got it</button><button class="btn big" data-act="judge" data-v="0">Missed it</button></div>`;
   const heard=G.heard!=null&&G.heard!==''?`<p class="small" style="margin:0 0 8px">Heard “${esc(G.heard)}”</p>`:'';
   const fb=done?`<div class="fb ${G.right?'ok':'no'}">${heard}${G.right?`Correct! +${q.diff} ${q.diff===1?'point':'points'} for ${esc(P.name)}.`:`Not this time. The answer is <b>${esc(q.a)}</b>.`}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>
@@ -119,7 +118,10 @@ function game(){const G=S.G;if(G.phase==='end')return results();
   <p class="turn">Question ${G.i+1} of ${G.qs.length} · <span style="color:${esc(P.color)}">${esc(P.name)}</span>'s turn</p>
   <article class="qc"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots" title="${DIFF[q.diff]}">${dots(q.diff)}</span></div><h2>${esc(q.q)}</h2></article>
   ${G.voice?vbar(G.paused):''}${ans}${fb}<p style="margin-top:28px"><button class="btn small" data-act="quit">End game early</button></p></div></section>`;
-  if(G.voice&&!G.paused){if(G.phase==='ask')voiceTurn();else if(done)voiceFeedback()}else if(G.voice&&G.paused)vstate('Paused. Tap Resume when you\'re ready.','')}
+  if(G.voice&&!G.paused){if(G.phase==='ask')voiceTurn();else if(done)voiceFeedback()}else if(G.voice&&G.paused)vstate('Paused. Tap Resume when you\'re ready.','');
+  if(G.phase==='ask'&&!G.voice)$('#ga')?.focus({preventScroll:true})}
+const answerBox=(id,hint)=>`<form class="ans" data-form="${id}"><input id="${id}" name="a" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Type your answer" aria-label="Your answer"><button class="btn sun">Check</button></form>${hint?`<p class="mut small" style="margin:6px 0 0">${hint}</p>`:''}`;
+function typed(q,text){const t=(text||'').trim();if(!t)return null;return{ok:!!Voice.match(q,[t]).ok,heard:t}}
 
 function answer(ok){const G=S.G,q=G.qs[G.i],P=G.players[G.i%G.players.length];
   G.right=ok;P.total++;if(ok){P.right++;P.score+=q.diff}else P.missed.push(q.id);G.phase='done';game()}
@@ -135,7 +137,7 @@ function results(){cancelVoice();const G=S.G,ps=G.players.slice().sort((a,b)=>b.
 function drill(){if(S.D)return session();
   const u=S.dset;if(u.pid&&!pById(u.pid))u.pid='';if(!u.pid&&S.players.length===1)u.pid=S.players[0].id;
   const st=u.pid?deckStats(u.pid,u.cat):null;
-  main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Flashcards</h1><p style="color:#e3e8ff">Flip each card, then say how well you knew it. Cards you find easy come back weeks later; tricky ones come back soon.</p></div></section>
+  main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Flashcards</h1><p style="color:#e3e8ff">Recall each answer from memory (type it if you like), flip the card, then rate how well you knew it. Cards you find easy come back weeks later; tricky ones come back soon.</p></div></section>
   <section class="band"><div class="narrow form panel"><div><h3>Who's practicing?</h3><div class="row" style="margin-top:10px">${playerChips(u.pid,false)||'<span class="mut">No players yet.</span>'}</div>${addPlayerForm}</div>
   ${st?`<div class="stat"><div><b>${st.due}</b>due now</div><div><b>${st.fresh}</b>not seen yet</div><div><b>${st.learned}</b>learned</div></div>`:''}
   <div class="fg"><label class="f">Category${catSel('dcat',u.cat)}</label></div>
@@ -155,26 +157,25 @@ function session(){const D=S.D,id=D.queue[0],q=qById(id);
   main.innerHTML=`<section class="band"><div class="narrow"><div class="row" style="justify-content:space-between"><span class="turn">${pName(pById(D.pid)||{name:'',color:'#999'})}</span><span class="mut">${D.queue.length} left</span></div>
   <div class="bar" aria-hidden="true"><i style="width:${Math.min(100,D.n/(D.total||1)*100)}%"></i></div>
   <div class="flip ${D.flip?'on':''}" data-act="flip" role="button" tabindex="0" aria-label="Flip card"><div class="in">
-  <article class="qc"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots">${dots(q.diff)}</span>${c?'':'<span class="tag">New</span>'}</div><h2>${esc(q.q)}</h2>${q.type==='mc'?`<p style="margin:0;font-weight:700">${(D.opts||(D.opts=shuffle([q.a,...(q.wrong||[])]))).map((o,k)=>(D.voice?'ABCD'[k]+': ':'')+esc(o)).join(' · ')}</p>`:''}<p class="small" style="margin:auto 0 0">Tap or press space to flip</p></article>
+  <article class="qc"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots">${dots(q.diff)}</span>${c?'':'<span class="tag">New</span>'}</div><h2>${esc(q.q)}</h2><p class="small" style="margin:auto 0 0">Recall the answer, then flip</p></article>
   <article class="qc back"><div class="meta"><span class="tag" style="background:var(--sun)">Answer</span></div><h2>${esc(q.a)}</h2>${q.note?`<p style="margin:0">${esc(q.note)}</p>`:''}</article></div></div>
   ${D.voice?vbar(D.paused):''}<div id="ctl">${ctl()}</div>
   <p style="margin-top:24px"><button class="btn small" data-act="dexit">Stop for now</button></p></div></section>`;
   if(D.voice&&!D.paused)drillVoice();else if(D.voice)vstate('Paused. Tap Resume when you\'re ready.','')}
 async function drillVoice(){const D=S.D,id=D.queue[0],q=qById(id),tok=++VT.tok;if(!q)return;
-  const opts=q.type==='mc'?D.opts||(D.opts=shuffle([q.a,...(q.wrong||[])])):q.type==='tf'?['True','False']:null;
-  const prompt=q.q+(q.type==='mc'?' '+opts.map((o,k)=>`${'ABCD'[k]}: ${o}.`).join(' '):q.type==='tf'?' True or false?':'');
+  const prompt=q.q;
   vstate('Reading the card…','talk');await Voice.speak(prompt);if(!live(tok))return;
-  await askVoice(tok,prompt,{...q,opts},async r=>{if(r.pause){D.paused=true;session();return}
+  await askVoice(tok,prompt,q,async r=>{if(r.pause){D.paused=true;session();return}
     D.heard=r.skip?'':r.heard;D.ok=!!r.ok;D.suggest=r.ok?2:0;if(!D.flip)doFlip();
     vstate('','talk');await Voice.speak((r.ok?'Correct. ':'')+`The answer is ${q.a}.`+(r.ok?'':' ')+(Voice.canListen?' Good, hard, easy, or again?':''));if(!live(tok))return;
     let g=D.suggest;if(Voice.canListen){vstate('Say good, hard, easy or again','on');const rr=await Voice.listen(5000);if(!live(tok))return;const k=Voice.rating(rr.alts);if(k>=0)g=k}
     rate(g)})}
 
-function ctl(){const D=S.D,c=D.cards[D.queue[0]];if(!D.flip)return `<div class="row" style="margin-top:20px"><button class="btn big sun" data-act="flip" style="flex:1">Show answer</button></div>`;
+function ctl(){const D=S.D,c=D.cards[D.queue[0]];if(!D.flip)return `<div style="margin-top:16px">${answerBox('da','Typing is optional. You can also recall it in your head and flip.')}</div><div class="row" style="margin-top:10px"><button class="btn big" data-act="flip" style="flex:1">Show answer</button></div>`;
   const sg=D.suggest??2;
-  return `${D.heard!=null&&D.flip?`<p class="small" style="margin:14px 0 0;font-weight:700">${D.heard?`Heard “${esc(D.heard)}”: ${D.ok?'that\'s right':'not a match'}`:'Skipped'}</p>`:''}<div class="rate">${['Again','Hard','Good','Easy'].map((l,g)=>`<button class="btn ${g===sg?'sun':''}" data-act="rate" data-v="${g}">${l}<small>${fmtIv(sched(c,g))}</small></button>`).join('')}</div><p class="mut small keys" style="text-align:center">Keys 1 to 4 also work.</p>`}
+  return `${D.heard!=null&&D.flip?`<p class="small" style="margin:14px 0 0;font-weight:700">${D.heard?`You answered “${esc(D.heard)}”: ${D.ok?'that\'s right':'not a match'}`:'Skipped'}</p>`:''}<div class="rate">${['Again','Hard','Good','Easy'].map((l,g)=>`<button class="btn ${g===sg?'sun':''}" data-act="rate" data-v="${g}">${l}<small>${fmtIv(sched(c,g))}</small></button>`).join('')}</div><p class="mut small keys" style="text-align:center">Keys 1 to 4 also work.</p>`}
 function doFlip(){const D=S.D;D.flip=!D.flip;$('.flip')?.classList.toggle('on',D.flip);$('#ctl').innerHTML=ctl()}
-function rate(g){cancelVoice();const D=S.D,id=D.queue.shift();D.heard=null;D.ok=null;D.suggest=null;D.opts=null;D.cards[id]=sched(D.cards[id],g);D.n++;D.flip=false;
+function rate(g){cancelVoice();const D=S.D,id=D.queue.shift();D.heard=null;D.ok=null;D.suggest=null;D.cards[id]=sched(D.cards[id],g);D.n++;D.flip=false;
   if(g===0&&D.queue.length)D.queue.splice(Math.min(D.queue.length,3),0,id);else if(g===0)D.queue.push(id);
   saveCard(D.pid,id,D.cards[id]);session()}
 
@@ -182,49 +183,44 @@ function bank(){const b=S.bank;
   main.innerHTML=`<section class="band blue"><div class="wrap"><h1>Question bank</h1><p style="color:#e3e8ff">Every game and flashcard draws from here. Add questions any time and the whole family gets them.</p>
   <div class="row"><button class="btn sun" data-act="qnew">Add a question</button><button class="btn ghost" data-act="qimport">Import a list</button></div></div></section>
   <section class="band"><div class="wrap"><div class="fg"><label class="f">Search<input id="bq" type="search" value="${esc(b.q)}" placeholder="Words, answers or tags"></label><label class="f">Category${catSel('bcat',b.cat)}</label>
-  <label class="f">Type<select id="btype"><option value="">All types</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${b.type===k?'selected':''}>${v}</option>`).join('')}</select></label></div>
+</div>
   <div id="blist" style="margin-top:18px"></div></div></section>`;bankList()}
 function bankList(){const el=$('#blist');if(!el)return;const b=S.bank,t=b.q.trim().toLowerCase();
-  const m=S.qs.filter(q=>(!b.cat||q.cat===b.cat)&&(!b.type||q.type===b.type)&&(!t||[q.q,q.a,...(q.tags||[])].join(' ').toLowerCase().includes(t)));
-  el.innerHTML=`<p class="mut small">${m.length} of ${S.qs.length} questions</p><div class="list">${m.slice(0,b.n).map(q=>`<div class="item"><div><b>${esc(q.q)}</b><div>${esc(q.a)}</div><div class="mut small">${esc(q.cat)} · ${DIFF[q.diff]} · ${TYPES[q.type]||''}${q.tags?.length?' · '+q.tags.map(esc).join(', '):''}</div></div><button class="btn" data-act="qedit" data-id="${esc(q.id)}">Edit</button></div>`).join('')||'<div class="empty mut">No questions match.</div>'}</div>
+  const m=S.qs.filter(q=>(!b.cat||q.cat===b.cat)&&(!t||[q.q,q.a,...(q.tags||[])].join(' ').toLowerCase().includes(t)));
+  el.innerHTML=`<p class="mut small">${m.length} of ${S.qs.length} questions</p><div class="list">${m.slice(0,b.n).map(q=>`<div class="item"><div><b>${esc(q.q)}</b><div>${esc(q.a)}</div><div class="mut small">${esc(q.cat)} · ${DIFF[q.diff]}${q.tags?.length?' · '+q.tags.map(esc).join(', '):''}</div></div><button class="btn" data-act="qedit" data-id="${esc(q.id)}">Edit</button></div>`).join('')||'<div class="empty mut">No questions match.</div>'}</div>
   ${m.length>b.n?'<p><button class="btn" data-act="more">Show more</button></p>':''}`}
 
-function qForm(q){q=q||{type:'mc',diff:1,wrong:[],tags:[]};const w=q.wrong||[];
+function qForm(q){q=q||{diff:1,tags:[]};
   modal.innerHTML=`<div class="modal"><form class="panel form" data-form="q" data-id="${esc(q.id||'')}"><h2>${q.id?'Edit question':'New question'}</h2>
   <label class="f">Question<textarea name="q" required maxlength="400">${esc(q.q)}</textarea></label>
-  <div class="fg"><label class="f">Type<select name="type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${q.type===k?'selected':''}>${v}</option>`).join('')}</select></label>
-  <label class="f">Difficulty<select name="diff">${[1,2,3].map(d=>`<option value="${d}" ${q.diff===d?'selected':''}>${DIFF[d]}</option>`).join('')}</select></label></div>
-  <label class="f">Correct answer<input name="a" required maxlength="160" value="${esc(q.a)}" placeholder="For true or false, write True or False"></label>
-  <div class="fg" id="wr" ${q.type==='mc'?'':'hidden'}>${[0,1,2].map(i=>`<label class="f">Wrong answer ${i+1}<input name="w${i}" maxlength="160" value="${esc(w[i])}"></label>`).join('')}</div>
+  <div class="fg"><label class="f">Difficulty<select name="diff">${[1,2,3].map(d=>`<option value="${d}" ${q.diff===d?'selected':''}>${DIFF[d]}</option>`).join('')}</select></label></div>
+  <label class="f">Correct answer<input name="a" required maxlength="160" value="${esc(q.a)}" placeholder="Keep it short and precise"></label>
   <label class="f">Also accept, for spoken or typed answers (optional, separate with commas)<input name="alt" maxlength="200" value="${esc((q.alt||[]).join(', '))}" placeholder="USA, United States, America"></label>
-  <div class="fg"><label class="f">Category<input name="cat" required list="catlist" maxlength="40" value="${esc(q.cat)}"></label><label class="f">Tags<input name="tags" value="${esc((q.tags||[]).join(', '))}" placeholder="dinosaurs, kids"></label></div>
+  <div class="fg"><label class="f">Category<input name="cat" required list="catlist" maxlength="40" value="${esc(q.cat)}"></label><label class="f">Tags<input name="tags" value="${esc((q.tags||[]).join(', '))}" placeholder="stoicism, 20th century"></label></div>
   <datalist id="catlist">${cats().map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
-  <label class="f">Fun fact shown after answering (optional)<textarea name="note" maxlength="400">${esc(q.note)}</textarea></label>
+  <label class="f">Explanation or context shown after answering (optional)<textarea name="note" maxlength="400">${esc(q.note)}</textarea></label>
   <p id="ferr" class="small" style="color:var(--bad);margin:0"></p>
   <div class="row"><button class="btn pink">Save</button><button type="button" class="btn" data-act="close">Cancel</button>${q.id?'<button type="button" class="btn danger" data-act="qdel" style="margin-left:auto">Delete</button>':''}</div></form></div>`;
-  const f=modal.querySelector('form');f.type.onchange=()=>{$('#wr').hidden=f.type.value!=='mc'};f.q.focus()}
+  modal.querySelector('form').q.focus()}
 
-function readQ(f){const type=f.type.value,a=f.a.value.trim(),wrong=[0,1,2].map(i=>f['w'+i].value.trim()).filter(Boolean);
-  const q={q:f.q.value.trim(),type,a,wrong:type==='mc'?wrong:[],cat:f.cat.value.trim(),diff:+f.diff.value,tags:f.tags.value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean),alt:f.alt.value.split(',').map(s=>s.trim()).filter(Boolean),note:f.note.value.trim()};
-  if(type==='tf'){const t=a.toLowerCase();if(t!=='true'&&t!=='false')return 'For true or false, the answer must be True or False.';q.a=t==='true'?'True':'False'}
-  if(type==='mc'&&!wrong.length)return 'Multiple choice needs at least one wrong answer.';return q}
+function readQ(f){const a=f.a.value.trim();
+  return{q:f.q.value.trim(),type:'short',a,cat:f.cat.value.trim(),diff:+f.diff.value,tags:f.tags.value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean),alt:f.alt.value.split(',').map(s=>s.trim()).filter(Boolean),note:f.note.value.trim()}}
 
 function importForm(){modal.innerHTML=`<div class="modal"><form class="panel form" data-form="imp"><h2>Import questions</h2>
   <p class="mut" style="margin:0">Paste rows from a spreadsheet or a CSV file. The first row should be these column names (only the first two are required):</p>
-  <p style="margin:0"><code>question, answer, wrong1, wrong2, wrong3, category, difficulty, tags, note, accept</code></p>
-  <p class="mut small" style="margin:0">Rows with wrong answers become multiple choice, True or False answers become true or false, and the rest become short answer. Difficulty is 1, 2 or 3. Separate tags, and extra accepted answers, with semicolons.</p>
-  <textarea name="t" style="min-height:200px" placeholder="question,answer,wrong1,wrong2,wrong3,category,difficulty&#10;What is the capital of Peru?,Lima,Cusco,Quito,Bogotá,Geography,2"></textarea>
+  <p style="margin:0"><code>question, answer, category, difficulty, tags, note, accept</code></p>
+  <p class="mut small" style="margin:0">Every question is free recall: players type or say the answer. Rows whose answer is just True or False are skipped, and any wrong-answer columns are ignored. Difficulty is 1, 2 or 3. Separate tags, and extra accepted answers, with semicolons.</p>
+  <textarea name="t" style="min-height:200px" placeholder="question,answer,category,difficulty,tags,note,accept&#10;Who wrote the Nicomachean Ethics?,Aristotle,Philosophy,2,ethics,,"></textarea>
   <p id="ferr" class="small" style="margin:0"></p><div class="row"><button class="btn pink">Import</button><button type="button" class="btn" data-act="close">Close</button></div></form></div>`}
 
 function parseRows(t){const d=t.split('\n')[0].includes('\t')?'\t':',',rows=[];let r=[],f='',q=false;
   for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
     else if(c==='"'&&!f)q=true;else if(c===d){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
   if(f||r.length){r.push(f);rows.push(r)}return rows.map(r=>r.map(s=>s.trim())).filter(r=>r.some(Boolean))}
-function rowsToQs(rows){let h=['question','answer','wrong1','wrong2','wrong3','category','difficulty','tags','note'];
+function rowsToQs(rows){let h=['question','answer','category','difficulty','tags','note','accept'];
   if(rows[0]&&rows[0][0].toLowerCase()==='question'){h=rows[0].map(s=>s.toLowerCase());rows=rows.slice(1)}
-  return rows.map(r=>{const o={};h.forEach((k,i)=>o[k]=r[i]||'');const wrong=h.filter(k=>k.startsWith('wrong')).map(k=>o[k]).filter(Boolean),a=o.answer,tl=a.toLowerCase();
-    const type=wrong.length?'mc':(tl==='true'||tl==='false')?'tf':'short';
-    return o.question&&a?{q:o.question,a:type==='tf'?(tl==='true'?'True':'False'):a,type,wrong,cat:o.category||'General',diff:Math.min(3,Math.max(1,parseInt(o.difficulty)||1)),tags:(o.tags||'').split(/[;|]/).map(s=>s.trim().toLowerCase()).filter(Boolean),alt:(o.accept||o['also accept']||o.alt||'').split(/[;|]/).map(s=>s.trim()).filter(Boolean),note:o.note||o.explanation||o.fact||''}:null}).filter(Boolean)}
+  return rows.map(r=>{const o={};h.forEach((k,i)=>o[k]=r[i]||'');const a=o.answer.trim(),tl=a.toLowerCase();
+    return o.question&&a&&tl!=='true'&&tl!=='false'?{q:o.question,a,type:'short',cat:o.category||'General',diff:Math.min(3,Math.max(1,parseInt(o.difficulty)||1)),tags:(o.tags||'').split(/[;|]/).map(s=>s.trim().toLowerCase()).filter(Boolean),alt:(o.accept||o['also accept']||o.alt||'').split(/[;|]/).map(s=>s.trim()).filter(Boolean),note:o.note||o.explanation||o.fact||''}:null}).filter(Boolean)}
 
 function players(){
   main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Players</h1><p style="color:#e3e8ff">Everyone gets their own scores and their own flashcard schedule.</p></div></section>
@@ -254,14 +250,17 @@ function addPlayer(f){const name=f.name.value.trim();if(!name)return;
 document.addEventListener('submit',async e=>{const f=e.target;e.preventDefault();const k=f.dataset.form;
   if(k==='addp')return addPlayer(f);
   if(k==='join')return joinRoom(f.code.value,S.jpid||ls.get('me')||'');
-  if(k==='q'){const q=readQ(f);if(typeof q==='string'){$('#ferr').textContent=q;return}q.at=Date.now();W('questions',f.dataset.id||uid(),q);modal.innerHTML=''}
+  if(k==='ga'){const G=S.G,m=G&&G.phase==='ask'&&typed(G.qs[G.i],f.a.value);if(!m)return f.a.focus();cancelVoice();G.heard=m.heard;return answer(m.ok)}
+  if(k==='da'){const D=S.D,q=D&&qById(D.queue[0]),m=q&&!D.flip&&typed(q,f.a.value);if(!m)return f.a.focus();cancelVoice();D.heard=m.heard;D.ok=m.ok;D.suggest=m.ok?2:0;return doFlip()}
+  if(k==='ja'){const t=f.a.value.trim(),st=S.R&&S.R.state;if(!t||!st)return;cancelVoice();vstate('Sent “'+t+'”','talk');f.querySelector('button').disabled=true;return sendEv({t:'answer',i:st.i,pid:S.R.pid,typed:t})}
+  if(k==='q'){const q=readQ(f);if(typeof q==='string'){$('#ferr').textContent=q;return}q.at=Date.now();const old=f.dataset.id&&Store.mem.questions.get(f.dataset.id);if(old&&old.v)q.v=old.v;W('questions',f.dataset.id||uid(),q);modal.innerHTML=''}
   if(k==='imp'){const qs=rowsToQs(parseRows(f.t.value)),out=$('#ferr');if(!qs.length){out.textContent='No questions found. Check that each row has a question and an answer.';return}
     const now=Date.now();qs.forEach((q,i)=>W('questions',uid()+i,{...q,at:now+i}));
     out.textContent=`Imported ${qs.length} questions.`;f.t.value=''}});
 
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='gcat'){S.setup.cat=t.value;play()}if(t.id==='tcat'&&S.T){S.T.set.cat=t.value;tv()}if(t.id==='dcat'){S.dset.cat=t.value;drill()}
-  if(t.id==='bcat'){S.bank.cat=t.value;S.bank.n=60;bankList()}if(t.id==='btype'){S.bank.type=t.value;S.bank.n=60;bankList()}});
+  if(t.id==='bcat'){S.bank.cat=t.value;S.bank.n=60;bankList()}});
 document.addEventListener('input',e=>{if(e.target.id==='bq'){S.bank.q=e.target.value;S.bank.n=60;bankList()}});
 
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id,u=S.setup;
@@ -279,8 +278,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'tvclose':{const T=S.T;cancelVoice();clearTimeout(T&&T.timer);S.T=null;tv();document.body.classList.remove('tvmode');break}
   case 'jp':S.jcode=document.querySelector('[data-form=join] [name=code]')?.value||'';S.jpid=id;join();break;
   case 'jstart':sendEv({t:'start'});break;case 'jnext':sendEv({t:'next'});break;case 'joverride':sendEv({t:'override'});break;
-  case 'jpick':sendEv({t:'answer',i:S.R.state.i,pid:S.R.pid,choice:+v});b.classList.add('ok');break;
-  case 'jself':sendEv({t:'answer',i:S.R.state.i,pid:S.R.pid,selfJudge:v==='1'});break;
+  case 'jskip':cancelVoice();sendEv({t:'answer',i:S.R.state.i,pid:S.R.pid,cmd:'skip'});break;
   case 'jlisten':{cancelVoice();const st=S.R.state;S.R.heardKey=st.i+':'+st.retry;phoneTurn({...st,say:null});break}
   case 'jleave':{const R=S.R;if(R){sendEv({t:'leave'});clearTimeout(R.timer)}cancelVoice();S.R=null;join();break}
   case 'gvoice':u.voice=v==='1';ls.set('voice',v);play();break;
@@ -290,7 +288,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
     if(S.view==='play'){const G=S.G;if(G.phase!=='ask')break;await askVoice(tok,gamePrompt(G),G.qs[G.i],r=>{if(r.pause){G.paused=true;game();return}G.heard=r.skip?'':r.heard;if(r.index>=0)G.pick=r.index;answer(!!r.ok)})}
     else drillVoice();break}
   case 'override':{const G=S.G,q=G.qs[G.i],P=G.players[G.i%G.players.length];if(G.right)break;cancelVoice();G.right=true;P.right++;P.score+=q.diff;P.missed=P.missed.filter(x=>x!==q.id);G.paused=true;game();break}
-  case 'pick':{cancelVoice();const q=S.G.qs[S.G.i];S.G.pick=+v;answer(q.opts[+v]===q.a);break}
+  case 'giveup':cancelVoice();S.G.heard='';answer(false);break;
   case 'reveal':cancelVoice();S.G.phase='judge';game();break;case 'judge':answer(v==='1');break;
   case 'next':cancelVoice();S.G.paused=false;nextQ();break;
   case 'quit':cancelVoice();S.G.qs=S.G.qs.slice(0,S.G.i+(S.G.phase==='done'?1:0));if(!S.G.qs.length){S.G=null;play()}else endGame();break;
@@ -321,7 +319,7 @@ async function rapi(method,path,body){const r=await fetch('/api/room'+path,{meth
   const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Error '+r.status),{status:r.status});return j}
 const DEV=ls.get('ft-dev')||(()=>{const d=uid();ls.set('ft-dev',d);return d})();
 const IS_TV=/AFT|AFTM|AFTS|Silk\/.*TV|SMART-TV|SmartTV|BRAVIA|Android TV|GoogleTV|CrKey|Tizen|Web0S/i.test(navigator.userAgent);
-const tvPrompt=(T,q,P)=>`${T.players.length>1?P.name+', ':''}question ${T.i+1}. ${q.cat}. ${q.q}${q.type==='mc'?' '+q.opts.map((o,k)=>`${'ABCD'[k]}: ${o}.`).join(' '):q.type==='tf'?' True or false?':''}`;
+const tvPrompt=(T,q,P)=>`${T.players.length>1?P.name+', ':''}question ${T.i+1}. ${q.cat}. ${q.q}`;
 
 /* ----- TV (host) ----- */
 function tv(){const a=document.activeElement,fk=a&&a.dataset&&a.dataset.act?`[data-act="${a.dataset.act}"]${a.dataset.v!=null?`[data-v="${a.dataset.v}"]`:''}`:null;document.body.classList.toggle('tvmode',!!S.T&&S.view==='tv');tvRender();const t=fk&&document.querySelector(fk);if(t)t.focus({preventScroll:true});else if(IS_TV)document.querySelector('main .btn.pink:not([disabled]),main .btn.sun:not([disabled])')?.focus({preventScroll:true})}
@@ -349,15 +347,14 @@ function tvRender(){const T=S.T;
     <div class="score tvscore">${T.players.map(p=>`<span class="${p===P?'on':''}">${pName(p)} ${p.score}</span>`).join('')}<span class="mut" style="margin-left:auto">Code ${esc(T.code)}</span></div>
     <p class="turn tvturn">Question ${T.i+1} of ${T.qs.length} · <span style="color:${esc(P.color)}">${esc(P.name)}</span>'s turn</p>
     <article class="qc tvq"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots">${dots(q.diff)}</span></div><h2>${esc(q.q)}</h2></article>
-    ${q.opts?`<div class="choices tvchoices">${q.opts.map((o,k)=>`<div class="choice ${done?(o===q.a?'ok':k===R.pick?'no':''):''}"><b class="mut">${'ABCD'[k]}</b>&nbsp; ${esc(o)}</div>`).join('')}</div>`:''}
-    ${done?`<div class="fb ${R.ok?'ok':'no'} tvfb">${R.heard?`<p class="small" style="margin:0 0 6px">${esc(P.name)} said “${esc(R.heard)}”</p>`:''}${R.ok?`Correct! +${q.diff} for ${esc(P.name)}.`:`The answer is <b>${esc(q.a)}</b>.`}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>`
+    ${done?`<div class="fb ${R.ok?'ok':'no'} tvfb">${R.heard?`<p class="small" style="margin:0 0 6px">${esc(P.name)} answered “${esc(R.heard)}”</p>`:''}${R.ok?`Correct! +${q.diff} for ${esc(P.name)}.`:`The answer is <b>${esc(q.a)}</b>.`}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>`
       :`<div class="vs ${T.phase==='listen'?'on':'talk'} tvwait"><i></i><span>${T.phase==='listen'?`${esc(P.name)}, answer on your phone${T.hint?' · '+esc(T.hint):''}`:'Reading the question…'}</span></div>`}
     <div class="row" style="margin-top:20px">${done?`<button class="btn big pink" data-act="tvnext">${T.i+1<T.qs.length?'Next question':'See the results'}</button>${!R.ok&&R.heard?'<button class="btn big" data-act="tvoverride">Count it as right</button>':''}`:`<button class="btn" data-act="tvrepeat">Read it again</button><button class="btn" data-act="tvskip">Skip</button>`}<button class="btn" data-act="tvpause">${T.paused?'Resume':'Pause'}</button><button class="btn" data-act="tvend">End game</button></div></div></section>`}
 function tvSeated(T){const seen=new Set(),out=[];for(const s of Object.values(T.seats)){const p=pById(s.pid);if(p&&!seen.has(p.id)){seen.add(p.id);out.push(p)}}return out}
 function tvState(T){const base={code:T.code,phase:T.phase,read:T.set.read,players:(T.phase==='lobby'?tvSeated(T).map(p=>({id:p.id,name:p.name,color:p.color,score:0})):T.players.map(p=>({id:p.id,name:p.name,color:p.color,score:p.score,right:p.right,total:p.total}))),seats:T.seats,say:T.say||null,hint:T.hint||'',retry:T.retry||0,paused:!!T.paused};
   if(T.phase==='lobby'||T.phase==='end')return base;
   const q=T.qs[T.i],P=T.players[T.i%T.players.length];
-  return{...base,i:T.i,total:T.qs.length,turn:P.id,q:{q:q.q,cat:q.cat,diff:q.diff,type:q.type,opts:q.opts},result:T.phase==='done'?{...T.result,answer:q.a,note:q.note||''}:null}}
+  return{...base,i:T.i,total:T.qs.length,turn:P.id,q:{q:q.q,cat:q.cat,diff:q.diff},result:T.phase==='done'?{...T.result,answer:q.a,note:q.note||''}:null}}
 let tvPub=Promise.resolve();
 function tvPublish(){const T=S.T;if(!T)return;const st=tvState(T);tvPub=tvPub.then(()=>rapi('PUT','/'+T.code,{state:st})).catch(e=>note('TV game: '+e.message));if(S.view==='tv')tv()}
 async function tvOpen(){Voice.speak(' ');let r;try{r=await rapi('POST','')}catch(e){return note('Could not open a TV game: '+e.message)}
@@ -376,14 +373,14 @@ function tvEvent(T,ev){
   if(ev.cmd==='skip')return tvJudge(false,'');
   if(ev.cmd==='pause'){T.paused=true;tvPublish();return}
   const q=T.qs[T.i];
-  if(Number.isInteger(ev.choice)&&q.opts)return tvJudge(q.opts[ev.choice]===q.a,q.opts[ev.choice],ev.choice);
+  if(typeof ev.typed==='string'&&ev.typed.trim()){const m=typed(q,ev.typed);return tvJudge(m.ok,m.heard)}
   if(ev.selfJudge!=null)return tvJudge(!!ev.selfJudge,ev.selfJudge?'(said it out loud)':'');
   const m=Voice.match(q,ev.alts||[]);
   if(m.unclear){T.retry=(T.retry||0)+1;T.hint=ev.alts&&ev.alts.length?`heard “${ev.alts[0]}”, try again`:'didn\'t catch that, try again';if(T.set.read==='tv')Voice.speak('Sorry, try again.');tvPublish();return}
   tvJudge(m.ok,(ev.alts||[])[0]||'',m.index)}
 function tvStart(){const T=S.T,u=T.set,players=tvSeated(T);if(!players.length)return;
   const pool=shuffle(poolFor(u.cat,u.diff)),n=Math.min(pool.length,players.length*u.rounds),even=n-n%players.length;
-  T.qs=pool.slice(0,even||n).map(q=>({...q,opts:q.type==='mc'?shuffle([q.a,...(q.wrong||[])]):q.type==='tf'?['True','False']:null}));
+  T.qs=pool.slice(0,even||n);
   T.players=players.map(p=>({id:p.id,name:p.name,color:p.color,score:0,right:0,total:0,missed:[]}));T.i=0;T.paused=false;tvAsk()}
 const sayTime=t=>1200+t.length*65;
 async function tvSay(T,text){if(T.set.read==='tv'){await Voice.speak(text)}else{T.say={id:uid(),text};tvPublish();await wait(sayTime(text))}}
@@ -423,9 +420,7 @@ function join(){const R=S.R;
     else if(!mine)body+=`<div class="vs talk"><i></i><span>${esc(st.players.find(p=>p.id===st.turn)?.name||'')} is answering…</span></div>`;
     else if(st.phase==='ask')body+=`<div class="vs talk"><i></i><span>Listen to the TV…</span></div>`;
     else body+=`<div id="vs" class="vs"><i></i><span>Your turn!</span>${Voice.canListen?'<button class="btn small" data-act="jlisten">Speak</button>':''}</div>
-      ${q.opts?`<div class="choices">${q.opts.map((o,k)=>`<button class="choice" data-act="jpick" data-v="${k}"><b class="mut">${'ABCD'[k]}</b>&nbsp; ${esc(o)}</button>`).join('')}</div>`
-        :`<div class="row" style="margin-top:14px"><button class="btn" data-act="jself" data-v="1">I said it right</button><button class="btn" data-act="jself" data-v="0">I don't know</button></div>`}
-      ${Voice.canListen?'':'<p class="mut small">This browser can\'t listen, so tap your answer.</p>'}`}
+      <div style="margin-top:14px">${answerBox('ja',Voice.canListen?'Or tap Speak and say it.':'')}</div><div class="row" style="margin-top:10px"><button class="btn" data-act="jskip">I don't know</button></div>`}
   main.innerHTML=`<section class="band"><div class="narrow">${head}${body}<p style="margin-top:24px"><button class="btn small" data-act="jleave">Leave the TV game</button></p></div></section>`;
   if(st.phase==='listen'&&st.turn===R.pid&&!st.paused){const key=st.i+':'+st.retry;if(R.heardKey!==key){R.heardKey=key;phoneTurn(st)}}}
 async function phoneTurn(st){const R=S.R,tok=++VT.tok;
@@ -462,7 +457,7 @@ if(IS_TV)document.documentElement.classList.add('is-tv');
 
 /* ---------- data, sync and sign-in ---------- */
 function derive(){const M=Store.mem;
-  S.qs=[...M.questions].map(([id,x])=>({...x,id,diff:Math.min(3,Math.max(1,+x.diff||1)),wrong:Array.isArray(x.wrong)?x.wrong:[],tags:Array.isArray(x.tags)?x.tags:[],alt:Array.isArray(x.alt)?x.alt:[]})).sort((a,b)=>(a.at||0)-(b.at||0));
+  S.qs=[...M.questions].map(([id,x])=>({...x,id,diff:Math.min(3,Math.max(1,+x.diff||1)),type:'short',tags:Array.isArray(x.tags)?x.tags:[],alt:Array.isArray(x.alt)?x.alt:[]})).sort((a,b)=>(a.at||0)-(b.at||0));
   S.players=[...M.players].map(([id,x])=>({...x,id})).sort((a,b)=>(a.at||0)-(b.at||0));
   S.setup.pids=S.setup.pids.filter(pById);
   const p={};for(const c of M.cards.values()){if(!c||!c.pid)continue;(p[c.pid]||(p[c.pid]={}))[c.qid]=c}
@@ -476,8 +471,14 @@ function loginView(msg){document.body.innerHTML=`<div class="login"><form class=
   document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,err=document.getElementById('lerr');f.querySelector('button').disabled=true;err.textContent='Checking…';
     try{if(await Store.login(f.p.value.trim()))location.reload();else{err.textContent='That passphrase is not right.';f.querySelector('button').disabled=false}}
     catch(x){err.textContent=navigator.onLine?'Could not reach the server: '+x.message:'You are offline. Connect to the internet to join the first time.';f.querySelector('button').disabled=false}})}
-async function seedIfEmpty(){if(Store.seen.questions.size||Store.status.state!=='ok')return;
-  try{const qs=await (await fetch('/starter.json')).json();if(Store.seen.questions.size)return;for(const q of qs){const{id,...rest}=q;W('questions',id,rest)}}catch(e){console.warn('Starter deck not loaded',e)}}
+/* Loads the starter deck into an empty bank, and replaces starter questions from an older deck version (the first deck had multiple choice). */
+async function seedStarter(){if(Store.status.state!=='ok')return;const Q=Store.mem.questions,empty=!Store.seen.questions.size;
+  const stale=[...Q].filter(([id,x])=>/^s\d{3}$/.test(id)&&x&&(x.v||1)<2);if(!empty&&!stale.length)return;
+  let qs;try{qs=await (await fetch('/starter.json',{cache:'no-store'})).json()}catch(e){return console.warn('Starter deck not loaded',e)}
+  if(empty){if(Store.seen.questions.size)return;for(const q of qs){const{id,...rest}=q;W('questions',id,rest)}return}
+  const byId=new Map(qs.map(q=>[q.id,q]));
+  for(const[id]of stale){const n=byId.get(id);if(n){const{id:_,...rest}=n;W('questions',id,rest)}else Store.remove('questions',id);
+    for(const k of [...Store.mem.cards.keys()])if(k.endsWith('~'+id))Store.remove('cards',k)}}
 function exportFile(){const blob=new Blob([JSON.stringify(Store.exportAll(),null,1)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='family-trivia-backup-'+new Date().toLocaleDateString('en-CA')+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
@@ -486,7 +487,7 @@ function exportFile(){const blob=new Blob([JSON.stringify(Store.exportAll(),null
   derive();S.ready=true;route();
   let last=0;Store.on(st=>{showSync(st);if(st.needsLogin&&st.state==='login'&&!Store.seen.players.size&&!Store.seen.questions.size)return loginView('Please sign in again.');
     derive();const now=Date.now();if(now-last>150){last=now;refresh()}else setTimeout(refresh,160)});
-  await Store.sync();await seedIfEmpty();
+  await Store.sync();await seedStarter();
   if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 })();
 
