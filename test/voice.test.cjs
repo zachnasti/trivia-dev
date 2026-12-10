@@ -13,7 +13,7 @@ for (const x of deck) for (const a of [x.a, ...(x.alt || [])]) { const r = V.mat
 for (const x of deck) (x.type === 'short' && !x.wrong && !/^(true|false)$/i.test(x.a)) ? pass++ : (failN++, console.log('FAIL type', x.id));
 
 t('abundant gas', 'nitrogen', true); t('abundant gas', 'oxygen', false); t('abundant gas', 'its nitrogen', true);
-t('general theory', 'Einstein', true); t('general theory', 'albert einstien', true); t('general theory', 'Newton', false);
+t('general theory', 'Einstein', true); t('general theory', 'albert einstien', true); t('general theory', 'Albert', false); t('general theory', 'Newton', false);
 t('ATP', 'mitochondria', true); t('ATP', 'mitocondria', true); t('ATP', 'nucleus', false);
 t('Berlin Wall', '1989', true); t('Berlin Wall', 'nineteen eighty nine', true); t('Berlin Wall', '1988', false);
 t('Hastings', 'ten sixty six', true); t('Hastings', '1066', true);
@@ -35,6 +35,24 @@ t('MCM', 'nineteen hundred', true); t('MCM', '1900', true); t('MCM', '2100', fal
 t('1 to 100', '5050', true); t('1 to 100', 'five thousand fifty', true);
 t('Vesuvius', 'pompeii', true); t('Vesuvius', 'pompei', true); t('Vesuvius', 'Rome', false);
 
+// Jeopardy strictness: typos and small mispronunciations pass, missing words fail.
+t('Paradise Lost', 'paradise', false); t('Paradise Lost', 'Milton', true); t('Paradise Lost', 'jon milton', true);
+t('Persistence of Memory', 'Dali', true); t('Persistence of Memory', 'salvador dahli', true);
+t('Guggenheim', 'Frank Wright', false); t('Guggenheim', 'Wright', false); t('Guggenheim', 'frank loyd wright', true);
+t('Magic Flute', 'Mozart', true); t('Magic Flute', 'amadeus', false);
+t('general theory', 'who is albert einstein', true);
+t('1919 treaty', 'treaty of versailles', true); t('1919 treaty', 'treaty versailles', true); t('1919 treaty', 'the treaty', false); t('1919 treaty', 'versales', true);
+t('Moby-Dick', 'ishmael', true); t('Moby-Dick', 'ismael', true);
+t('Suleiman', 'Ottoman', true); t('Suleiman', 'Roman', false); t('Suleiman', 'Ottoman Empire', true);
+t('carpe diem', 'seize', false); t('carpe diem', 'seize the day', true);
+t('Leviathan', 'thomas hobbs', true); t('Leviathan', 'thomas', false);
+t('Bastille', 'seventeen eighty nine', true); t('Bastille', '1798', false);
+t('Machu Picchu', 'the incas', true); t('Machu Picchu', 'aztec', false);
+t('dodecagon have', '12', true); t('dodecagon have', '11', false);
+t('Vesuvius', 'pompeii and herculaneum', true);
+t('a priori', 'before', false); t('a priori', 'before experience', true);
+t('each virtue is a mean', 'two vices', true); t('each virtue is a mean', 'vices', true); t('each virtue is a mean', 'two virtues', false);
+t('abundant gas', 'oxygen or nitrogen', false); t('abundant gas', 'nitrogen gas', true);
 console.log('commands', V.command(['say that again']), V.command(['skip']), V.command(["i don't know"]), V.command(['Mars']));
 console.log('ratings', V.rating(['easy']), V.rating(['again']), V.rating(['okay']), V.rating(['mars']));
 console.log(`${pass} passed, ${failN} failed`);

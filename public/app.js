@@ -5,7 +5,8 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const DIFF=['Any','Easy','Medium','Hard'];
 const COLORS=['#ff4f81','#2348d8','#17924d','#ff8a1f','#8b5cf6','#0ea5b7','#dc3049','#a16207'];
 const DAY=864e5;
-const S={ready:false,qs:[],players:[],prog:{},games:[],view:'home',
+const DEFAULT_SET='gk',DEFAULT_SET_NAME='General Knowledge';
+const S={ready:false,all:[],qs:[],sets:[],set:ls.get('ft-set')||DEFAULT_SET,players:[],prog:{},games:[],view:'home',
   setup:{pids:[],cat:'',diff:0,rounds:5,voice:ls.get('voice')==='1'},dset:{pid:ls.get('me')||'',cat:'',newMax:10,voice:ls.get('dvoice')==='1'},G:null,D:null,bank:{q:'',cat:'',type:'',n:60}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const cats=()=>[...new Set(S.qs.map(q=>q.cat).filter(Boolean))].sort();
@@ -44,6 +45,13 @@ function home(){
   <div><h3>Recent games</h3><div class="list" style="margin-top:12px">${recent||'<p class="mut">No games yet. The first one goes here.</p>'}</div></div></div></section>`}
 
 function playerChips(sel,multi){return S.players.map(p=>`<button class="chip" data-act="${multi?'tp':'dp'}" data-id="${esc(p.id)}" aria-pressed="${multi?sel.includes(p.id):sel===p.id}">${pName(p)}</button>`).join('')}
+const setName=id=>(S.sets.find(x=>x.id===id)||{}).name||'';
+function setBar(dark){return `<label class="f setbar${dark?' dark':''}">Question set<select id="sset">${S.sets.map(x=>`<option value="${esc(x.id)}" ${x.id===S.set?'selected':''}>${esc(x.name)} (${S.all.filter(q=>q.set===x.id).length})</option>`).join('')}</select></label>`}
+function pickSet(id){S.set=id;ls.set('ft-set',id);S.setup.cat='';S.dset.cat='';S.bank.cat='';S.bank.n=60;if(S.T&&S.T.set)S.T.set.cat='';derive();render()}
+function setForm(x){modal.innerHTML=`<div class="modal"><form class="panel form" data-form="set" data-id="${esc(x?x.id:'')}"><h2>${x?'Rename set':'New question set'}</h2>
+  <label class="f">Name<input name="name" required maxlength="60" value="${esc(x?x.name:'')}" placeholder="e.g. Stoic philosophy, World capitals"></label>
+  <label class="f">Description (optional)<textarea name="note" maxlength="300">${esc(x?x.note:'')}</textarea></label>
+  <div class="row"><button class="btn pink">Save</button><button type="button" class="btn" data-act="close">Cancel</button></div></form></div>`;modal.querySelector('input').focus()}
 function catSel(id,v){return `<select id="${id}"><option value="">All categories</option>${cats().map(c=>`<option ${c===v?'selected':''}>${esc(c)}</option>`).join('')}</select>`}
 function seg(act,vals,cur,lab){return vals.map((v,i)=>`<button class="chip" data-act="${act}" data-v="${v}" aria-pressed="${v===cur}">${esc(lab?lab[i]:v)}</button>`).join('')}
 function poolFor(cat,diff){return S.qs.filter(q=>(!cat||q.cat===cat)&&(!diff||q.diff===diff))}
@@ -56,7 +64,7 @@ function play(){
   <div class="row"><a class="btn ghost" href="#tv">Play on a TV</a><a class="btn ghost" href="#join">Join a TV game</a></div></div></section>
   <section class="band"><div class="narrow form panel">
   <div><h3>Who's playing?</h3><div class="row" style="margin-top:10px">${playerChips(u.pids,true)||'<span class="mut">No players yet.</span>'}</div>${addPlayerForm}</div>
-  <div class="fg"><label class="f">Category${catSel('gcat',u.cat)}</label></div>
+  <div class="fg">${setBar()}<label class="f">Category${catSel('gcat',u.cat)}</label></div>
   <div><h3>Difficulty</h3><div class="row" style="margin-top:10px">${seg('gdiff',[0,1,2,3],u.diff,DIFF)}</div></div>
   <div><h3>Questions per player</h3><div class="row" style="margin-top:10px">${seg('grounds',[3,5,10],u.rounds)}</div></div>
   ${modeChooser('gvoice',u.voice)}
@@ -140,7 +148,7 @@ function drill(){if(S.D)return session();
   main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Flashcards</h1><p style="color:#e3e8ff">Recall each answer from memory (type it if you like), flip the card, then rate how well you knew it. Cards you find easy come back weeks later; tricky ones come back soon.</p></div></section>
   <section class="band"><div class="narrow form panel"><div><h3>Who's practicing?</h3><div class="row" style="margin-top:10px">${playerChips(u.pid,false)||'<span class="mut">No players yet.</span>'}</div>${addPlayerForm}</div>
   ${st?`<div class="stat"><div><b>${st.due}</b>due now</div><div><b>${st.fresh}</b>not seen yet</div><div><b>${st.learned}</b>learned</div></div>`:''}
-  <div class="fg"><label class="f">Category${catSel('dcat',u.cat)}</label></div>
+  <div class="fg">${setBar()}<label class="f">Category${catSel('dcat',u.cat)}</label></div>
   <div><h3>New cards this session</h3><div class="row" style="margin-top:10px">${seg('dnew',[0,5,10,20],u.newMax)}</div></div>
   ${modeChooser('dvoice',u.voice)}
   <button class="btn big pink" data-act="dstart" ${!st||!(st.due||(st.fresh&&u.newMax))?'disabled':''}>${!st?'Pick a player':st.due||(st.fresh&&u.newMax)?`Start (${st.due+Math.min(st.fresh,u.newMax)} cards)`:'All caught up for now'}</button></div></section>`}
@@ -180,8 +188,9 @@ function rate(g){cancelVoice();const D=S.D,id=D.queue.shift();D.heard=null;D.ok=
   saveCard(D.pid,id,D.cards[id]);session()}
 
 function bank(){const b=S.bank;
-  main.innerHTML=`<section class="band blue"><div class="wrap"><h1>Question bank</h1><p style="color:#e3e8ff">Every game and flashcard draws from here. Add questions any time and the whole family gets them.</p>
-  <div class="row"><button class="btn sun" data-act="qnew">Add a question</button><button class="btn ghost" data-act="qimport">Import a list</button></div></div></section>
+  main.innerHTML=`<section class="band blue"><div class="wrap"><h1>Question sets</h1><p style="color:#e3e8ff">Games and flashcards draw from the set you pick. Add questions any time and the whole family gets them.</p>
+  <div class="row" style="align-items:flex-end">${setBar(true)}<button class="btn ghost" data-act="setnew">New set</button><button class="btn ghost" data-act="setedit">Rename</button>${S.qs.length||S.sets.length<2?'':'<button class="btn ghost" data-act="setdel">Delete empty set</button>'}</div>
+  <div class="row"><button class="btn sun" data-act="qnew">Add a question</button><button class="btn ghost" data-act="qimport">Import into this set</button></div></div></section>
   <section class="band"><div class="wrap"><div class="fg"><label class="f">Search<input id="bq" type="search" value="${esc(b.q)}" placeholder="Words, answers or tags"></label><label class="f">Category${catSel('bcat',b.cat)}</label>
 </div>
   <div id="blist" style="margin-top:18px"></div></div></section>`;bankList()}
@@ -193,7 +202,7 @@ function bankList(){const el=$('#blist');if(!el)return;const b=S.bank,t=b.q.trim
 function qForm(q){q=q||{diff:1,tags:[]};
   modal.innerHTML=`<div class="modal"><form class="panel form" data-form="q" data-id="${esc(q.id||'')}"><h2>${q.id?'Edit question':'New question'}</h2>
   <label class="f">Question<textarea name="q" required maxlength="400">${esc(q.q)}</textarea></label>
-  <div class="fg"><label class="f">Difficulty<select name="diff">${[1,2,3].map(d=>`<option value="${d}" ${q.diff===d?'selected':''}>${DIFF[d]}</option>`).join('')}</select></label></div>
+  <div class="fg"><label class="f">Set<select name="set">${S.sets.map(x=>`<option value="${esc(x.id)}" ${x.id===(q.set||S.set)?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label class="f">Difficulty<select name="diff">${[1,2,3].map(d=>`<option value="${d}" ${q.diff===d?'selected':''}>${DIFF[d]}</option>`).join('')}</select></label></div>
   <label class="f">Correct answer<input name="a" required maxlength="160" value="${esc(q.a)}" placeholder="Keep it short and precise"></label>
   <label class="f">Also accept, for spoken or typed answers (optional, separate with commas)<input name="alt" maxlength="200" value="${esc((q.alt||[]).join(', '))}" placeholder="USA, United States, America"></label>
   <div class="fg"><label class="f">Category<input name="cat" required list="catlist" maxlength="40" value="${esc(q.cat)}"></label><label class="f">Tags<input name="tags" value="${esc((q.tags||[]).join(', '))}" placeholder="stoicism, 20th century"></label></div>
@@ -204,9 +213,9 @@ function qForm(q){q=q||{diff:1,tags:[]};
   modal.querySelector('form').q.focus()}
 
 function readQ(f){const a=f.a.value.trim();
-  return{q:f.q.value.trim(),type:'short',a,cat:f.cat.value.trim(),diff:+f.diff.value,tags:f.tags.value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean),alt:f.alt.value.split(',').map(s=>s.trim()).filter(Boolean),note:f.note.value.trim()}}
+  return{q:f.q.value.trim(),type:'short',set:f.set.value||S.set,a,cat:f.cat.value.trim(),diff:+f.diff.value,tags:f.tags.value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean),alt:f.alt.value.split(',').map(s=>s.trim()).filter(Boolean),note:f.note.value.trim()}}
 
-function importForm(){modal.innerHTML=`<div class="modal"><form class="panel form" data-form="imp"><h2>Import questions</h2>
+function importForm(){modal.innerHTML=`<div class="modal"><form class="panel form" data-form="imp"><h2>Import into ${esc(setName(S.set))}</h2>
   <p class="mut" style="margin:0">Paste rows from a spreadsheet or a CSV file. The first row should be these column names (only the first two are required):</p>
   <p style="margin:0"><code>question, answer, category, difficulty, tags, note, accept</code></p>
   <p class="mut small" style="margin:0">Every question is free recall: players type or say the answer. Rows whose answer is just True or False are skipped, and any wrong-answer columns are ignored. Difficulty is 1, 2 or 3. Separate tags, and extra accepted answers, with semicolons.</p>
@@ -249,16 +258,18 @@ function addPlayer(f){const name=f.name.value.trim();if(!name)return;
 
 document.addEventListener('submit',async e=>{const f=e.target;e.preventDefault();const k=f.dataset.form;
   if(k==='addp')return addPlayer(f);
+  if(k==='set'){const name=f.name.value.trim();if(!name)return;const id=f.dataset.id||uid(),old=Store.mem.sets.get(id)||{};W('sets',id,{...old,name,note:f.note.value.trim(),at:old.at||Date.now()});modal.innerHTML='';return pickSet(id)}
   if(k==='join')return joinRoom(f.code.value,S.jpid||ls.get('me')||'');
   if(k==='ga'){const G=S.G,m=G&&G.phase==='ask'&&typed(G.qs[G.i],f.a.value);if(!m)return f.a.focus();cancelVoice();G.heard=m.heard;return answer(m.ok)}
   if(k==='da'){const D=S.D,q=D&&qById(D.queue[0]),m=q&&!D.flip&&typed(q,f.a.value);if(!m)return f.a.focus();cancelVoice();D.heard=m.heard;D.ok=m.ok;D.suggest=m.ok?2:0;return doFlip()}
   if(k==='ja'){const t=f.a.value.trim(),st=S.R&&S.R.state;if(!t||!st)return;cancelVoice();vstate('Sent “'+t+'”','talk');f.querySelector('button').disabled=true;return sendEv({t:'answer',i:st.i,pid:S.R.pid,typed:t})}
-  if(k==='q'){const q=readQ(f);if(typeof q==='string'){$('#ferr').textContent=q;return}q.at=Date.now();const old=f.dataset.id&&Store.mem.questions.get(f.dataset.id);if(old&&old.v)q.v=old.v;W('questions',f.dataset.id||uid(),q);modal.innerHTML=''}
+  if(k==='q'){const q=readQ(f);if(typeof q==='string'){$('#ferr').textContent=q;return}q.at=Date.now();const old=f.dataset.id&&Store.mem.questions.get(f.dataset.id);if(old&&old.v)q.v=1e9;W('questions',f.dataset.id||uid(),q);modal.innerHTML=''}
   if(k==='imp'){const qs=rowsToQs(parseRows(f.t.value)),out=$('#ferr');if(!qs.length){out.textContent='No questions found. Check that each row has a question and an answer.';return}
-    const now=Date.now();qs.forEach((q,i)=>W('questions',uid()+i,{...q,at:now+i}));
+    const now=Date.now();qs.forEach((q,i)=>W('questions',uid()+i,{...q,set:S.set,at:now+i}));
     out.textContent=`Imported ${qs.length} questions.`;f.t.value=''}});
 
 document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='sset')return pickSet(t.value);
   if(t.id==='gcat'){S.setup.cat=t.value;play()}if(t.id==='tcat'&&S.T){S.T.set.cat=t.value;tv()}if(t.id==='dcat'){S.dset.cat=t.value;drill()}
   if(t.id==='bcat'){S.bank.cat=t.value;S.bank.n=60;bankList()}});
 document.addEventListener('input',e=>{if(e.target.id==='bq'){S.bank.q=e.target.value;S.bank.n=60;bankList()}});
@@ -299,6 +310,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'flip':if(S.D.voice&&!S.D.flip)cancelVoice();doFlip();break;
   case 'rate':rate(+v);break;
   case 'dexit':cancelVoice();S.D=null;drill();break;
+  case 'setnew':setForm();break;case 'setedit':setForm(S.sets.find(x=>x.id===S.set));break;
+  case 'setdel':if(S.qs.length)break;if(b.dataset.sure){Store.remove('sets',S.set);pickSet((S.sets.find(x=>x.id!==S.set)||{}).id||DEFAULT_SET)}else{b.dataset.sure=1;b.textContent='Tap again to delete'}break;
   case 'qnew':qForm();break;case 'qedit':qForm(qById(id));break;case 'qimport':importForm();break;
   case 'syncnow':Store.sync();break;case 'export':exportFile();break;
   case 'forget':if(b.dataset.sure){if(Store.status.pending&&!b.dataset.sure2){b.dataset.sure2=1;b.textContent=`${Store.status.pending} changes not synced. Tap to sign out anyway`;break}await Store.forget();location.reload()}else{b.dataset.sure=1;b.textContent='Tap again to sign out'}break;
@@ -333,7 +346,7 @@ function tvRender(){const T=S.T;
     <p class="tvlabel">Join code</p><p class="tvcode">${esc(T.code)}</p>
     <p class="tvhelp">On each phone, open zTrivia, tap <b>Play</b>, then <b>Join a TV game</b> and enter this code.</p>
     <div class="score" style="margin-top:14px">${seated.map(p=>`<span>${pName(p)}</span>`).join('')||'<span>Waiting for phones to join…</span>'}</div></div>
-    <div class="panel form tvset"><label class="f">Category${catSel('tcat',u.cat)}</label>
+    <div class="panel form tvset">${setBar()}<label class="f">Category${catSel('tcat',u.cat)}</label>
     <div><h3>Difficulty</h3><div class="row">${seg('tdiff',[0,1,2,3],u.diff,DIFF)}</div></div>
     <div><h3>Questions each</h3><div class="row">${seg('trounds',[3,5,10],u.rounds)}</div></div>
     <div><h3>Read aloud on</h3><div class="row">${seg('tread',['tv','phone'],u.read,['The TV','Player\'s phone'])}</div></div>
@@ -457,7 +470,11 @@ if(IS_TV)document.documentElement.classList.add('is-tv');
 
 /* ---------- data, sync and sign-in ---------- */
 function derive(){const M=Store.mem;
-  S.qs=[...M.questions].map(([id,x])=>({...x,id,diff:Math.min(3,Math.max(1,+x.diff||1)),type:'short',tags:Array.isArray(x.tags)?x.tags:[],alt:Array.isArray(x.alt)?x.alt:[]})).sort((a,b)=>(a.at||0)-(b.at||0));
+  S.all=[...M.questions].map(([id,x])=>({...x,id,set:x.set||DEFAULT_SET,diff:Math.min(3,Math.max(1,+x.diff||1)),type:'short',tags:Array.isArray(x.tags)?x.tags:[],alt:Array.isArray(x.alt)?x.alt:[]})).sort((a,b)=>(a.at||0)-(b.at||0));
+  const sets=new Map([...M.sets].map(([id,x])=>[id,{...x,id}]));for(const q of S.all)if(!sets.has(q.set))sets.set(q.set,{id:q.set,name:q.set===DEFAULT_SET?DEFAULT_SET_NAME:'Untitled set'});
+  if(!sets.size)sets.set(DEFAULT_SET,{id:DEFAULT_SET,name:DEFAULT_SET_NAME});
+  S.sets=[...sets.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name)));if(!sets.has(S.set))S.set=S.sets[0].id;
+  S.qs=S.all.filter(q=>q.set===S.set);
   S.players=[...M.players].map(([id,x])=>({...x,id})).sort((a,b)=>(a.at||0)-(b.at||0));
   S.setup.pids=S.setup.pids.filter(pById);
   const p={};for(const c of M.cards.values()){if(!c||!c.pid)continue;(p[c.pid]||(p[c.pid]={}))[c.qid]=c}
@@ -472,13 +489,15 @@ function loginView(msg){document.body.innerHTML=`<div class="login"><form class=
     try{if(await Store.login(f.p.value.trim()))location.reload();else{err.textContent='That passphrase is not right.';f.querySelector('button').disabled=false}}
     catch(x){err.textContent=navigator.onLine?'Could not reach the server: '+x.message:'You are offline. Connect to the internet to join the first time.';f.querySelector('button').disabled=false}})}
 /* Loads the starter deck into an empty bank, and replaces starter questions from an older deck version (the first deck had multiple choice). */
+const STARTER_V=3;
 async function seedStarter(){if(Store.status.state!=='ok')return;const Q=Store.mem.questions,empty=!Store.seen.questions.size;
-  const stale=[...Q].filter(([id,x])=>/^s\d{3}$/.test(id)&&x&&(x.v||1)<2);if(!empty&&!stale.length)return;
+  if(!Store.seen.sets.has(DEFAULT_SET)&&(empty||[...Q.values()].some(x=>!x.set||x.set===DEFAULT_SET)))W('sets',DEFAULT_SET,{name:DEFAULT_SET_NAME,note:'The starter deck: adult general knowledge.',at:Date.now()});
+  const stale=[...Q].filter(([id,x])=>/^s\d{3}$/.test(id)&&x&&(x.v||1)<STARTER_V);if(!empty&&!stale.length)return;
   let qs;try{qs=await (await fetch('/starter.json',{cache:'no-store'})).json()}catch(e){return console.warn('Starter deck not loaded',e)}
   if(empty){if(Store.seen.questions.size)return;for(const q of qs){const{id,...rest}=q;W('questions',id,rest)}return}
   const byId=new Map(qs.map(q=>[q.id,q]));
-  for(const[id]of stale){const n=byId.get(id);if(n){const{id:_,...rest}=n;W('questions',id,rest)}else Store.remove('questions',id);
-    for(const k of [...Store.mem.cards.keys()])if(k.endsWith('~'+id))Store.remove('cards',k)}}
+  for(const[id,old]of stale){const n=byId.get(id);if(n){const{id:_,...rest}=n;W('questions',id,rest)}else Store.remove('questions',id);
+    if(!n||n.q!==old.q)for(const k of [...Store.mem.cards.keys()])if(k.endsWith('~'+id))Store.remove('cards',k)}}
 function exportFile(){const blob=new Blob([JSON.stringify(Store.exportAll(),null,1)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='family-trivia-backup-'+new Date().toLocaleDateString('en-CA')+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 

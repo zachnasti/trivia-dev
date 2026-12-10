@@ -17,7 +17,7 @@ In both the game and flashcard setup screens, you can pick **Voice, hands-free**
 
 - **Reading aloud** uses the browser's `speechSynthesis`. It works on iPhone, iPad, Android and desktop browsers.
 - **Listening** uses the browser's `SpeechRecognition`. It's available in Safari (iOS 14.5 and later) and in Chrome or Edge. Firefox doesn't support it. When it's unavailable, questions are still read aloud and players type their answers. The browser's speech service may send audio to Apple or Google for recognition.
-- **Matching** ignores case, accents, punctuation, "the/a/an" and filler words. It turns spoken numbers into digits ("nineteen sixty nine" becomes 1969, "three point one four" becomes 3.14) and allows small mispronunciations. Each question has an optional **Also accept** list for other valid answers.
+- **Matching** is Jeopardy-strict. It ignores case, accents, punctuation, articles and a leading "what is" or "who is", turns spoken numbers into digits ("nineteen sixty nine" becomes 1969), and allows a typo or small mispronunciation in each word. It does not allow leaving words out: every word of the answer must be there, in order (joining words such as "of" are optional), with at most one extra word after it. Numbers and words of three letters or fewer must be exact. Short forms such as a surname count only when they're in the question's **Also accept** list.
 - **Commands:** "repeat", "skip" and "pause". In flashcards, after the answer you say "again", "hard", "good" or "easy". If you stay silent, it picks Good for a right answer and Again for a wrong one.
 - If the app mishears a right answer, tap **Count it as right**.
 
@@ -35,7 +35,8 @@ How it works: `functions/api/room/[[path]].js` stores each room's state and even
 
 | Kind | Id | Fields |
 | --- | --- | --- |
-| questions | random or `s001`… | `q`, `a`, `alt[]` (also accept), `type` (always `short`: free recall, no multiple choice), `cat`, `diff` (1 to 3), `tags[]`, `note`, `v` (starter deck version), `at` |
+| sets | random or `gk` (starter) | `name`, `note`, `at` |
+| questions | random or `s001`… | `q`, `a`, `alt[]` (also accept), `set` (set id, default `gk`), `type` (always `short`: free recall, no multiple choice), `cat`, `diff` (1 to 3), `tags[]`, `note`, `v` (starter deck version; 1e9 once edited by hand), `at` |
 | players | random | `name`, `color`, `at` |
 | cards | `<playerId>~<questionId>` | `pid`, `qid`, `e` (ease), `i` (interval in days), `d` (due time in ms), `r` (reps), `l` (lapses) |
 | games | random | `at`, `cat`, `diff`, `players[]` {`id`, `name`, `score`, `right`, `total`} |

@@ -138,3 +138,6 @@ code{font-size:14px;overflow-wrap:anywhere}
 .ans input{flex:1;min-width:0;font:inherit;font-size:20px;font-weight:700;padding:14px 16px;border-radius:14px;border:2px solid var(--line,#d6dcf5);background:var(--card,#fff);color:var(--ink)}
 .ans input:focus{outline:3px solid var(--sun,#ffd23f);outline-offset:1px}
 .ans .btn{flex:0 0 auto}
+.setbar{flex:1 1 240px;max-width:420px}
+.setbar.dark{color:#fff}
+.setbar.dark select{font-weight:700}

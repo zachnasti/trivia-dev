@@ -1,7 +1,7 @@
 // Sync API. One generic table of JSON records, last write wins per record.
 //   GET  /api/sync?since=<ms>  -> rows changed after that server time (paged)
 //   POST /api/sync {changes:[{kind,id,data,deleted}]} -> stores them with a server timestamp
-const KINDS = new Set(['questions', 'players', 'cards', 'games']);
+const KINDS = new Set(['questions', 'players', 'cards', 'games', 'sets']);
 const PAGE = 2000, MAX_CHANGES = 500, MAX_BYTES = 64 * 1024;
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });

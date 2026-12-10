@@ -113,31 +113,45 @@
   }
   const ratio = (a, b) => 1 - lev(a, b) / Math.max(a.length, b.length, 1);
 
-  // How well does what was heard match one target? 1 = exact, 0.95 = contained, else fuzzy.
-  function sim(heard, target, partial) {
+  // Jeopardy-style strictness. Every content word of the answer must be present, in order. Each word may have a typo or a
+  // small mispronunciation, but words may not be left out. Articles and a few joining words ("of", "and") are optional.
+  // Numbers and words of three letters or fewer must match exactly. Returns 1 for a match, 0 otherwise.
+  const OPTIONAL = new Set(['of', 'and', 'de', 'la', 'le', 'von', 'van', 'da', 'del', 'du', 'in', 'on', 'to', 'for']);
+  const PREAMBLE = /^(what|who|where|when|which) (is|are|was|were) |^(is it|its|it is|it was|i think( its| it is)?|i say|id say|i guess|maybe|my answer is|answer) /;
+  function wordOk(h, t) {
+    if (h === t) return true;
+    if (isNum(t) || isNum(h) || t.length <= 3) return false;
+    return ratio(h, t) >= (t.length <= 5 ? 0.75 : 0.7);
+  }
+  function sim(heard, target) {
     if (!heard || !target) return 0;
     if (heard === target) return 1;
-    const h = heard.split(' '), t = target.split(' ');
-    for (let i = 0; i + t.length <= h.length; i++) if (h.slice(i, i + t.length).join(' ') === target) return 0.95;
-    // In multiple choice, part of an option is enough ("da Vinci", "365 days").
-    if (partial && heard.replace(/ /g, '').length >= 4) for (let i = 0; i + h.length <= t.length; i++) if (t.slice(i, i + h.length).join(' ') === heard) return 0.85;
-    if (/\d/.test(target)) return 0; // numbers must match exactly
-    let best = ratio(heard.replace(/ /g, ''), target.replace(/ /g, ''));
-    for (let i = 0; i + t.length <= h.length; i++) best = Math.max(best, ratio(h.slice(i, i + t.length).join(''), target.replace(/ /g, '')) - 0.03);
-    return target.replace(/ /g, '').length < 4 ? (best === 1 ? 1 : 0) : best;
+    let h = heard; for (let k = 0; k < 2; k++) h = h.replace(PREAMBLE, '');
+    const H = h.split(' ').filter(Boolean), T = target.split(' ').filter(Boolean);
+    // Walk the answer's words in order, with nothing extra in between; each content word must match one heard word, or two heard words run together
+    // ("you daimonia" for eudaimonia), or a heard word may cover two answer words run together ("lloydwright").
+    function walk(i, j) {
+      if (j === T.length) return H.length - i <= 1 ? 1 : 0; // one trailing word is fine, as in nitrogen gas
+      const t = T[j];
+      if (OPTIONAL.has(t) && walk(i, j + 1)) return 1;
+      if (i >= H.length) return 0;
+      if (wordOk(H[i], t) && walk(i + 1, j + 1)) return 1;
+      if (i + 1 < H.length && t.length > 3 && !isNum(t) && wordOk(H[i] + H[i + 1], t) && walk(i + 2, j + 1)) return 1;
+      if (j + 1 < T.length && wordOk(H[i], t + T[j + 1]) && walk(i + 1, j + 2)) return 1;
+      return 0;
+    }
+    return walk(0, 0);
   }
 
-  // Accepted forms of an answer: itself, without (brackets), the bracket text, extra "also accept" answers,
-  // and a person's surname ("Shakespeare" for "William Shakespeare").
+  // Accepted forms of an answer: itself, without (brackets), the bracket text, and the question's "also accept" list.
+  // Short forms such as a surname count only when listed under "also accept".
   function variants(answer, alt = []) {
     const raw = String(answer || ''), out = new Set([norm(raw), norm(raw.replace(/\(.*?\)/g, ' '))]);
     for (const m of raw.matchAll(/\(([^)]+)\)/g)) out.add(norm(m[1]));
     for (const a of alt || []) out.add(norm(a));
-    const words = raw.replace(/\(.*?\)/g, '').trim().split(/\s+/);
-    if (words.length >= 2 && words.length <= 3 && words.every(w => /^[A-Z]/.test(w))) out.add(norm(words[words.length - 1]));
     out.delete(''); return [...out];
   }
-  const score = (alts, answer, alt, partial) => Math.max(0, ...alts.map(norm).flatMap(h => variants(answer, alt).map(v => sim(h, v, partial))));
+  const score = (alts, answer, alt) => Math.max(0, ...alts.map(norm).flatMap(h => variants(answer, alt).map(v => sim(h, v))));
 
   const LETTERS = { a: 0, ay: 0, eh: 0, b: 1, bee: 1, be: 1, c: 2, see: 2, sea: 2, si: 2, d: 3, dee: 3,
     first: 0, second: 1, third: 2, fourth: 3, forth: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
@@ -150,29 +164,12 @@
 
   const YES = /\b(true|yes|yeah|yep|correct|right|thats true|its true)\b/, NO = /\b(false|no|nope|wrong|incorrect|not true|untrue)\b/;
 
-  // q: {type, a, alt, opts}; alts: recogniser alternatives. -> {ok, index, unclear}
+  // q: {a, alt}; alts: typed text or recogniser alternatives. -> {ok, index, unclear}
   function match(q, alts) {
     alts = (alts || []).filter(Boolean);
     if (!alts.length) return { ok: false, unclear: true, index: -1 };
-    if (q.type === 'tf') {
-      for (const a of alts) {
-        const s = a.toLowerCase().replace(/[^a-z ]/g, ' ');
-        const no = NO.test(s) || /\bnot\b/.test(s), yes = YES.test(s) && !/\bnot true\b/.test(s);
-        if (no && !yes) return { ok: q.a === 'False', index: 1, said: 'False' };
-        if (yes && !no) return { ok: q.a === 'True', index: 0, said: 'True' };
-      }
-      return { ok: false, unclear: true, index: -1 };
-    }
-    if (q.opts && q.opts.length) {
-      for (const a of alts) { const k = letterOf(a); if (k >= 0 && k < q.opts.length) return { ok: q.opts[k] === q.a, index: k } }
-      const scores = q.opts.map(o => score(alts, o, o === q.a ? q.alt : [], true));
-      const order = scores.map((s, k) => [s, k]).sort((x, y) => y[0] - x[0]);
-      const [best, k] = order[0], second = order[1] ? order[1][0] : 0;
-      if (best >= 0.72 && best - second >= 0.06) return { ok: q.opts[k] === q.a, index: k };
-      return { ok: false, unclear: true, index: -1 };
-    }
     const s = score(alts, q.a, q.alt);
-    return { ok: s >= 0.75, index: -1, score: s };
+    return { ok: s === 1, index: -1, score: s };
   }
 
   // Spoken commands that are not answers.
