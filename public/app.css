@@ -89,8 +89,8 @@ textarea{min-height:90px;resize:vertical}
 code{font-size:14px;overflow-wrap:anywhere}
 @media(max-width:600px){
   .top{flex-wrap:nowrap}
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--blue2);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #ffffff22}
-  nav a{text-align:center;padding:9px 2px;font-size:13px}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--blue2);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #ffffff22}
+  nav a{text-align:center;padding:9px 0;font-size:12px;letter-spacing:-.2px}
   main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 @media(hover:none){.keys{display:none}}
@@ -141,3 +141,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 .setbar{flex:1 1 240px;max-width:420px}
 .setbar.dark{color:#fff}
 .setbar.dark select{font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:13px;color:var(--mut);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}

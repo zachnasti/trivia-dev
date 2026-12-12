@@ -1,6 +1,6 @@
 // Offline support: serve the app shell from cache, refresh it in the background.
-const VERSION = 'ft-v7';
-const SHELL = ['/', '/app.css', '/app.js', '/store.js', '/voice.js', '/manifest.webmanifest', '/starter.json',
+const VERSION = 'ft-v8';
+const SHELL = ['/', '/app.css', '/app.js', '/store.js', '/voice.js', '/fsrs.js', '/manifest.webmanifest', '/starter.json',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

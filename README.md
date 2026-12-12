@@ -7,9 +7,18 @@ It's an installable web app (PWA) that runs on Cloudflare Pages, with a D1 datab
 
 - **The app** (`public/`) is plain HTML, CSS and JavaScript, with no build step. It keeps all data on the device in IndexedDB, so it works offline. A service worker caches the app itself.
 - **Sync** (`public/store.js`): changes go into an outbox and are sent to `/api/sync` when online. Other devices' changes are pulled by timestamp. Each record is last-write-wins.
-- **The API** (`functions/api/`) runs as Cloudflare Pages Functions. A single `records` table stores JSON by kind (`questions`, `players`, `cards`, `games`). The table is created automatically on the first request.
+- **The API** (`functions/api/`) runs as Cloudflare Pages Functions. A single `records` table stores JSON by kind (`questions`, `sets`, `players`, `cards`, `games`, `reviews`). The table is created automatically on the first request.
 - **Sign-in** is a shared family passphrase, stored in the `FAMILY_PASSPHRASE` secret. Each device asks for it once.
 - **Starter deck**: if the database has never held questions, the first device to sync loads `public/starter.json` (100 questions).
+
+## Long-term retention
+
+The flashcards aim at remembering things months and years from now, not at in-session scores.
+
+- **Scheduler:** `public/fsrs.js` is FSRS-6 (the scheduler Anki uses), with its default weights. Each card is scheduled for the day its predicted recall odds drop to 90%. Days roll over at 4 AM local time, so drills are built for once a day. `test/fsrs.test.cjs` checks it against reference runs of py-fsrs.
+- **Grading:** when a player types or says an answer, the answer checker decides right or wrong. Right answers then pick Hard, Good or Easy; wrong answers can only be Again, unless the player taps "Count it as right". Recalling silently and flipping still allows all four grades.
+- **Games count too:** every game answer (phone, pass-and-play or TV) is logged as a review: right is Good, wrong is Again.
+- **Review log:** every attempt is saved in `reviews`, with the scheduler's prediction at the time. The Retention page uses it to show recall when cards came back, the forgetting curve by gap (actual vs predicted), how long each card is predicted to last, and predicted recall a year out. Once each player has roughly 1,000 reviews, the log can be used to fit personal FSRS weights.
 
 ## Voice mode
 
@@ -18,7 +27,7 @@ In both the game and flashcard setup screens, you can pick **Voice, hands-free**
 - **Reading aloud** uses the browser's `speechSynthesis`. It works on iPhone, iPad, Android and desktop browsers.
 - **Listening** uses the browser's `SpeechRecognition`. It's available in Safari (iOS 14.5 and later) and in Chrome or Edge. Firefox doesn't support it. When it's unavailable, questions are still read aloud and players type their answers. The browser's speech service may send audio to Apple or Google for recognition.
 - **Matching** is Jeopardy-strict. It ignores case, accents, punctuation, articles and a leading "what is" or "who is", turns spoken numbers into digits ("nineteen sixty nine" becomes 1969), and allows a typo or small mispronunciation in each word. It does not allow leaving words out: every word of the answer must be there, in order (joining words such as "of" are optional), with at most one extra word after it. Numbers and words of three letters or fewer must be exact. Short forms such as a surname count only when they're in the question's **Also accept** list.
-- **Commands:** "repeat", "skip" and "pause". In flashcards, after the answer you say "again", "hard", "good" or "easy". If you stay silent, it picks Good for a right answer and Again for a wrong one.
+- **Commands:** "repeat", "skip" and "pause". In flashcards, after a right answer you say "hard", "good" or "easy" (silence means Good). After a wrong one, say "count it" if the checker misheard you; otherwise it is Again.
 - If the app mishears a right answer, tap **Count it as right**.
 
 To test matching, run `node test/voice.test.cjs`.
@@ -38,7 +47,8 @@ How it works: `functions/api/room/[[path]].js` stores each room's state and even
 | sets | random or `gk` (starter) | `name`, `note`, `at` |
 | questions | random or `s001`… | `q`, `a`, `alt[]` (also accept), `set` (set id, default `gk`), `type` (always `short`: free recall, no multiple choice), `cat`, `diff` (1 to 3), `tags[]`, `note`, `v` (starter deck version; 1e9 once edited by hand), `at` |
 | players | random | `name`, `color`, `at` |
-| cards | `<playerId>~<questionId>` | `pid`, `qid`, `e` (ease), `i` (interval in days), `d` (due time in ms), `r` (reps), `l` (lapses) |
+| cards | `<playerId>~<questionId>` | `pid`, `qid`, `st` (0 new, 1 learning, 2 review, 3 relearning), `s` (stability: days until recall odds fall to 90%), `df` (difficulty 1 to 10), `step`, `last` (last review, ms), `d` (due, ms), `iv` (days scheduled), `r` (reviews), `l` (lapses). Older cards with `e`/`i` from the SM-2 scheduler are converted when next reviewed. |
+| reviews | random | One per attempt at one card. `pid`, `qid`, `at`, `g` (0 Again, 1 Hard, 2 Good, 3 Easy), `ok` (answer checker verdict, `null` if recalled silently), `src` (`drill`, `game`, `tv`), and the card before the review: `st`, `el` (days since last review), `p` (predicted recall odds), `s` (stability). |
 | games | random | `at`, `cat`, `diff`, `players[]` {`id`, `name`, `score`, `right`, `total`} |
 
 ## Deploy (Cloudflare dashboard, one time)
@@ -63,6 +73,7 @@ After that, every push to `main` deploys automatically.
 ```
 npm install
 npm run dev   # http://localhost:8788, passphrase: dev-passphrase
+npm test      # answer matching and FSRS scheduler
 ```
 
 ## Backups
