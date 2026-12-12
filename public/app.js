@@ -19,16 +19,16 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const W=Store.write;
 const pName=p=>`<span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}`;
 
-/* ---------- spaced repetition (SM-2 style) ---------- */
-function sched(c,g){c=c?{...c}:{e:2.5,i:0,d:0,r:0,l:0};const now=Date.now();
-  if(g===0){c.l++;c.r=0;c.i=0;c.e=Math.max(1.3,c.e-.2);c.d=now+10*6e4;return c}
-  if(g===1){c.i=Math.max(1,c.i*1.2);c.e=Math.max(1.3,c.e-.15)}
-  if(g===2){c.i=c.r===0?1:c.r===1?3:c.i*c.e}
-  if(g===3){c.i=c.r===0?4:c.i*c.e*1.3;c.e+=.15}
-  c.i=Math.round(c.i*10)/10;c.r++;c.d=now+c.i*DAY;return c}
-const fmtIv=c=>{const m=(c.d-Date.now())/6e4;if(m<60)return Math.max(1,Math.round(m))+' min';const d=m/1440;if(d<1.5)return '1 day';if(d<30)return Math.round(d)+' days';if(d<365)return Math.round(d/30)+' mo';return (d/365).toFixed(1)+' yr'};
+/* ---------- spaced repetition (FSRS, see fsrs.js) and the review log ---------- */
+/* A review is one attempt at one card, from a drill or a game. Each is saved as its own record so retention can be measured. */
+const GRADES=['Again','Hard','Good','Easy'];
+const fmtIv=d=>{const m=(d-Date.now())/6e4;if(m<60)return Math.max(1,Math.round(m))+' min';const days=FSRS.dayNum(d)-FSRS.dayNum(Date.now());if(days<=1)return days<1?'later today':'1 day';if(days<30)return days+' days';if(days<365)return Math.round(days/30.4)+' mo';return (days/365).toFixed(1)+' yr'};
+function recordReview(pid,qid,g,ok,src){const now=Date.now(),old=(S.prog[pid]||{})[qid],before=old?FSRS.migrate(old):null;
+  const c=FSRS.review(old,g+1,now);
+  W('reviews',uid(),{pid,qid,at:now,g,ok:ok==null?null:!!ok,src,st:before?before.st:0,el:before?FSRS.elapsedDays(before,now):null,p:before?FSRS.recall(before,now):null,s:before?before.s??null:null});
+  saveCard(pid,qid,c);return c}
 function deckStats(pid,cat){const cards=S.prog[pid]||{},now=Date.now();let due=0,fresh=0,learned=0;
-  for(const q of S.qs){if(cat&&q.cat!==cat)continue;const c=cards[q.id];if(!c)fresh++;else{if(c.d<=now)due++;if(c.r>0)learned++}}return{due,fresh,learned}}
+  for(const q of S.qs){if(cat&&q.cat!==cat)continue;const c=cards[q.id];if(!c)fresh++;else{if(c.d<=now)due++;if(FSRS.learned(c))learned++}}return{due,fresh,learned}}
 function saveCard(pid,qid,c){S.prog[pid]={...(S.prog[pid]||{}),[qid]:c};W('cards',pid+'~'+qid,{...c,pid,qid})}
 
 /* ---------- views ---------- */
@@ -105,7 +105,7 @@ async function voiceFeedback(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],P=G.players[
   if(!live(tok))return;
   if(G.i+1>=G.qs.length){vstate('','');await wait(600);if(live(tok)){G.i++;endGame()}return}
   vstate('Next question coming up…','');await wait(1800);if(!live(tok)||G.paused)return;nextQ()}
-function nextQ(){const G=S.G;G.i++;G.phase='ask';G.pick=null;G.heard=null;if(G.i>=G.qs.length)endGame();else{game();window.scrollTo(0,0)}}
+function nextQ(){const G=S.G;logTurn(G,G.right);G.i++;G.phase='ask';G.pick=null;G.heard=null;if(G.i>=G.qs.length)endGame();else{game();window.scrollTo(0,0)}}
 function startGame(){const u=S.setup,pids=u.pids.filter(pById);if(!pids.length)return;
   const pool=shuffle(poolFor(u.cat,u.diff)),n=Math.min(pool.length,pids.length*u.rounds);
   const even=n-n%pids.length,qs=pool.slice(0,even||n);
@@ -134,10 +134,12 @@ function typed(q,text){const t=(text||'').trim();if(!t)return null;return{ok:!!V
 function answer(ok){const G=S.G,q=G.qs[G.i],P=G.players[G.i%G.players.length];
   G.right=ok;P.total++;if(ok){P.right++;P.score+=q.diff}else P.missed.push(q.id);G.phase='done';game()}
 
-function endGame(){const G=S.G;G.phase='end';results();saveGame(G.players,G.cat,G.diff)}
+/* Every answered game question is a review for that player: right counts as Good, wrong as Again. Logged once the turn is final, after any "Count it as right". */
+function logTurn(X,ok){if(X.logged===X.i)return;const q=X.qs[X.i],P=X.players[X.i%X.players.length];if(!q||!P||!pById(P.id))return;X.logged=X.i;recordReview(P.id,q.id,ok?2:0,ok,X===S.T?'tv':'game')}
+function endGame(){const G=S.G;if(G.phase==='done')logTurn(G,G.right);G.phase='end';results();saveGame(G.players,G.cat,G.diff)}
 
 function results(){cancelVoice();const G=S.G,ps=G.players.slice().sort((a,b)=>b.score-a.score),top=ps[0],tie=ps.filter(p=>p.score===top.score).length>1;
-  main.innerHTML=`<section class="band blue"><div class="narrow"><h1>${tie?"It's a tie!":esc(top.name)+' wins!'}</h1><p style="color:#e3e8ff">${G.players.some(p=>p.missed.length)?'Missed questions have been added to each player\'s flashcards.':'A perfect game. Nothing to review.'}</p></div></section>
+  main.innerHTML=`<section class="band blue"><div class="narrow"><h1>${tie?"It's a tie!":esc(top.name)+' wins!'}</h1><p style="color:#e3e8ff">${G.players.some(p=>p.missed.length)?'Missed questions are now due in each player\'s flashcards.':'A perfect game. Each answer still counts toward flashcard practice.'}</p></div></section>
   <section class="band"><div class="narrow"><div class="list podium">${ps.map(p=>`<div class="item"><div>${pName(p)}<div class="mut small">${p.right} of ${p.total} right</div></div><b>${p.score} pts</b></div>`).join('')}</div>
   <div class="row" style="margin-top:20px"><button class="btn big pink" data-act="again">Play again</button><button class="btn big" data-act="newgame">Change setup</button></div></div></section>`;
   if(G.voice&&!G.saidEnd){G.saidEnd=1;Voice.speak((tie?"It's a tie! ":top.name+' wins! ')+ps.map(p=>`${p.name}, ${p.score} ${p.score===1?'point':'points'}.`).join(' '))}}
@@ -145,7 +147,7 @@ function results(){cancelVoice();const G=S.G,ps=G.players.slice().sort((a,b)=>b.
 function drill(){if(S.D)return session();
   const u=S.dset;if(u.pid&&!pById(u.pid))u.pid='';if(!u.pid&&S.players.length===1)u.pid=S.players[0].id;
   const st=u.pid?deckStats(u.pid,u.cat):null;
-  main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Flashcards</h1><p style="color:#e3e8ff">Recall each answer from memory (type it if you like), flip the card, then rate how well you knew it. Cards you find easy come back weeks later; tricky ones come back soon.</p></div></section>
+  main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Flashcards</h1><p style="color:#e3e8ff">Recall each answer from memory and type or say it. The app checks it, then you say how hard it was. Each card comes back on the day you're likely to start forgetting it, so a few minutes every day keeps everything at about 90% recall.</p></div></section>
   <section class="band"><div class="narrow form panel"><div><h3>Who's practicing?</h3><div class="row" style="margin-top:10px">${playerChips(u.pid,false)||'<span class="mut">No players yet.</span>'}</div>${addPlayerForm}</div>
   ${st?`<div class="stat"><div><b>${st.due}</b>due now</div><div><b>${st.fresh}</b>not seen yet</div><div><b>${st.learned}</b>learned</div></div>`:''}
   <div class="fg">${setBar()}<label class="f">Category${catSel('dcat',u.cat)}</label></div>
@@ -174,18 +176,26 @@ async function drillVoice(){const D=S.D,id=D.queue[0],q=qById(id),tok=++VT.tok;i
   const prompt=q.q;
   vstate('Reading the card…','talk');await Voice.speak(prompt);if(!live(tok))return;
   await askVoice(tok,prompt,q,async r=>{if(r.pause){D.paused=true;session();return}
-    D.heard=r.skip?'':r.heard;D.ok=!!r.ok;D.suggest=r.ok?2:0;if(!D.flip)doFlip();
-    vstate('','talk');await Voice.speak((r.ok?'Correct. ':'')+`The answer is ${q.a}.`+(r.ok?'':' ')+(Voice.canListen?' Good, hard, easy, or again?':''));if(!live(tok))return;
-    let g=D.suggest;if(Voice.canListen){vstate('Say good, hard, easy or again','on');const rr=await Voice.listen(5000);if(!live(tok))return;const k=Voice.rating(rr.alts);if(k>=0)g=k}
+    D.heard=r.skip?'':r.heard;D.ok=!!r.ok&&!r.skip;if(!D.flip)doFlip();
+    vstate('','talk');await Voice.speak((D.ok?'Correct. ':D.heard?'Not quite. ':'')+`The answer is ${q.a}.`+(Voice.canListen?(D.ok?' Hard, good, or easy?':D.heard?' Say count it if you were right.':''):''));if(!live(tok))return;
+    if(!D.ok&&D.heard&&Voice.canListen){vstate('Say “count it” if you were right','on');const rr=await Voice.listen(4000);if(!live(tok))return;
+      if(rr.alts.some(x=>/\b(count it|i was right|that was right|that's right|correct)\b/i.test(x))){D.ok=true;$('#ctl').innerHTML=ctl();vstate('','talk');await Voice.speak('Okay. Hard, good, or easy?');if(!live(tok))return}}
+    let g=D.ok?2:0;if(D.ok&&Voice.canListen){vstate('Say hard, good or easy','on');const rr=await Voice.listen(5000);if(!live(tok))return;const k=Voice.rating(rr.alts);if(k>0)g=k}
     rate(g)})}
 
-function ctl(){const D=S.D,c=D.cards[D.queue[0]];if(!D.flip)return `<div style="margin-top:16px">${answerBox('da','Typing is optional. You can also recall it in your head and flip.')}</div><div class="row" style="margin-top:10px"><button class="btn big" data-act="flip" style="flex:1">Show answer</button></div>`;
-  const sg=D.suggest??2;
-  return `${D.heard!=null&&D.flip?`<p class="small" style="margin:14px 0 0;font-weight:700">${D.heard?`You answered “${esc(D.heard)}”: ${D.ok?'that\'s right':'not a match'}`:'Skipped'}</p>`:''}<div class="rate">${['Again','Hard','Good','Easy'].map((l,g)=>`<button class="btn ${g===sg?'sun':''}" data-act="rate" data-v="${g}">${l}<small>${fmtIv(sched(c,g))}</small></button>`).join('')}</div><p class="mut small keys" style="text-align:center">Keys 1 to 4 also work.</p>`}
+/* Grades allowed after the flip. When the person typed or said an answer, the answer checker decides right or wrong:
+   right allows Hard, Good or Easy; wrong allows only Again (or "Count it as right" when the checker missed it).
+   With no answer given (recalled silently), the person grades all four. */
+function allowed(D){return D.heard==null?[0,1,2,3]:D.ok?[1,2,3]:[0]}
+function ctl(){const D=S.D,c=D.cards[D.queue[0]];if(!D.flip)return `<div style="margin-top:16px">${answerBox('da','Type or say your answer so the app can check it. Or recall it in your head and flip.')}</div><div class="row" style="margin-top:10px"><button class="btn big" data-act="flip" style="flex:1">Show answer</button></div>`;
+  const ok=allowed(D),pv=FSRS.preview(c),sg=D.heard==null?2:D.ok?2:0;
+  const msg=D.heard!=null?`<p class="small" style="margin:14px 0 0;font-weight:700">${D.heard?`You answered “${esc(D.heard)}”: ${D.ok?'that\'s right':'not a match'}`:'Skipped'}</p>`:'';
+  return `${msg}<div class="rate" style="grid-template-columns:repeat(${ok.length},minmax(0,1fr))">${ok.map(g=>`<button class="btn ${g===sg?'sun':''}" data-act="rate" data-v="${g}">${GRADES[g]}<small>${fmtIv(pv[g])}</small></button>`).join('')}</div>${D.heard&&!D.ok?'<p style="text-align:center;margin:10px 0 0"><button class="btn small" data-act="dcount">Count it as right</button></p>':''}<p class="mut small keys" style="text-align:center">${D.heard==null?'Keys 1 to 4 also work.':'Keys also work.'}</p>`}
 function doFlip(){const D=S.D;D.flip=!D.flip;$('.flip')?.classList.toggle('on',D.flip);$('#ctl').innerHTML=ctl()}
-function rate(g){cancelVoice();const D=S.D,id=D.queue.shift();D.heard=null;D.ok=null;D.suggest=null;D.cards[id]=sched(D.cards[id],g);D.n++;D.flip=false;
+function rate(g){const D=S.D;if(!allowed(D).includes(g))return;cancelVoice();const id=D.queue.shift(),graded=D.heard!=null;
+  D.cards[id]=recordReview(D.pid,id,g,graded?D.ok:null,'drill');D.heard=null;D.ok=null;D.n++;D.flip=false;
   if(g===0&&D.queue.length)D.queue.splice(Math.min(D.queue.length,3),0,id);else if(g===0)D.queue.push(id);
-  saveCard(D.pid,id,D.cards[id]);session()}
+  session()}
 
 function bank(){const b=S.bank;
   main.innerHTML=`<section class="band blue"><div class="wrap"><h1>Question sets</h1><p style="color:#e3e8ff">Games and flashcards draw from the set you pick. Add questions any time and the whole family gets them.</p>
@@ -243,7 +253,33 @@ function players(){
   <div class="row"><button class="btn" data-act="syncnow">Sync now</button><button class="btn" data-act="export">Download a backup</button><button class="btn danger" data-act="forget">Sign out this device</button></div></div></div></section>`}
 
 /* ---------- routing & events ---------- */
-const VIEWS={home,play,flashcards:drill,questions:bank,players,tv,join};
+
+/* ---------- retention: what each person will still remember, measured from the review log ---------- */
+const pct=x=>x==null||isNaN(x)?'–':Math.round(x*100)+'%';
+const BUCKETS=[[1,2,'1–2 days'],[3,7,'3–7 days'],[8,30,'1–4 weeks'],[31,90,'1–3 months'],[91,365,'3–12 months'],[366,1e9,'Over a year']];
+function retention(){const pid=pById(S.dset.pid)?S.dset.pid:(S.players[0]||{}).id;
+  if(!pid){main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Retention</h1><p style="color:#e3e8ff">Add a player first.</p></div></section>`;return}
+  const now=Date.now(),cards=S.prog[pid]||{},revs=[...Store.mem.reviews.values()].filter(r=>r&&r.pid===pid);
+  const gap=revs.filter(r=>r.st===2&&r.el>=1),recent=gap.filter(r=>r.at>now-30*DAY),rate=a=>a.length?a.filter(r=>r.g>0).length/a.length:null;
+  const live=Object.entries(cards).filter(([qid])=>S.all.some(q=>q.id===qid)).map(([qid,c])=>({qid,c:FSRS.migrate(c)}));
+  const learnedC=live.filter(x=>x.c.st===2),avg=a=>a.length?a.reduce((t,x)=>t+x,0)/a.length:null;
+  const rNow=avg(learnedC.map(x=>FSRS.recall(x.c,now))),rYear=avg(learnedC.map(x=>FSRS.recall(x.c,now+365*DAY)));
+  const days=new Set(revs.filter(r=>r.at>now-30*DAY).map(r=>FSRS.dayNum(r.at)));let streak=0,dn=FSRS.dayNum(now);if(!days.has(dn))dn--;while(days.has(dn)){streak++;dn--}
+  const rows=BUCKETS.map(([a,b,l])=>{const x=gap.filter(r=>r.el>=a&&r.el<=b),pr=x.filter(r=>r.p!=null);return x.length?`<tr><td>${l}</td><td>${x.length}</td><td><b>${pct(rate(x))}</b></td><td>${pct(avg(pr.map(r=>r.p)))}</td></tr>`:''}).join('');
+  const st=[['Still learning',x=>x.c.st!==2],['Under a week',x=>x.c.st===2&&x.c.s<7],['1–4 weeks',x=>x.c.st===2&&x.c.s>=7&&x.c.s<30],['1–6 months',x=>x.c.st===2&&x.c.s>=30&&x.c.s<180],['6 months or more',x=>x.c.st===2&&x.c.s>=180]];
+  const sets=S.sets.map(t=>{const ids=new Set(S.all.filter(q=>q.set===t.id).map(q=>q.id)),mine=learnedC.filter(x=>ids.has(x.qid));return ids.size?`<tr><td>${esc(t.name)}</td><td>${mine.length} of ${ids.size}</td><td>${pct(avg(mine.map(x=>FSRS.recall(x.c,now))))}</td><td>${pct(avg(mine.map(x=>FSRS.recall(x.c,now+365*DAY))))}</td></tr>`:''}).join('');
+  main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Retention</h1><p style="color:#e3e8ff">How much you'll still remember weeks and months from now, not how you did in one session. The goal is ${pct(FSRS.TARGET)} recall each time a card comes back.</p>
+  <div class="row">${S.players.map(p=>`<button class="chip" data-act="rp" data-id="${esc(p.id)}" aria-pressed="${p.id===pid}">${pName(p)}</button>`).join('')}</div></div></section>
+  <section class="band"><div class="narrow">
+  <div class="stat"><div><b>${pct(rate(recent))}</b>recall when cards came back, last 30 days${recent.length?` (${recent.length})`:''}</div><div><b>${pct(rNow)}</b>predicted recall of learned cards today</div><div><b>${pct(rYear)}</b>predicted recall a year from now with no practice</div></div>
+  <p class="mut small" style="margin:0 0 24px">${learnedC.length} cards learned · practiced ${days.size} of the last 30 days${streak>1?` · ${streak}-day streak`:''}. ${recent.length<20?'The first number needs a few weeks of daily practice before it means much.':''}</p>
+  <div class="panel"><h3>Recall by time since you last saw the card</h3><p class="mut small" style="margin:6px 0 12px">This is your forgetting curve. "Recalled" is what actually happened; "predicted" is what the scheduler expected. When they're close, cards are coming back at the right time.</p>
+  ${rows?`<table class="tbl"><thead><tr><th>Gap</th><th>Reviews</th><th>Recalled</th><th>Predicted</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="mut" style="margin:0">Nothing yet. This fills in once cards start coming back after a day or more.</p>'}</div>
+  <div class="panel" style="margin-top:20px"><h3>How long your memories will last</h3><p class="mut small" style="margin:6px 0 12px">For each card, how long until your odds of recalling it drop to 90% if you stop practicing.</p>
+  <table class="tbl"><tbody>${st.map(([l,f])=>`<tr><td>${l}</td><td><b>${live.filter(f).length}</b> ${live.filter(f).length===1?'card':'cards'}</td></tr>`).join('')}</tbody></table></div>
+  ${sets?`<div class="panel" style="margin-top:20px"><h3>By question set</h3><table class="tbl"><thead><tr><th>Set</th><th>Learned</th><th>Recall today</th><th>In a year</th></tr></thead><tbody>${sets}</tbody></table></div>`:''}
+  <p class="mut small" style="margin-top:20px">Every flashcard and every game answer counts as a review. A review is one try at one card.</p></div></section>`}
+const VIEWS={home,play,flashcards:drill,retention,questions:bank,players,tv,join};
 function route(){cancelVoice();document.body.classList.remove('tvmode');const v=location.hash.slice(1);S.view=VIEWS[v]?v:'home';
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+S.view));
   render();window.scrollTo(0,0)}
@@ -261,7 +297,7 @@ document.addEventListener('submit',async e=>{const f=e.target;e.preventDefault()
   if(k==='set'){const name=f.name.value.trim();if(!name)return;const id=f.dataset.id||uid(),old=Store.mem.sets.get(id)||{};W('sets',id,{...old,name,note:f.note.value.trim(),at:old.at||Date.now()});modal.innerHTML='';return pickSet(id)}
   if(k==='join')return joinRoom(f.code.value,S.jpid||ls.get('me')||'');
   if(k==='ga'){const G=S.G,m=G&&G.phase==='ask'&&typed(G.qs[G.i],f.a.value);if(!m)return f.a.focus();cancelVoice();G.heard=m.heard;return answer(m.ok)}
-  if(k==='da'){const D=S.D,q=D&&qById(D.queue[0]),m=q&&!D.flip&&typed(q,f.a.value);if(!m)return f.a.focus();cancelVoice();D.heard=m.heard;D.ok=m.ok;D.suggest=m.ok?2:0;return doFlip()}
+  if(k==='da'){const D=S.D,q=D&&qById(D.queue[0]),m=q&&!D.flip&&typed(q,f.a.value);if(!m)return f.a.focus();cancelVoice();D.heard=m.heard;D.ok=m.ok;return doFlip()}
   if(k==='ja'){const t=f.a.value.trim(),st=S.R&&S.R.state;if(!t||!st)return;cancelVoice();vstate('Sent “'+t+'”','talk');f.querySelector('button').disabled=true;return sendEv({t:'answer',i:st.i,pid:S.R.pid,typed:t})}
   if(k==='q'){const q=readQ(f);if(typeof q==='string'){$('#ferr').textContent=q;return}q.at=Date.now();const old=f.dataset.id&&Store.mem.questions.get(f.dataset.id);if(old&&old.v)q.v=1e9;W('questions',f.dataset.id||uid(),q);modal.innerHTML=''}
   if(k==='imp'){const qs=rowsToQs(parseRows(f.t.value)),out=$('#ferr');if(!qs.length){out.textContent='No questions found. Check that each row has a question and an answer.';return}
@@ -309,6 +345,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'dstart':startDrill();break;
   case 'flip':if(S.D.voice&&!S.D.flip)cancelVoice();doFlip();break;
   case 'rate':rate(+v);break;
+  case 'rp':S.dset.pid=id;ls.set('me',id);retention();break;
+  case 'dcount':if(S.D&&S.D.flip&&S.D.heard){S.D.ok=true;$('#ctl').innerHTML=ctl()}break;
   case 'dexit':cancelVoice();S.D=null;drill();break;
   case 'setnew':setForm();break;case 'setedit':setForm(S.sets.find(x=>x.id===S.set));break;
   case 'setdel':if(S.qs.length)break;if(b.dataset.sure){Store.remove('sets',S.set);pickSet((S.sets.find(x=>x.id!==S.set)||{}).id||DEFAULT_SET)}else{b.dataset.sure=1;b.textContent='Tap again to delete'}break;
@@ -317,17 +355,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'forget':if(b.dataset.sure){if(Store.status.pending&&!b.dataset.sure2){b.dataset.sure2=1;b.textContent=`${Store.status.pending} changes not synced. Tap to sign out anyway`;break}await Store.forget();location.reload()}else{b.dataset.sure=1;b.textContent='Tap again to sign out'}break;
   case 'close':modal.innerHTML='';break;case 'more':S.bank.n+=60;bankList();break;
   case 'qdel':if(b.dataset.sure){Store.remove('questions',modal.querySelector('form').dataset.id);modal.innerHTML=''}else{b.dataset.sure=1;b.textContent='Tap again to delete'}break;
-  case 'pdel':if(b.dataset.sure){Store.remove('players',id);for(const k of [...Store.mem.cards.keys()])if(k.startsWith(id+'~'))Store.remove('cards',k)}else{b.dataset.sure=1;b.textContent='Tap again to remove'}break;
+  case 'pdel':if(b.dataset.sure){Store.remove('players',id);for(const k of [...Store.mem.cards.keys()])if(k.startsWith(id+'~'))Store.remove('cards',k);for(const[k,r]of [...Store.mem.reviews])if(r&&r.pid===id)Store.remove('reviews',k)}else{b.dataset.sure=1;b.textContent='Tap again to remove'}break;
   }});
 document.addEventListener('keydown',e=>{if(S.view!=='flashcards'||!S.D||modal.innerHTML||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.key===' '||e.key==='Enter'){e.preventDefault();doFlip()}
-  else if(S.D.flip&&'1234'.includes(e.key)&&e.key.length===1)rate(+e.key-1)});
+  else if(S.D.flip&&'1234'.includes(e.key)&&e.key.length===1){const ok=allowed(S.D),g=S.D.heard==null?+e.key-1:ok[+e.key-1];if(g!=null)rate(g)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.innerHTML)modal.innerHTML=''});
 
 /* ---------- TV mode: the TV shows and reads the game, phones are the microphones ---------- */
 function saveGame(players,cat,diff){if(!players.some(p=>p.total))return;
-  W('games',uid(),{at:Date.now(),cat:cat||'',diff,players:players.map(p=>({id:p.id,name:p.name,score:p.score,right:p.right,total:p.total}))});
-  for(const p of players)for(const id of p.missed){const c=(S.prog[p.id]||{})[id];saveCard(p.id,id,c?{...c,d:Math.min(c.d,Date.now())}:{e:2.5,i:0,d:Date.now(),r:0,l:0})}}
+  W('games',uid(),{at:Date.now(),cat:cat||'',diff,players:players.map(p=>({id:p.id,name:p.name,score:p.score,right:p.right,total:p.total}))});}
 async function rapi(method,path,body){const r=await fetch('/api/room'+path,{method,cache:'no-store',headers:{authorization:'Bearer '+(ls.get('ft-passphrase')||''),...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Error '+r.status),{status:r.status});return j}
 const DEV=ls.get('ft-dev')||(()=>{const d=uid();ls.set('ft-dev',d);return d})();
@@ -394,7 +431,7 @@ function tvEvent(T,ev){
 function tvStart(){const T=S.T,u=T.set,players=tvSeated(T);if(!players.length)return;
   const pool=shuffle(poolFor(u.cat,u.diff)),n=Math.min(pool.length,players.length*u.rounds),even=n-n%players.length;
   T.qs=pool.slice(0,even||n);
-  T.players=players.map(p=>({id:p.id,name:p.name,color:p.color,score:0,right:0,total:0,missed:[]}));T.i=0;T.paused=false;tvAsk()}
+  T.players=players.map(p=>({id:p.id,name:p.name,color:p.color,score:0,right:0,total:0,missed:[]}));T.i=0;T.logged=-1;T.paused=false;tvAsk()}
 const sayTime=t=>1200+t.length*65;
 async function tvSay(T,text){if(T.set.read==='tv'){await Voice.speak(text)}else{T.say={id:uid(),text};tvPublish();await wait(sayTime(text))}}
 async function tvAsk(again){const T=S.T,tok=++VT.tok,q=T.qs[T.i],P=T.players[T.i%T.players.length],prompt=tvPrompt(T,q,P);
@@ -406,10 +443,10 @@ async function tvJudge(ok,heard,pick){const T=S.T,q=T.qs[T.i],P=T.players[T.i%T.
   T.result={ok,heard,pick:pick??-1};T.phase='done';T.hint='';T.say=null;tvPublish();
   await tvSay(T,(ok?'Correct! ':'')+`The answer is ${q.a}. ${q.note||''}`);if(!live(tok)||S.T!==T)return;
   await wait(1500);if(!live(tok)||S.T!==T||T.paused||T.phase!=='done')return;tvNext()}
-function tvNext(){const T=S.T;cancelVoice();T.i++;if(T.i>=T.qs.length)return tvEnd();tvAsk()}
+function tvNext(){const T=S.T;cancelVoice();if(T.result)logTurn(T,T.result.ok);T.i++;if(T.i>=T.qs.length)return tvEnd();tvAsk()}
 function tvOverride(){const T=S.T,q=T.qs[T.i],P=T.players[T.i%T.players.length];if(T.result.ok)return;cancelVoice();
   T.result.ok=true;P.right++;P.score+=q.diff;P.missed=P.missed.filter(x=>x!==q.id);T.paused=true;tvPublish()}
-async function tvEnd(){const T=S.T;cancelVoice();T.phase='end';T.say=null;saveGame(T.players,T.set.cat,T.set.diff);tvPublish();
+async function tvEnd(){const T=S.T;cancelVoice();if(T.phase==='done'&&T.result)logTurn(T,T.result.ok);T.phase='end';T.say=null;saveGame(T.players,T.set.cat,T.set.diff);tvPublish();
   const ps=T.players.slice().sort((a,b)=>b.score-a.score),tie=ps.length>1&&ps[0].score===ps[1].score;
   await tvSay(T,(tie?"It's a tie! ":ps[0].name+' wins! ')+ps.map(p=>`${p.name}, ${p.score} ${p.score===1?'point':'points'}.`).join(' '))}
 

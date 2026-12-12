@@ -4,7 +4,7 @@
   "description": "Family trivia games and spaced-repetition flashcards. Installable web app on Cloudflare Pages + D1.",
   "scripts": {
     "dev": "wrangler pages dev public --d1 DB --binding FAMILY_PASSPHRASE=dev-passphrase --compatibility-date 2026-11-01",
-    "test": "node test/voice.test.cjs"
+    "test": "node test/voice.test.cjs && TZ=UTC node test/fsrs.test.cjs"
   },
   "devDependencies": {
     "wrangler": "^4.171.1"
