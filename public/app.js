@@ -93,46 +93,88 @@ async function askVoice(tok,prompt,q,onAnswer){
     if(m.unclear){vstate(r.alts.length?'Not sure what that was. Tap Listen to try again, or answer on screen.':'Didn\'t hear anything. Tap Listen to try again, or answer on screen.','');return}
     return onAnswer({...m,heard:r.alts[0]||''})}
   vstate('Tap Listen to try again, or answer on screen.','')}
-function gamePrompt(G){const q=G.qs[G.i],P=G.players[G.i%G.players.length];
-  return `${G.players.length>1?P.name+', ':''}question ${G.i+1}. ${q.cat}. ${q.q}`}
-async function voiceTurn(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],prompt=gamePrompt(G);
-  vstate('Reading the question…','talk');await Voice.speak(prompt);if(!live(tok))return;
+/* ---------- versus extras: every 5th question is a toss-up for everyone; whoever gets it right wins a bonus question worth double ---------- */
+const TOSS_EVERY=5;
+function deal(pool,nPlayers,rounds){const n=Math.min(pool.length,nPlayers*rounds),even=n-n%nPlayers,turns=even||n,qs=[],slots=[];let k=0,t=0;
+  while(t<turns){/* a toss-up needs two spare questions: itself and the bonus it can win */
+    if(nPlayers>1&&(qs.length+1)%TOSS_EVERY===0&&pool.length-k-(turns-t)>=2){qs.push(pool[k++]);slots.push({kind:'toss',p:-1});continue}
+    qs.push(pool[k++]);slots.push({kind:'turn',p:t%nPlayers});t++}
+  return{qs,slots,spare:pool.slice(k)}}
+const slotOf=X=>X.slots[X.i]||{kind:'turn',p:X.i%X.players.length};
+const curIdx=X=>{const s=slotOf(X);return s.kind==='toss'?X.who:s.p};
+const curP=X=>{const i=curIdx(X);return i==null?null:X.players[i]};
+const ptsOf=X=>X.qs[X.i].diff*(slotOf(X).kind==='bonus'?2:1);
+const ptsTxt=n=>`${n} ${n===1?'point':'points'}`;
+function addBonus(X,pi){const s=slotOf(X);if(s.won!=null||!X.spare.length)return false;s.won=pi;
+  X.qs.splice(X.i+1,0,X.spare.shift());X.slots.splice(X.i+1,0,{kind:'bonus',p:pi});return true}
+function slotIntro(X){const s=slotOf(X),P=curP(X);
+  if(s.kind==='toss')return 'Toss-up for everyone! ';
+  if(s.kind==='bonus')return `Bonus question for ${P.name}, worth double. `;
+  return X.players.length>1?P.name+', ':''}
+function freshSlot(X){X.who=null;X.out=[];X.last=null}
+function gamePrompt(G){const q=G.qs[G.i];return `${slotIntro(G)}Question ${G.i+1}. ${q.cat}. ${q.q}`}
+async function voiceTurn(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],prompt=gamePrompt(G),s=slotOf(G);
+  if(s.kind==='toss'&&G.who==null){const first=G.readI!==G.i;G.readI=G.i;vstate('','talk');
+    await Voice.speak(first?prompt:G.last?'Not quite. Anyone else?':'');if(!live(tok))return;vstate('Who knows it? Tap your name to answer.','');return}
+  if(s.kind==='toss'){vstate('','talk');await Voice.speak(curP(G).name+'?');if(!live(tok))return}
+  else{vstate('Reading the question…','talk');await Voice.speak(prompt);if(!live(tok))return}
   await askVoice(tok,prompt,q,r=>{if(r.pause){G.paused=true;game();return}
     G.heard=r.skip?'':r.heard;if(r.index>=0)G.pick=r.index;answer(!!r.ok)})}
-async function voiceFeedback(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],P=G.players[G.i%G.players.length];
+async function voiceFeedback(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],P=curP(G),s=slotOf(G);
   vstate('','talk');
-  await Voice.speak((G.right?'Correct! ':G.heard?'Not quite. ':'')+`The answer is ${q.a}. ${q.note||''}`);
+  await Voice.speak((G.right?'Correct! ':G.heard?'Not quite. ':'')+`The answer is ${q.a}. ${q.note||''}`+(G.right&&s.kind==='toss'&&s.won!=null?` ${P.name} wins a bonus question worth double!`:''));
   if(!live(tok))return;
   if(G.i+1>=G.qs.length){vstate('','');await wait(600);if(live(tok)){G.i++;endGame()}return}
   vstate('Next question coming up…','');await wait(1800);if(!live(tok)||G.paused)return;nextQ()}
-function nextQ(){const G=S.G;G.i++;G.phase='ask';G.pick=null;G.heard=null;if(G.i>=G.qs.length)endGame();else{game();window.scrollTo(0,0)}}
+function nextQ(){const G=S.G;G.i++;G.phase='ask';G.pick=null;G.heard=null;freshSlot(G);if(G.i>=G.qs.length)endGame();else{game();window.scrollTo(0,0)}}
 function startGame(){const u=S.setup,pids=u.pids.filter(pById);if(!pids.length)return;
-  const pool=shuffle(poolFor(u.cat,u.diff)),n=Math.min(pool.length,pids.length*u.rounds);
-  const even=n-n%pids.length,qs=pool.slice(0,even||n);
+  const{qs,slots,spare}=deal(shuffle(poolFor(u.cat,u.diff)),pids.length,u.rounds);
   S.G={voice:u.voice&&Voice.canSpeak,paused:false,cat:u.cat,diff:u.diff,i:0,phase:'ask',pick:null,players:pids.map(id=>({id,name:pById(id).name,color:pById(id).color,score:0,right:0,total:0,missed:[]})),
-    qs};game()}
+    qs,slots,spare,who:null,out:[],last:null};game()}
+function slotTag(X){const s=slotOf(X);return s.kind==='toss'?'<span class="tag special">Toss-up</span>':s.kind==='bonus'?'<span class="tag special">Bonus ×2</span>':''}
+function turnLine(X){const s=slotOf(X),P=curP(X),who=P?`<span style="color:${esc(P.color)}">${esc(P.name)}</span>`:'';
+  if(s.kind==='toss')return P?`Toss-up · ${who} is answering`:'Toss-up! Anyone can answer';
+  if(s.kind==='bonus')return `Bonus for ${who} · double points`;
+  return `${who}'s turn`}
 
 function game(){const G=S.G;if(G.phase==='end')return results();
-  const q=G.qs[G.i],P=G.players[G.i%G.players.length],done=G.phase==='done';
+  const q=G.qs[G.i],P=curP(G),s=slotOf(G),done=G.phase==='done',pts=ptsOf(G),L=G.last&&G.players[G.last.who];
   let ans='';
-  if(G.phase==='ask')ans=answerBox('ga',G.voice?'Or say it out loud':'')+`<div class="row" style="margin-top:10px"><button class="btn" data-act="giveup">I don't know</button><button class="btn" data-act="reveal">Answered out loud? Show the answer</button></div>`;
+  if(G.phase==='ask'&&!P)ans=`<div class="fb toss">${L?`<p class="small" style="margin:0 0 6px">${esc(L.name)}${G.last.heard?` said “${esc(G.last.heard)}”`:' passed'}. Not quite.</p>`:''}${L?'Anyone else?':'Who knows it?'} Tap your name to answer.</div>
+    <div class="row" style="margin-top:14px">${G.players.map((p,i)=>G.out.includes(i)?'':`<button class="btn big" data-act="tossp" data-v="${i}">${pName(p)}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="tossnone">Nobody knows</button>${L&&G.last.heard?`<button class="btn" data-act="override">Count ${esc(L.name)}'s answer as right</button>`:''}</div>`;
+  else if(G.phase==='ask')ans=answerBox('ga',G.voice?'Or say it out loud':'')+`<div class="row" style="margin-top:10px"><button class="btn" data-act="giveup">I don't know</button><button class="btn" data-act="reveal">Answered out loud? Show the answer</button></div>`;
   else if(G.phase==='judge')ans=`<div class="fb"><div class="mut small">Answer</div><h2>${esc(q.a)}</h2></div><div class="row" style="margin-top:14px"><button class="btn big sun" data-act="judge" data-v="1">${esc(P.name)} got it</button><button class="btn big" data-act="judge" data-v="0">Missed it</button></div>`;
   const heard=G.heard!=null&&G.heard!==''?`<p class="small" style="margin:0 0 8px">Heard “${esc(G.heard)}”</p>`:'';
-  const fb=done?`<div class="fb ${G.right?'ok':'no'}">${heard}${G.right?`Correct! +${q.diff} ${q.diff===1?'point':'points'} for ${esc(P.name)}.`:`Not this time. The answer is <b>${esc(q.a)}</b>.`}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>
-    <div class="row" style="margin-top:14px"><button class="btn big pink" data-act="next">${G.i+1<G.qs.length?'Next question':'See the results'}</button>${!G.right&&G.heard?'<button class="btn" data-act="override">Count it as right</button>':''}</div>`:'';
+  const won=done&&G.right&&s.kind==='toss'&&s.won!=null?`<p style="margin:8px 0 0">${esc(P.name)} wins a bonus question worth double points!</p>`:'';
+  const miss=s.kind==='toss'?(G.out.length?'Nobody got it.':'Nobody knew.'):'Not this time.';
+  const canOverride=!G.right&&(s.kind==='toss'?G.last&&G.last.heard:G.heard);
+  const fb=done?`<div class="fb ${G.right?'ok':'no'}">${heard}${G.right?`Correct! +${ptsTxt(pts)} for ${esc(P.name)}.`:`${miss} The answer is <b>${esc(q.a)}</b>.`}${won}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>
+    <div class="row" style="margin-top:14px"><button class="btn big pink" data-act="next">${G.i+1<G.qs.length?'Next question':'See the results'}</button>${canOverride?'<button class="btn" data-act="override">Count it as right</button>':''}</div>`:'';
   main.innerHTML=`<section class="band"><div class="narrow">
   <div class="score">${G.players.map(p=>`<span class="${p===P?'on':''}">${pName(p)} ${p.score}</span>`).join('')}</div>
   <div class="bar" aria-hidden="true"><i style="width:${G.i/G.qs.length*100}%"></i></div>
-  <p class="turn">Question ${G.i+1} of ${G.qs.length} · <span style="color:${esc(P.color)}">${esc(P.name)}</span>'s turn</p>
-  <article class="qc"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots" title="${DIFF[q.diff]}">${dots(q.diff)}</span></div><h2>${esc(q.q)}</h2></article>
+  <p class="turn">Question ${G.i+1} of ${G.qs.length} · ${turnLine(G)}</p>
+  <article class="qc${s.kind!=='turn'?' special':''}"><div class="meta">${slotTag(G)}<span class="tag">${esc(q.cat)}</span><span class="tag dots" title="${DIFF[q.diff]}">${dots(q.diff)}</span></div><h2>${esc(q.q)}</h2></article>
   ${G.voice?vbar(G.paused):''}${ans}${fb}<p style="margin-top:28px"><button class="btn small" data-act="quit">End game early</button></p></div></section>`;
   if(G.voice&&!G.paused){if(G.phase==='ask')voiceTurn();else if(done)voiceFeedback()}else if(G.voice&&G.paused)vstate('Paused. Tap Resume when you\'re ready.','');
-  if(G.phase==='ask'&&!G.voice)$('#ga')?.focus({preventScroll:true})}
+  if(G.phase==='ask'&&!G.voice&&P)$('#ga')?.focus({preventScroll:true})}
 const answerBox=(id,hint)=>`<form class="ans" data-form="${id}"><input id="${id}" name="a" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Type your answer" aria-label="Your answer"><button class="btn sun">Check</button></form>${hint?`<p class="mut small" style="margin:6px 0 0">${hint}</p>`:''}`;
 function typed(q,text){const t=(text||'').trim();if(!t)return null;return{ok:!!Voice.match(q,[t]).ok,heard:t}}
 
-function answer(ok){const G=S.G,q=G.qs[G.i],P=G.players[G.i%G.players.length];
-  G.right=ok;P.total++;if(ok){P.right++;P.score+=q.diff}else P.missed.push(q.id);G.phase='done';game()}
+function answer(ok){const G=S.G,q=G.qs[G.i],pi=curIdx(G),P=G.players[pi],s=slotOf(G);if(!P)return;
+  P.total++;
+  if(ok){P.right++;P.score+=ptsOf(G);if(s.kind==='toss')addBonus(G,pi)}
+  else{P.missed.push(q.id);
+    if(s.kind==='toss'){/* a miss on a toss-up passes it to whoever is left */
+      G.out.push(pi);G.last={who:pi,heard:G.heard||''};G.who=null;G.heard=null;G.pick=null;
+      if(G.out.length<G.players.length){G.phase='ask';cancelVoice();return game()}}}
+  G.right=ok;G.phase='done';game()}
+function overrideG(G){const q=G.qs[G.i],s=slotOf(G);if(G.right)return;
+  const pi=s.kind==='toss'?(G.last&&G.last.who):curIdx(G);if(pi==null)return;const P=G.players[pi];cancelVoice();
+  if(s.kind==='toss'){G.who=pi;G.heard=G.last.heard;G.out=G.out.filter(x=>x!==pi)}
+  G.right=true;G.phase='done';P.right++;P.score+=ptsOf(G);P.missed=P.missed.filter(x=>x!==q.id);
+  if(s.kind==='toss')addBonus(G,pi);G.paused=true;game()}
 
 function endGame(){const G=S.G;G.phase='end';results();saveGame(G.players,G.cat,G.diff)}
 
@@ -282,13 +324,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'tvopen':tvOpen();break;
   case 'tdiff':S.T.set.diff=+v;tv();break;case 'trounds':S.T.set.rounds=+v;tv();break;case 'tread':S.T.set.read=v;tv();break;
   case 'tvstart':tvStart();break;case 'tvnext':S.T.paused=false;tvNext();break;case 'tvoverride':tvOverride();break;
-  case 'tvrepeat':cancelVoice();tvAsk(true);break;case 'tvskip':cancelVoice();tvJudge(false,'');break;
+  case 'tvrepeat':cancelVoice();tvAsk(true);break;case 'tvskip':cancelVoice();if(slotOf(S.T).kind==='toss'&&S.T.who==null)tvNobody();else tvJudge(false,'');break;
   case 'tvpause':{const T=S.T;T.paused=!T.paused;if(T.paused){cancelVoice();tvPublish()}else if(T.phase==='done')tvNext();else tvAsk(true);break}
   case 'tvend':cancelVoice();tvEnd();break;
-  case 'tvagain':S.T.phase='lobby';S.T.qs=[];S.T.players=[];tvPublish();break;
+  case 'tvagain':S.T.phase='lobby';S.T.qs=[];S.T.slots=[];S.T.players=[];tvPublish();break;
   case 'tvclose':{const T=S.T;cancelVoice();clearTimeout(T&&T.timer);S.T=null;tv();document.body.classList.remove('tvmode');break}
   case 'jp':S.jcode=document.querySelector('[data-form=join] [name=code]')?.value||'';S.jpid=id;join();break;
   case 'jstart':sendEv({t:'start'});break;case 'jnext':sendEv({t:'next'});break;case 'joverride':sendEv({t:'override'});break;
+  case 'jbuzz':sendEv({t:'buzz',i:S.R.state.i,pid:S.R.pid});break;
   case 'jskip':cancelVoice();sendEv({t:'answer',i:S.R.state.i,pid:S.R.pid,cmd:'skip'});break;
   case 'jlisten':{cancelVoice();const st=S.R.state;S.R.heardKey=st.i+':'+st.retry;phoneTurn({...st,say:null});break}
   case 'jleave':{const R=S.R;if(R){sendEv({t:'leave'});clearTimeout(R.timer)}cancelVoice();S.R=null;join();break}
@@ -296,13 +339,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'dvoice':S.dset.voice=v==='1';ls.set('dvoice',v);drill();break;
   case 'vpause':{const X=S.G&&S.view==='play'?S.G:S.D;if(!X)break;X.paused=!X.paused;cancelVoice();if(S.view==='play')game();else session();break}
   case 'vlisten':{cancelVoice();const X=S.view==='play'?S.G:S.D;if(!X)break;X.paused=false;const tok=++VT.tok;
-    if(S.view==='play'){const G=S.G;if(G.phase!=='ask')break;await askVoice(tok,gamePrompt(G),G.qs[G.i],r=>{if(r.pause){G.paused=true;game();return}G.heard=r.skip?'':r.heard;if(r.index>=0)G.pick=r.index;answer(!!r.ok)})}
+    if(S.view==='play'){const G=S.G;if(G.phase!=='ask'||!curP(G))break;await askVoice(tok,gamePrompt(G),G.qs[G.i],r=>{if(r.pause){G.paused=true;game();return}G.heard=r.skip?'':r.heard;if(r.index>=0)G.pick=r.index;answer(!!r.ok)})}
     else drillVoice();break}
-  case 'override':{const G=S.G,q=G.qs[G.i],P=G.players[G.i%G.players.length];if(G.right)break;cancelVoice();G.right=true;P.right++;P.score+=q.diff;P.missed=P.missed.filter(x=>x!==q.id);G.paused=true;game();break}
-  case 'giveup':cancelVoice();S.G.heard='';answer(false);break;
+  case 'override':overrideG(S.G);break;
+  case 'tossp':{const G=S.G;if(G.phase!=='ask'||G.who!=null||G.out.includes(+v))break;cancelVoice();G.who=+v;G.paused=false;game();break}
+  case 'tossnone':{const G=S.G;if(G.phase!=='ask')break;cancelVoice();G.who=null;G.heard=null;G.right=false;G.phase='done';game();break}
+  case 'giveup':if(!curP(S.G))break;cancelVoice();S.G.heard='';answer(false);break;
   case 'reveal':cancelVoice();S.G.phase='judge';game();break;case 'judge':answer(v==='1');break;
   case 'next':cancelVoice();S.G.paused=false;nextQ();break;
-  case 'quit':cancelVoice();S.G.qs=S.G.qs.slice(0,S.G.i+(S.G.phase==='done'?1:0));if(!S.G.qs.length){S.G=null;play()}else endGame();break;
+  case 'quit':cancelVoice();S.G.qs=S.G.qs.slice(0,S.G.i+(S.G.phase==='done'?1:0));S.G.slots=S.G.slots.slice(0,S.G.qs.length);if(!S.G.qs.length){S.G=null;play()}else endGame();break;
   case 'again':S.G=null;startGame();break;case 'newgame':S.G=null;play();break;
   case 'drillfor':S.dset.pid=id;ls.set('me',id);break;
   case 'dp':S.dset.pid=id;ls.set('me',id);drill();break;case 'dnew':S.dset.newMax=+v;drill();break;
@@ -332,7 +377,7 @@ async function rapi(method,path,body){const r=await fetch('/api/room'+path,{meth
   const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Error '+r.status),{status:r.status});return j}
 const DEV=ls.get('ft-dev')||(()=>{const d=uid();ls.set('ft-dev',d);return d})();
 const IS_TV=/AFT|AFTM|AFTS|Silk\/.*TV|SMART-TV|SmartTV|BRAVIA|Android TV|GoogleTV|CrKey|Tizen|Web0S/i.test(navigator.userAgent);
-const tvPrompt=(T,q,P)=>`${T.players.length>1?P.name+', ':''}question ${T.i+1}. ${q.cat}. ${q.q}`;
+const tvPrompt=T=>{const q=T.qs[T.i];return `${slotIntro(T)}Question ${T.i+1}. ${q.cat}. ${q.q}`};
 
 /* ----- TV (host) ----- */
 function tv(){const a=document.activeElement,fk=a&&a.dataset&&a.dataset.act?`[data-act="${a.dataset.act}"]${a.dataset.v!=null?`[data-v="${a.dataset.v}"]`:''}`:null;document.body.classList.toggle('tvmode',!!S.T&&S.view==='tv');tvRender();const t=fk&&document.querySelector(fk);if(t)t.focus({preventScroll:true});else if(IS_TV)document.querySelector('main .btn.pink:not([disabled]),main .btn.sun:not([disabled])')?.focus({preventScroll:true})}
@@ -355,19 +400,21 @@ function tvRender(){const T=S.T;
     main.innerHTML=`<section class="band blue tvband"><div class="wrap"><h1 class="tvh">${tie?"It's a tie!":esc(ps[0].name)+' wins!'}</h1></div></section>
     <section class="band"><div class="wrap"><div class="list podium tvlist">${ps.map(p=>`<div class="item"><div>${pName(p)}<div class="mut small">${p.right} of ${p.total} right</div></div><b>${p.score} pts</b></div>`).join('')}</div>
     <div class="row" style="margin-top:24px"><button class="btn big pink" data-act="tvagain">Play again</button><button class="btn big" data-act="tvclose">Close the game</button></div></div></section>`;return}
-  const q=T.qs[T.i],P=T.players[T.i%T.players.length],R=T.result,done=T.phase==='done';
+  const q=T.qs[T.i],P=curP(T),s=slotOf(T),R=T.result,done=T.phase==='done',RP=done&&R.who!=null?T.players[R.who]:P;
+  const wmsg=T.phase!=='listen'?'Reading the question…':P?`${esc(P.name)}, answer on your phone`:'Toss-up! Buzz in on your phone';
   main.innerHTML=`<section class="band tvgame"><div class="wrap">
     <div class="score tvscore">${T.players.map(p=>`<span class="${p===P?'on':''}">${pName(p)} ${p.score}</span>`).join('')}<span class="mut" style="margin-left:auto">Code ${esc(T.code)}</span></div>
-    <p class="turn tvturn">Question ${T.i+1} of ${T.qs.length} · <span style="color:${esc(P.color)}">${esc(P.name)}</span>'s turn</p>
-    <article class="qc tvq"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots">${dots(q.diff)}</span></div><h2>${esc(q.q)}</h2></article>
-    ${done?`<div class="fb ${R.ok?'ok':'no'} tvfb">${R.heard?`<p class="small" style="margin:0 0 6px">${esc(P.name)} answered “${esc(R.heard)}”</p>`:''}${R.ok?`Correct! +${q.diff} for ${esc(P.name)}.`:`The answer is <b>${esc(q.a)}</b>.`}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>`
-      :`<div class="vs ${T.phase==='listen'?'on':'talk'} tvwait"><i></i><span>${T.phase==='listen'?`${esc(P.name)}, answer on your phone${T.hint?' · '+esc(T.hint):''}`:'Reading the question…'}</span></div>`}
+    <p class="turn tvturn">Question ${T.i+1} of ${T.qs.length} · ${turnLine(T)}</p>
+    <article class="qc tvq${s.kind!=='turn'?' special':''}"><div class="meta">${slotTag(T)}<span class="tag">${esc(q.cat)}</span><span class="tag dots">${dots(q.diff)}</span></div><h2>${esc(q.q)}</h2></article>
+    ${done?`<div class="fb ${R.ok?'ok':'no'} tvfb">${R.heard&&RP?`<p class="small" style="margin:0 0 6px">${esc(RP.name)} answered “${esc(R.heard)}”</p>`:''}${R.ok?`Correct! +${ptsOf(T)} for ${esc(RP.name)}.`:`${s.kind==='toss'?(T.out.length?'Nobody got it. ':'Nobody knew. '):''}The answer is <b>${esc(q.a)}</b>.`}${R.ok&&s.kind==='toss'&&s.won!=null?`<p style="margin:8px 0 0">${esc(RP.name)} wins a bonus question worth double points!</p>`:''}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>`
+      :`<div class="vs ${T.phase==='listen'?'on':'talk'} tvwait"><i></i><span>${wmsg}${T.hint?' · '+esc(T.hint):''}</span></div>`}
     <div class="row" style="margin-top:20px">${done?`<button class="btn big pink" data-act="tvnext">${T.i+1<T.qs.length?'Next question':'See the results'}</button>${!R.ok&&R.heard?'<button class="btn big" data-act="tvoverride">Count it as right</button>':''}`:`<button class="btn" data-act="tvrepeat">Read it again</button><button class="btn" data-act="tvskip">Skip</button>`}<button class="btn" data-act="tvpause">${T.paused?'Resume':'Pause'}</button><button class="btn" data-act="tvend">End game</button></div></div></section>`}
 function tvSeated(T){const seen=new Set(),out=[];for(const s of Object.values(T.seats)){const p=pById(s.pid);if(p&&!seen.has(p.id)){seen.add(p.id);out.push(p)}}return out}
 function tvState(T){const base={code:T.code,phase:T.phase,read:T.set.read,players:(T.phase==='lobby'?tvSeated(T).map(p=>({id:p.id,name:p.name,color:p.color,score:0})):T.players.map(p=>({id:p.id,name:p.name,color:p.color,score:p.score,right:p.right,total:p.total}))),seats:T.seats,say:T.say||null,hint:T.hint||'',retry:T.retry||0,paused:!!T.paused};
   if(T.phase==='lobby'||T.phase==='end')return base;
-  const q=T.qs[T.i],P=T.players[T.i%T.players.length];
-  return{...base,i:T.i,total:T.qs.length,turn:P.id,q:{q:q.q,cat:q.cat,diff:q.diff},result:T.phase==='done'?{...T.result,answer:q.a,note:q.note||''}:null}}
+  const q=T.qs[T.i],P=curP(T),s=slotOf(T),RP=T.phase==='done'&&T.result.who!=null?T.players[T.result.who]:P;
+  return{...base,i:T.i,total:T.qs.length,turn:P?P.id:null,reader:(P||T.players[0]).id,kind:s.kind,buzz:s.kind==='toss'&&!P&&T.phase==='listen',out:(T.out||[]).map(i=>T.players[i].id),
+    q:{q:q.q,cat:q.cat,diff:q.diff},result:T.phase==='done'?{...T.result,by:RP?RP.id:null,pts:ptsOf(T),bonus:s.won!=null,answer:q.a,note:q.note||''}:null}}
 let tvPub=Promise.resolve();
 function tvPublish(){const T=S.T;if(!T)return;const st=tvState(T);tvPub=tvPub.then(()=>rapi('PUT','/'+T.code,{state:st})).catch(e=>note('TV game: '+e.message));if(S.view==='tv')tv()}
 async function tvOpen(){Voice.speak(' ');let r;try{r=await rapi('POST','')}catch(e){return note('Could not open a TV game: '+e.message)}
@@ -381,7 +428,14 @@ function tvEvent(T,ev){
   if(ev.t==='next'&&T.phase==='done')return tvNext();
   if(ev.t==='override'&&T.phase==='done')return tvOverride();
   if(T.phase!=='listen')return;
-  const P=T.players[T.i%T.players.length];if(ev.pid!==P.id||(ev.i!=null&&ev.i!==T.i))return;
+  if(ev.i!=null&&ev.i!==T.i)return;
+  const s=slotOf(T);
+  if(s.kind==='toss'&&T.who==null){/* toss-up: the first phone to buzz in gets to answer */
+    const pi=T.players.findIndex(p=>p.id===ev.pid);if(pi<0||T.out.includes(pi))return;
+    if(ev.t==='buzz'){cancelVoice();T.who=pi;T.retry=(T.retry||0)+1;T.hint='';T.say=null;tvPublish();if(T.set.read==='tv')Voice.speak(T.players[pi].name+'?');return}
+    if(ev.cmd==='skip')return tvNobody();
+    return}
+  const P=curP(T);if(ev.t!=='answer'||ev.pid!==P.id)return;
   if(ev.cmd==='repeat')return tvAsk(true);
   if(ev.cmd==='skip')return tvJudge(false,'');
   if(ev.cmd==='pause'){T.paused=true;tvPublish();return}
@@ -392,23 +446,30 @@ function tvEvent(T,ev){
   if(m.unclear){T.retry=(T.retry||0)+1;T.hint=ev.alts&&ev.alts.length?`heard “${ev.alts[0]}”, try again`:'didn\'t catch that, try again';if(T.set.read==='tv')Voice.speak('Sorry, try again.');tvPublish();return}
   tvJudge(m.ok,(ev.alts||[])[0]||'',m.index)}
 function tvStart(){const T=S.T,u=T.set,players=tvSeated(T);if(!players.length)return;
-  const pool=shuffle(poolFor(u.cat,u.diff)),n=Math.min(pool.length,players.length*u.rounds),even=n-n%players.length;
-  T.qs=pool.slice(0,even||n);
+  Object.assign(T,deal(shuffle(poolFor(u.cat,u.diff)),players.length,u.rounds));freshSlot(T);
   T.players=players.map(p=>({id:p.id,name:p.name,color:p.color,score:0,right:0,total:0,missed:[]}));T.i=0;T.paused=false;tvAsk()}
 const sayTime=t=>1200+t.length*65;
 async function tvSay(T,text){if(T.set.read==='tv'){await Voice.speak(text)}else{T.say={id:uid(),text};tvPublish();await wait(sayTime(text))}}
-async function tvAsk(again){const T=S.T,tok=++VT.tok,q=T.qs[T.i],P=T.players[T.i%T.players.length],prompt=tvPrompt(T,q,P);
+async function tvAsk(again){const T=S.T,tok=++VT.tok,prompt=tvPrompt(T),buzz=slotOf(T).kind==='toss'&&T.who==null;
   if(!again){T.retry=0;T.hint=''}T.result=null;
   if(T.set.read==='tv'){T.phase='ask';T.say=null;tvPublish();await Voice.speak(prompt);if(!live(tok)||S.T!==T)return;T.phase='listen';T.retry=(T.retry||0)+(again?1:0);tvPublish()}
-  else{T.phase='listen';T.say={id:uid(),text:prompt,listen:true};T.retry=(T.retry||0)+(again?1:0);tvPublish()}}
-async function tvJudge(ok,heard,pick){const T=S.T,q=T.qs[T.i],P=T.players[T.i%T.players.length],tok=++VT.tok;
-  P.total++;if(ok){P.right++;P.score+=q.diff}else P.missed.push(q.id);
-  T.result={ok,heard,pick:pick??-1};T.phase='done';T.hint='';T.say=null;tvPublish();
-  await tvSay(T,(ok?'Correct! ':'')+`The answer is ${q.a}. ${q.note||''}`);if(!live(tok)||S.T!==T)return;
+  else{T.phase='listen';T.say={id:uid(),text:prompt,listen:!buzz};T.retry=(T.retry||0)+(again?1:0);tvPublish()}}
+async function tvReveal(T,ok,P){const q=T.qs[T.i],s=slotOf(T),tok=++VT.tok;T.phase='done';T.hint='';T.say=null;tvPublish();
+  await tvSay(T,(ok?'Correct! ':'')+`The answer is ${q.a}. ${q.note||''}`+(ok&&s.kind==='toss'&&s.won!=null?` ${P.name} wins a bonus question worth double!`:''));if(!live(tok)||S.T!==T)return;
   await wait(1500);if(!live(tok)||S.T!==T||T.paused||T.phase!=='done')return;tvNext()}
-function tvNext(){const T=S.T;cancelVoice();T.i++;if(T.i>=T.qs.length)return tvEnd();tvAsk()}
-function tvOverride(){const T=S.T,q=T.qs[T.i],P=T.players[T.i%T.players.length];if(T.result.ok)return;cancelVoice();
-  T.result.ok=true;P.right++;P.score+=q.diff;P.missed=P.missed.filter(x=>x!==q.id);T.paused=true;tvPublish()}
+async function tvJudge(ok,heard,pick){const T=S.T,q=T.qs[T.i],pi=curIdx(T),P=T.players[pi],s=slotOf(T);if(!P)return tvNobody();
+  P.total++;
+  if(ok){P.right++;P.score+=ptsOf(T);if(s.kind==='toss')addBonus(T,pi)}
+  else{P.missed.push(q.id);
+    if(s.kind==='toss'){T.out.push(pi);T.last={who:pi,heard};T.who=null;T.retry=(T.retry||0)+1;
+      if(T.out.length<T.players.length){cancelVoice();T.hint=`${P.name} ${heard?`said “${heard}”, not quite`:'passed'}. Anyone else? Buzz in`;T.say=null;tvPublish();
+        await tvSay(T,'Not quite. Anyone else?');return}}}
+  T.result={ok,heard,pick:pick??-1,who:pi};return tvReveal(T,ok,P)}
+function tvNobody(){const T=S.T;cancelVoice();T.who=null;T.result={ok:false,heard:T.last?T.last.heard:'',pick:-1,who:T.last?T.last.who:null};return tvReveal(T,false,null)}
+function tvNext(){const T=S.T;cancelVoice();T.i++;freshSlot(T);if(T.i>=T.qs.length)return tvEnd();tvAsk()}
+function tvOverride(){const T=S.T,q=T.qs[T.i],s=slotOf(T),pi=T.result.who;if(T.result.ok||pi==null)return;const P=T.players[pi];cancelVoice();
+  if(s.kind==='toss'){T.who=pi;T.out=T.out.filter(x=>x!==pi)}
+  T.result.ok=true;P.right++;P.score+=ptsOf(T);P.missed=P.missed.filter(x=>x!==q.id);if(s.kind==='toss')addBonus(T,pi);T.paused=true;tvPublish()}
 async function tvEnd(){const T=S.T;cancelVoice();T.phase='end';T.say=null;saveGame(T.players,T.set.cat,T.set.diff);tvPublish();
   const ps=T.players.slice().sort((a,b)=>b.score-a.score),tie=ps.length>1&&ps[0].score===ps[1].score;
   await tvSay(T,(tie?"It's a tie! ":ps[0].name+' wins! ')+ps.map(p=>`${p.name}, ${p.score} ${p.score===1?'point':'points'}.`).join(' '))}
@@ -421,16 +482,19 @@ function join(){const R=S.R;
     <p id="jerr" class="small" style="color:var(--bad);margin:0"></p><button class="btn big pink">Join</button></form></section>`;return}
   const st=R.state,me=st.players.find(p=>p.id===R.pid)||pById(R.pid)||{name:'?',color:'#999'};
   const head=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="turn" style="margin:0">${pName(me)}</span><span class="mut">TV game ${esc(R.code)}</span></div>`;
-  const scores=`<div class="score">${st.players.map(p=>`<span class="${p.id===st.turn?'on':''}">${pName(p)} ${p.score}</span>`).join('')}</div>`;
+  const scores=`<div class="score">${st.players.map(p=>`<span class="${p.id===st.turn?'on':''}">${pName(p)} ${p.score}</span>`).join('')}</div>`,turnP=st.players.find(p=>p.id===st.turn);
   let body='';
   if(st.phase==='lobby')body=`<div class="panel"><h2>You're in!</h2><p class="mut">Waiting for everyone to join. Start when you're ready, from here or the TV.</p><div class="list">${st.players.map(p=>`<div class="item"><div>${pName(p)}</div></div>`).join('')}</div>
     <div class="row" style="margin-top:16px"><button class="btn big pink" data-act="jstart">Start the game</button></div></div>`;
   else if(st.phase==='end'){const ps=st.players.slice().sort((a,b)=>b.score-a.score);body=`<div class="panel"><h2>${esc(ps[0]?.name||'')} wins!</h2><div class="list podium">${ps.map(p=>`<div class="item"><div>${pName(p)}</div><b>${p.score} pts</b></div>`).join('')}</div><p class="mut">Start another round from the TV.</p></div>`}
-  else{const mine=st.turn===R.pid,q=st.q,res=st.result;
-    body=`${scores}<article class="qc"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots">${dots(q.diff)}</span><span class="tag">${st.i+1} of ${st.total}</span></div><h2>${esc(q.q)}</h2></article>`;
-    if(st.phase==='done')body+=`<div class="fb ${res.ok?'ok':'no'}">${res.ok?'Correct!':'The answer is <b>'+esc(res.answer)+'</b>.'}${res.note?`<p style="margin:8px 0 0;font-weight:600">${esc(res.note)}</p>`:''}</div>
-      <div class="row" style="margin-top:14px"><button class="btn big pink" data-act="jnext">Next question</button>${mine&&!res.ok&&res.heard?'<button class="btn" data-act="joverride">Count it as right</button>':''}</div>`;
-    else if(!mine)body+=`<div class="vs talk"><i></i><span>${esc(st.players.find(p=>p.id===st.turn)?.name||'')} is answering…</span></div>`;
+  else{const mine=st.turn===R.pid,q=st.q,res=st.result,kind=st.kind||'turn',byP=res&&st.players.find(p=>p.id===res.by);
+    const tag=kind==='toss'?'<span class="tag special">Toss-up</span>':kind==='bonus'?`<span class="tag special">Bonus ×2 for ${esc(turnP?.name||'')}</span>`:'';
+    body=`${scores}<article class="qc${kind!=='turn'?' special':''}"><div class="meta">${tag}<span class="tag">${esc(q.cat)}</span><span class="tag dots">${dots(q.diff)}</span><span class="tag">${st.i+1} of ${st.total}</span></div><h2>${esc(q.q)}</h2></article>`;
+    if(st.phase==='done')body+=`<div class="fb ${res.ok?'ok':'no'}">${res.ok?`Correct! +${res.pts} for ${esc(byP?.name||'')}.${res.bonus&&kind==='toss'?` ${res.by===R.pid?'You win':esc(byP?.name||'')+' wins'} a bonus question worth double!`:''}`:'The answer is <b>'+esc(res.answer)+'</b>.'}${res.note?`<p style="margin:8px 0 0;font-weight:600">${esc(res.note)}</p>`:''}</div>
+      <div class="row" style="margin-top:14px"><button class="btn big pink" data-act="jnext">Next question</button>${res.by===R.pid&&!res.ok&&res.heard?'<button class="btn" data-act="joverride">Count it as right</button>':''}</div>`;
+    else if(st.buzz&&st.phase==='listen')body+=(st.out||[]).includes(R.pid)?`<div class="vs talk"><i></i><span>You're out on this one. Waiting for the others…${st.hint?' · '+esc(st.hint):''}</span></div>`
+      :`${st.hint?`<p class="small">${esc(st.hint)}</p>`:''}<button class="btn big pink buzz" data-act="jbuzz">Buzz in!</button><div class="row" style="margin-top:12px"><button class="btn" data-act="jskip">Nobody knows</button></div>`;
+    else if(!mine)body+=`<div class="vs talk"><i></i><span>${kind==='toss'&&!turnP?'Toss-up! Get ready to buzz in…':esc(turnP?.name||'')+' is answering…'}</span></div>`;
     else if(st.phase==='ask')body+=`<div class="vs talk"><i></i><span>Listen to the TV…</span></div>`;
     else body+=`<div id="vs" class="vs"><i></i><span>Your turn!</span>${Voice.canListen?'<button class="btn small" data-act="jlisten">Speak</button>':''}</div>
       <div style="margin-top:14px">${answerBox('ja',Voice.canListen?'Or tap Speak and say it.':'')}</div><div class="row" style="margin-top:10px"><button class="btn" data-act="jskip">I don't know</button></div>`}
@@ -448,7 +512,7 @@ async function phoneTurn(st){const R=S.R,tok=++VT.tok;
 function sendEv(ev){const R=S.R;if(!R)return;rapi('POST',`/${R.code}/events`,{event:{...ev,dev:DEV}}).catch(e=>note('Could not reach the TV game: '+e.message))}
 function joinPoll(){const R=S.R;if(!R)return;clearTimeout(R.timer);
   R.timer=setTimeout(async()=>{if(S.R!==R)return;try{const j=await rapi('GET',`/${R.code}?v=${R.v}`);if(j.state){R.v=j.v;const prev=R.state;R.state=j.state;
-      if(R.state.read==='phone'&&R.state.say&&!R.state.say.listen&&R.state.say.id!==R.said&&(R.state.turn===R.pid||R.state.phase==='end'&&R.state.players[0]?.id===R.pid)){R.said=R.state.say.id;Voice.speak(R.state.say.text)}
+      if(R.state.read==='phone'&&R.state.say&&!R.state.say.listen&&R.state.say.id!==R.said&&((R.state.reader||R.state.turn)===R.pid||R.state.phase==='end'&&R.state.players[0]?.id===R.pid)){R.said=R.state.say.id;Voice.speak(R.state.say.text)}
       if(S.view==='join')join()}}
     catch(e){if(e.status===404){S.R=null;note('That TV game has closed.');if(S.view==='join')join();return}}joinPoll()},900)}
 async function joinRoom(code,pid){code=code.trim().toUpperCase();const err=$('#jerr');

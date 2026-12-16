@@ -141,3 +141,8 @@ code{font-size:14px;overflow-wrap:anywhere}
 .setbar{flex:1 1 240px;max-width:420px}
 .setbar.dark{color:#fff}
 .setbar.dark select{font-weight:700}
+/* toss-ups and bonus questions */
+.qc.special{background:linear-gradient(135deg,#ffd84d,#ff9f43);box-shadow:0 14px 0 #00000022,0 0 0 4px #ff4f81 inset}
+.tag.special{background:#ff4f81;color:#fff;font-weight:700}
+.fb.toss{background:#fff3c4}
+.btn.buzz{width:100%;font-size:28px;padding:28px}

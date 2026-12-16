@@ -23,6 +23,10 @@ In both the game and flashcard setup screens, you can pick **Voice, hands-free**
 
 To test matching, run `node test/voice.test.cjs`.
 
+## Toss-ups and bonus questions
+
+In games with two or more players, every 5th regular question is a **toss-up** that anyone can answer. On a shared device, whoever knows it taps their name and answers. On a TV game, each phone gets a **Buzz in** button and the first buzz gets to answer. A wrong answer passes the toss-up to whoever hasn't tried yet, and **Nobody knows** reveals the answer. The toss-up is worth its normal points, and whoever gets it right wins a **bonus question** just for them, worth double. Bonus questions are extra, so they don't use up anyone's turns. A toss-up is only dealt when the set has spare questions for it and its bonus.
+
 ## TV mode (TV screen, phones as microphones)
 
 1. On the TV (for example Silk on a Fire TV Stick), open the site, then go to **Play**, then **Play on a TV**, then **Open a TV game**. The TV shows a 4-letter join code. A remote works: the arrow keys move between buttons and Select presses them.
