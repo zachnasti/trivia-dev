@@ -7,7 +7,7 @@ const COLORS=['#ff4f81','#2348d8','#17924d','#ff8a1f','#8b5cf6','#0ea5b7','#dc30
 const DAY=864e5;
 const DEFAULT_SET='gk',DEFAULT_SET_NAME='General Knowledge';
 const S={ready:false,all:[],qs:[],sets:[],set:ls.get('ft-set')||DEFAULT_SET,players:[],prog:{},games:[],view:'home',
-  setup:{pids:[],cat:'',diff:0,rounds:5,voice:ls.get('voice')==='1'},dset:{pid:ls.get('me')||'',cat:'',newMax:10,voice:ls.get('dvoice')==='1'},G:null,D:null,bank:{q:'',cat:'',type:'',n:60}};
+  setup:{pids:[],cat:'',diff:0,rounds:5,voice:ls.get('voice')==='1',open:ls.get('open')==='1'},dset:{pid:ls.get('me')||'',cat:'',newMax:10,voice:ls.get('dvoice')==='1'},G:null,D:null,bank:{q:'',cat:'',type:'',n:60}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const cats=()=>[...new Set(S.qs.map(q=>q.cat).filter(Boolean))].sort();
 const qById=id=>S.qs.find(q=>q.id===id);
@@ -67,9 +67,9 @@ function play(){
   <div class="fg">${setBar()}<label class="f">Category${catSel('gcat',u.cat)}</label></div>
   <div><h3>Difficulty</h3><div class="row" style="margin-top:10px">${seg('gdiff',[0,1,2,3],u.diff,DIFF)}</div></div>
   <div><h3>Questions per player</h3><div class="row" style="margin-top:10px">${seg('grounds',[3,5,10],u.rounds)}</div></div>
-  ${modeChooser('gvoice',u.voice)}
+  ${modeChooser('gvoice',u.voice)}${openChooser(u)}
   <p class="mut small">${pool} questions match.${u.pids.length&&pool<u.pids.length*u.rounds?' Some players will get fewer questions.':''}</p>
-  <button class="btn big pink" data-act="gstart" ${!u.pids.length||!pool?'disabled':''}>${u.pids.length?'Start the game':'Pick at least one player'}</button></div></section>`}
+  <button class="btn big pink" data-act="gstart" ${!u.pids.length||!pool||openMissing(u).length?'disabled':''}>${!u.pids.length?'Pick at least one player':openMissing(u).length?'Set up everyone\'s voice first':'Start the game'}</button></div></section>`}
 
 function modeChooser(act,on){if(!Voice.canSpeak)return '';
   return `<div><h3>How to play</h3><div class="row" style="margin-top:10px"><button class="chip" data-act="${act}" data-v="0" aria-pressed="${!on}">Type answers</button><button class="chip" data-act="${act}" data-v="1" aria-pressed="${on}">Voice, hands-free</button></div>
@@ -93,37 +93,99 @@ async function askVoice(tok,prompt,q,onAnswer){
     if(m.unclear){vstate(r.alts.length?'Not sure what that was. Tap Listen to try again, or answer on screen.':'Didn\'t hear anything. Tap Listen to try again, or answer on screen.','');return}
     return onAnswer({...m,heard:r.alts[0]||''})}
   vstate('Tap Listen to try again, or answer on screen.','')}
-function gamePrompt(G){const q=G.qs[G.i],P=G.players[G.i%G.players.length];
-  return `${G.players.length>1?P.name+', ':''}question ${G.i+1}. ${q.cat}. ${q.q}`}
-async function voiceTurn(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],prompt=gamePrompt(G);
-  vstate('Reading the question…','talk');await Voice.speak(prompt);if(!live(tok))return;
+// Whose question it is: by turn, or in an open-floor game whoever answered (null until someone does).
+const curP=G=>G.open?G.players.find(p=>p.id===G.by)||null:G.players[G.i%G.players.length];
+function gamePrompt(G){const q=G.qs[G.i],P=curP(G);
+  return `${G.players.length>1&&!G.open?P.name+', ':''}question ${G.i+1}. ${q.cat}. ${q.q}`}
+async function voiceTurn(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],prompt=gamePrompt(G),say=G.say;G.say=null;
+  vstate(say?'':'Reading the question…','talk');await Voice.speak(say||prompt);if(!live(tok))return;
+  if(G.open)return openAsk(tok,prompt,q);
   await askVoice(tok,prompt,q,r=>{if(r.pause){G.paused=true;game();return}
     G.heard=r.skip?'':r.heard;if(r.index>=0)G.pick=r.index;answer(!!r.ok)})}
-async function voiceFeedback(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],P=G.players[G.i%G.players.length];
+async function voiceFeedback(){const G=S.G,tok=++VT.tok,q=G.qs[G.i],P=curP(G);
   vstate('','talk');
-  await Voice.speak((G.right?'Correct! ':G.heard?'Not quite. ':'')+`The answer is ${q.a}. ${q.note||''}`);
+  await Voice.speak((G.right?(G.open&&P?`Correct, ${P.name}! `:'Correct! '):G.open&&G.tries&&G.tries.length?'Nobody got it. ':G.heard?'Not quite. ':'')+`The answer is ${q.a}. ${q.note||''}`);
   if(!live(tok))return;
   if(G.i+1>=G.qs.length){vstate('','');await wait(600);if(live(tok)){G.i++;endGame()}return}
   vstate('Next question coming up…','');await wait(1800);if(!live(tok)||G.paused)return;nextQ()}
-function nextQ(){const G=S.G;G.i++;G.phase='ask';G.pick=null;G.heard=null;if(G.i>=G.qs.length)endGame();else{game();window.scrollTo(0,0)}}
+function nextQ(){const G=S.G;openLearn(G);G.i++;G.phase='ask';G.pick=null;G.heard=null;G.by=null;G.tries=[];G.print=null;if(G.i>=G.qs.length)endGame();else{game();window.scrollTo(0,0)}}
+/* ---------- open floor: one shared microphone, anyone can answer, voices tell who ---------- */
+const openOk=u=>!!(u.open&&u.voice&&Voice.canSpeak&&Voice.canListen&&Speaker.supported);
+const openMissing=u=>openOk(u)&&u.pids.length>1?u.pids.filter(id=>pById(id)&&!Speaker.enrolled(id)):[];
+function openChooser(u){if(!u.voice||!Voice.canListen||!Speaker.supported||u.pids.length<2)return '';
+  const miss=openMissing(u);
+  return `<div><h3>Who answers?</h3><div class="row" style="margin-top:10px"><button class="chip" data-act="gopen" data-v="0" aria-pressed="${!u.open}">Take turns</button><button class="chip" data-act="gopen" data-v="1" aria-pressed="${!!u.open}">Anyone, by voice</button></div>
+  ${u.open?`<p class="mut small" style="margin:8px 0 0">Every question is for everyone. Whoever says the right answer first gets the points. The app tells who spoke by their voice, so each player sets up their voice once on this device. A wrong answer locks that player out of the question.</p>
+  ${miss.length?`<div class="row" style="margin-top:10px">${miss.map(id=>`<button class="btn sun" data-act="venroll" data-id="${esc(id)}">Set up ${esc(pById(id).name)}'s voice</button>`).join('')}</div>`:''}`:''}</div>`}
+function openTries(G){return G.tries&&G.tries.length?`<div class="list" style="margin-top:12px">${G.tries.map(t=>{const p=G.players.find(x=>x.id===t.pid);return `<div class="item small"><div>${p?pName(p):'?'} said “${esc(t.heard)}”</div><b>Not it</b></div>`}).join('')}</div>`:''}
+// "That wasn't me": move the points to whoever really answered.
+function openFix(G){const others=G.players.filter(p=>p.id!==G.by);if(!others.length)return '';
+  return `<div class="row" style="margin-top:10px;align-items:center"><span class="mut small">Wrong person?</span>${others.map(p=>`<button class="chip" data-act="reassign" data-id="${esc(p.id)}">${pName(p)}</button>`).join('')}</div>`}
+function reassign(pid){const G=S.G,q=G.qs[G.i],from=curP(G),to=G.players.find(p=>p.id===pid);if(!G.right||!from||!to||from===to)return;cancelVoice();
+  from.total--;from.right--;from.score-=q.diff;if(G.tries.some(t=>t.pid===pid))G.tries=G.tries.filter(t=>t.pid!==pid);else to.total++;to.right++;to.score+=q.diff;to.missed=to.missed.filter(x=>x!==q.id);G.by=pid;G.printBy=null;G.fixed=pid;G.paused=true;game()}
+// After a question, a voice we're sure about (or one a player corrected) sharpens that player's voiceprint.
+function openLearn(G){if(G.open&&G.right&&G.print&&G.by&&(G.printBy===G.by||G.fixed===G.by))Speaker.learn(G.by,G.print);G.fixed=null;G.printBy=null}
+const whoName=(G,alts)=>{for(const a of alts||[]){const s=Voice.norm(a);for(const p of G.players)if(s.split(' ').includes(Voice.norm(p.name).split(' ')[0]))return p.id}return null};
+// Ask who just spoke: tap a name, or say it.
+async function askWho(tok,G,heard){const el=$('#who');
+  if(el)el.innerHTML=`<p class="small" style="margin:12px 0 6px;font-weight:700">Who said “${esc(heard)}”?</p><div class="row">${G.players.map(p=>`<button class="chip" data-act="who" data-id="${esc(p.id)}" ${G.tries.some(t=>t.pid===p.id)?'disabled':''}>${pName(p)}</button>`).join('')}</div>`;
+  let picked=null;const tap=new Promise(r=>S.whoPick=id=>{picked=id;r(id)});
+  vstate('Who said that? Tap or say your name','talk');await Promise.race([Voice.speak('Who said that?'),tap]);
+  for(let k=0;k<2&&!picked&&live(tok);k++){vstate('Who said that? Tap or say your name','on');
+    const r=await Promise.race([Voice.listen(5000),tap.then(()=>null)]);if(picked||!live(tok))break;
+    const id=r&&whoName(G,r.alts);if(id){picked=id;break}}
+  if(!picked&&live(tok)){vstate('Tap who said it','');await tap}
+  if(picked)Voice.stop();S.whoPick=null;if(el)el.innerHTML='';return live(tok)?picked:null}
+async function openAsk(tok,prompt,q){const G=S.G;if(!G.tries)G.tries=[];
+  let quiet=0;
+  for(let n=0;n<8;n++){vstate(G.tries.length?'Listening… anyone else?':'Listening… anyone can answer','on');
+    let cap=null;if(!S.noCap)try{cap=await Speaker.capture()}catch(e){console.warn('Mic capture',e);S.noCap=true}
+    if(!live(tok)){cap&&cap.stop();return}
+    let r=await Voice.listen(9000,t=>live(tok)&&vstate('“'+t+'”','on'),cap&&cap.track);
+    const audio=cap?await cap.stop():null;if(!live(tok))return;
+    // Some browsers can't record and recognise speech at the same time: drop the recording and ask who spoke instead.
+    if(cap&&['audio-capture','start-failed','not-allowed'].includes(r.error)){S.noCap=true;console.warn('Recogniser and recorder clash:',r.error);continue}
+    if(['not-allowed','service-not-allowed','start-failed','audio-capture'].includes(r.error)){vstate('Microphone is off. Tap Listen, or tap Show the answer.','');return}
+    const cmd=Voice.command(r.alts);
+    if(cmd==='repeat'){vstate('Repeating','talk');await Voice.speak(prompt);if(!live(tok))return;continue}
+    if(cmd==='pause'){G.paused=true;game();return}
+    if(cmd==='skip'){G.heard='';return answer(false)}
+    if(!r.alts.length){if(++quiet<2){vstate('Anyone?','talk');await Voice.speak('Anyone?');if(!live(tok))return;continue}G.heard='';return answer(false)}
+    const heard=r.alts[0],m=Voice.match(q,r.alts);
+    vstate('“'+heard+'”','talk');
+    let who=null,print=null;
+    try{print=audio&&await Speaker.embed(audio);if(print){const id=Speaker.identify(print,G.players.map(p=>p.id));console.log('Voice match',id);if(id.confident)who=id.pid}}catch(e){console.warn('Voice match failed',e)}
+    if(!live(tok))return;
+    const guessed=!!who;if(!who)who=await askWho(tok,G,heard);if(!live(tok)||!who)return;
+    const P=G.players.find(p=>p.id===who);
+    if(G.tries.some(t=>t.pid===who)){vstate(P.name+' already answered','talk');await Voice.speak(`${P.name}, you already had a go. Anyone else?`);if(!live(tok))return;continue}
+    if(m.ok){G.heard=heard;G.print=print;G.printBy=guessed?who:null;if(!guessed&&print)G.fixed=who;return answer(true,who)}
+    P.total++;if(!P.missed.includes(q.id))P.missed.push(q.id);G.tries.push({pid:who,heard});G.heard=heard;
+    if(G.players.every(p=>G.tries.some(t=>t.pid===p.id)))return answer(false);
+    G.say=`Not quite, ${P.name}. Anyone else?`;return game()} // re-render shows who's locked out, then listens again
+  vstate('Tap Listen to try again, or Show the answer.','')}
+
 function startGame(){const u=S.setup,pids=u.pids.filter(pById);if(!pids.length)return;
   const pool=shuffle(poolFor(u.cat,u.diff)),n=Math.min(pool.length,pids.length*u.rounds);
   const even=n-n%pids.length,qs=pool.slice(0,even||n);
-  S.G={voice:u.voice&&Voice.canSpeak,paused:false,cat:u.cat,diff:u.diff,i:0,phase:'ask',pick:null,players:pids.map(id=>({id,name:pById(id).name,color:pById(id).color,score:0,right:0,total:0,missed:[]})),
+  const open=openOk(u)&&pids.length>1;if(open)Speaker.load().catch(e=>console.warn('Voice model',e));
+  S.G={voice:u.voice&&Voice.canSpeak,open,by:null,tries:[],paused:false,cat:u.cat,diff:u.diff,i:0,phase:'ask',pick:null,players:pids.map(id=>({id,name:pById(id).name,color:pById(id).color,score:0,right:0,total:0,missed:[]})),
     qs};game()}
 
 function game(){const G=S.G;if(G.phase==='end')return results();
-  const q=G.qs[G.i],P=G.players[G.i%G.players.length],done=G.phase==='done';
+  const q=G.qs[G.i],P=curP(G),done=G.phase==='done';
   let ans='';
-  if(G.phase==='ask')ans=answerBox('ga',G.voice?'Or say it out loud':'')+`<div class="row" style="margin-top:10px"><button class="btn" data-act="giveup">I don't know</button><button class="btn" data-act="reveal">Answered out loud? Show the answer</button></div>`;
+  if(G.phase==='ask'&&G.open)ans=`${openTries(G)}<div id="who"></div><div class="row" style="margin-top:10px"><button class="btn" data-act="giveup">Nobody knows</button><button class="btn" data-act="reveal">Show the answer</button></div>`;
+  else if(G.phase==='judge'&&G.open)ans=`<div class="fb"><div class="mut small">Answer</div><h2>${esc(q.a)}</h2></div><p class="mut small" style="margin:14px 0 6px">Who got it?</p><div class="row">${G.players.filter(p=>!G.tries.some(t=>t.pid===p.id)).map(p=>`<button class="btn sun" data-act="ojudge" data-id="${esc(p.id)}">${pName(p)}</button>`).join('')}<button class="btn" data-act="ojudge" data-id="">Nobody</button></div>`;
+  else if(G.phase==='ask')ans=answerBox('ga',G.voice?'Or say it out loud':'')+`<div class="row" style="margin-top:10px"><button class="btn" data-act="giveup">I don't know</button><button class="btn" data-act="reveal">Answered out loud? Show the answer</button></div>`;
   else if(G.phase==='judge')ans=`<div class="fb"><div class="mut small">Answer</div><h2>${esc(q.a)}</h2></div><div class="row" style="margin-top:14px"><button class="btn big sun" data-act="judge" data-v="1">${esc(P.name)} got it</button><button class="btn big" data-act="judge" data-v="0">Missed it</button></div>`;
   const heard=G.heard!=null&&G.heard!==''?`<p class="small" style="margin:0 0 8px">Heard “${esc(G.heard)}”</p>`:'';
-  const fb=done?`<div class="fb ${G.right?'ok':'no'}">${heard}${G.right?`Correct! +${q.diff} ${q.diff===1?'point':'points'} for ${esc(P.name)}.`:`Not this time. The answer is <b>${esc(q.a)}</b>.`}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>
-    <div class="row" style="margin-top:14px"><button class="btn big pink" data-act="next">${G.i+1<G.qs.length?'Next question':'See the results'}</button>${!G.right&&G.heard?'<button class="btn" data-act="override">Count it as right</button>':''}</div>`:'';
+  const fb=done?`<div class="fb ${G.right?'ok':'no'}">${heard}${G.open&&!G.right?openTries(G):''}${G.right?`Correct! +${q.diff} ${q.diff===1?'point':'points'} for ${esc(P.name)}.${G.open?openFix(G):''}`:`Not this time. The answer is <b>${esc(q.a)}</b>.`}${q.note?`<p style="margin:8px 0 0;font-weight:600">${esc(q.note)}</p>`:''}</div>
+    <div class="row" style="margin-top:14px"><button class="btn big pink" data-act="next">${G.i+1<G.qs.length?'Next question':'See the results'}</button>${!G.right&&G.heard&&(!G.open||G.tries.length)?'<button class="btn" data-act="override">Count it as right</button>':''}</div>`:'';
   main.innerHTML=`<section class="band"><div class="narrow">
   <div class="score">${G.players.map(p=>`<span class="${p===P?'on':''}">${pName(p)} ${p.score}</span>`).join('')}</div>
   <div class="bar" aria-hidden="true"><i style="width:${G.i/G.qs.length*100}%"></i></div>
-  <p class="turn">Question ${G.i+1} of ${G.qs.length} · <span style="color:${esc(P.color)}">${esc(P.name)}</span>'s turn</p>
+  <p class="turn">Question ${G.i+1} of ${G.qs.length} · ${G.open?'Anyone can answer':`<span style="color:${esc(P.color)}">${esc(P.name)}</span>'s turn`}</p>
   <article class="qc"><div class="meta"><span class="tag">${esc(q.cat)}</span><span class="tag dots" title="${DIFF[q.diff]}">${dots(q.diff)}</span></div><h2>${esc(q.q)}</h2></article>
   ${G.voice?vbar(G.paused):''}${ans}${fb}<p style="margin-top:28px"><button class="btn small" data-act="quit">End game early</button></p></div></section>`;
   if(G.voice&&!G.paused){if(G.phase==='ask')voiceTurn();else if(done)voiceFeedback()}else if(G.voice&&G.paused)vstate('Paused. Tap Resume when you\'re ready.','');
@@ -131,8 +193,10 @@ function game(){const G=S.G;if(G.phase==='end')return results();
 const answerBox=(id,hint)=>`<form class="ans" data-form="${id}"><input id="${id}" name="a" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Type your answer" aria-label="Your answer"><button class="btn sun">Check</button></form>${hint?`<p class="mut small" style="margin:6px 0 0">${hint}</p>`:''}`;
 function typed(q,text){const t=(text||'').trim();if(!t)return null;return{ok:!!Voice.match(q,[t]).ok,heard:t}}
 
-function answer(ok){const G=S.G,q=G.qs[G.i],P=G.players[G.i%G.players.length];
-  G.right=ok;P.total++;if(ok){P.right++;P.score+=q.diff}else P.missed.push(q.id);G.phase='done';game()}
+function answer(ok,pid){const G=S.G,q=G.qs[G.i];if(G.open)G.by=ok?pid:null;const P=curP(G);
+  G.right=ok;if(P){P.total++;if(ok){P.right++;P.score+=q.diff}else P.missed.push(q.id)}
+  if(G.open&&!ok)for(const p of G.players)if(!p.missed.includes(q.id))p.missed.push(q.id); // nobody knew it: everyone reviews it
+  G.phase='done';game()}
 
 function endGame(){const G=S.G;G.phase='end';results();saveGame(G.players,G.cat,G.diff)}
 
@@ -234,13 +298,54 @@ function rowsToQs(rows){let h=['question','answer','category','difficulty','tags
 function players(){
   main.innerHTML=`<section class="band blue"><div class="narrow"><h1>Players</h1><p style="color:#e3e8ff">Everyone gets their own scores and their own flashcard schedule.</p></div></section>
   <section class="band"><div class="narrow"><div class="list">${S.players.map(p=>{const d=deckStats(p.id),gs=S.games.filter(g=>(g.players||[]).some(x=>x.id===p.id)),wins=gs.filter(g=>{const ps=g.players||[];const m=Math.max(...ps.map(x=>x.score));return ps.length>1&&ps.find(x=>x.id===p.id).score===m}).length;
-    return `<div class="item"><div><b>${pName(p)}</b><div class="mut small">${d.learned} cards learned · ${d.due} due · ${gs.length} games · ${wins} wins</div></div><button class="btn danger" data-act="pdel" data-id="${esc(p.id)}">Remove</button></div>`}).join('')||'<div class="empty mut">No players yet. Add the first one below.</div>'}</div>
+    return `<div class="item"><div><b>${pName(p)}</b><div class="mut small">${d.learned} cards learned · ${d.due} due · ${gs.length} games · ${wins} wins${Speaker.supported?` · ${Speaker.enrolled(p.id)?'voice set up':'no voice yet'}`:''}</div></div><div class="row">${Speaker.supported?`<button class="btn" data-act="venroll" data-id="${esc(p.id)}">${Speaker.enrolled(p.id)?'Redo voice':'Set up voice'}</button>`:''}<button class="btn danger" data-act="pdel" data-id="${esc(p.id)}">Remove</button></div></div>`}).join('')||'<div class="empty mut">No players yet. Add the first one below.</div>'}</div>
+  ${voicePanel()}
   <form class="panel form" data-form="addp" style="margin-top:20px"><h3>Add a player</h3><div class="fg"><label class="f">Name<input name="name" required maxlength="24"></label></div>
   <div class="row" role="radiogroup" aria-label="Color">${COLORS.map((c,i)=>`<label class="chip"><input type="radio" name="color" value="${c}" ${i===S.players.length%COLORS.length?'checked':''} style="width:auto;min-height:0"><span class="dot" style="background:${c}"></span></label>`).join('')}</div>
   <button class="btn pink">Add player</button></form>
   <div class="panel form" style="margin-top:20px"><h3>This device</h3><p class="mut" style="margin:0">Everything is saved on this device first, so games and flashcards work offline. Changes sync with the family when there's a connection.</p>
   <p style="margin:0"><b>${esc(Store.status.text||'Not synced yet')}</b>${Store.status.lastSync?` · last synced ${new Date(Store.status.lastSync).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`:''}</p>
   <div class="row"><button class="btn" data-act="syncnow">Sync now</button><button class="btn" data-act="export">Download a backup</button><button class="btn danger" data-act="forget">Sign out this device</button></div></div></div></section>`}
+
+/* ---------- voices: each player reads a few lines once so open-floor games can tell who answered ---------- */
+function voicePanel(){if(!Speaker.supported)return '';const n=S.players.filter(p=>Speaker.enrolled(p.id)).length;
+  return `<div class="panel form" style="margin-top:20px"><h3>Voices</h3><p class="mut" style="margin:0">For games where anyone can answer out loud, the app tells players apart by their voice. Each player taps <b>Set up voice</b> and reads three short lines. Voices are kept on this device only and never leave it, so set them up on the phone or tablet you'll play on.</p>
+  ${n?`<div class="row"><button class="btn" data-act="vtest">Test: who's talking?</button></div>`:''}</div>`}
+const ENROLL_LINES=['What is the capital of Australia? I think it\'s Canberra.','My answer is Frank Lloyd Wright, the architect of the Guggenheim.','Nineteen eighty-nine. That\'s when the Berlin Wall came down.'];
+const VS={tok:0};
+function voiceModal(title,body){modal.innerHTML=`<div class="modal"><div class="panel form"><h2>${title}</h2><div id="venr">${body}</div><div class="row"><button class="btn" data-act="vclose">Close</button></div></div></div>`}
+const venr=h=>{const el=$('#venr');if(el)el.innerHTML=h};
+async function modelReady(tok){venr('<p class="mut">Getting the voice model ready. The first time, this downloads about 12 MB.</p>');
+  try{await Speaker.load();return VS.tok===tok}catch(e){console.error(e);if(VS.tok===tok)venr(`<p><b>The voice model didn't load.</b> Check the connection and try again.</p>`);return false}}
+async function recordLine(tok,line,ms){venr(`<p class="mut small">Get ready to read this out loud:</p><h2 style="margin:6px 0">${esc(line)}</h2><div class="bar"><i id="vbar" style="width:0"></i></div><p class="mut small" id="vhint">Starting…</p>`);
+  await wait(900);if(VS.tok!==tok)return null;
+  const cap=await Speaker.capture();const t0=Date.now();
+  if($('#vhint'))$('#vhint').textContent='Recording. Read it now, in your normal voice.';
+  while(Date.now()-t0<ms){if(VS.tok!==tok){cap.stop();return null}const b=$('#vbar');if(b)b.style.width=Math.min(100,(Date.now()-t0)/ms*100)+'%';await wait(100)}
+  return cap.stop()}
+async function enrollVoice(pid){const p=pById(pid);if(!p)return;const tok=++VS.tok;cancelVoice();
+  voiceModal(`Set up ${esc(p.name)}'s voice`,'');
+  if(!await modelReady(tok))return;
+  const prints=[];
+  try{for(const line of ENROLL_LINES){let e=null;
+      for(let k=0;k<3&&!e;k++){const audio=await recordLine(tok,line,5000);if(!audio)return;e=await Speaker.embed(audio);
+        if(!e&&VS.tok===tok){venr(`<p><b>I didn't hear enough of that.</b> Let's try that line again, a little louder.</p>`);await wait(1800)}}
+      if(VS.tok!==tok)return;if(!e){venr(`<p><b>I couldn't hear you.</b> Check that the microphone is allowed for this site, then try again.</p>`);return}
+      prints.push(e)}}
+  catch(e){console.error(e);venr(`<p><b>The microphone isn't available.</b> Allow it for this site in the browser's settings, then try again.</p>`);return}
+  Speaker.enroll(pid,prints);
+  // Warn if two players sound too alike for the model to tell apart reliably.
+  const me=Speaker.identify(prints.reduce((a,e)=>a.map((x,i)=>x+e[i])).map(x=>x/prints.length),S.players.map(x=>x.id)).scores.filter(x=>x.pid!==pid&&x.sim>0.55);
+  venr(`<p><b>Done.</b> ${esc(p.name)}'s voice is set up on this device.</p>${me.length?`<p class="mut">${me.map(x=>esc(pById(x.pid).name)).join(' and ')} sound${me.length>1?'':'s'} quite similar, so the app may ask who answered more often.</p>`:''}`);
+  if(S.view==='players'||S.view==='play')render()}
+async function testVoices(){const tok=++VS.tok;cancelVoice();voiceModal('Who\'s talking?','');
+  if(!await modelReady(tok))return;
+  for(;;){let audio;try{audio=await recordLine(tok,'Say anything: an answer, your name, a sentence or two.',4000)}catch(e){venr('<p><b>The microphone isn\'t available.</b></p>');return}
+    if(!audio)return;const e=await Speaker.embed(audio);if(VS.tok!==tok)return;
+    const r=e&&Speaker.identify(e,S.players.map(x=>x.id));
+    venr(!r?'<p><b>I didn\'t hear enough.</b> Try again a little louder.</p>':`<p style="font-size:22px"><b>${r.confident?`That's ${esc(pById(r.pid).name)}`:'Not sure who that is'}</b></p>
+      <div class="list">${r.scores.map(x=>`<div class="item small"><div>${pName(pById(x.pid))}</div><b>${Math.max(0,Math.round(x.sim*100))}% match</b></div>`).join('')}</div>`+'<p class="mut small">Trying again in a moment…</p>');
+    await wait(3500);if(VS.tok!==tok)return}}
 
 /* ---------- routing & events ---------- */
 const VIEWS={home,play,flashcards:drill,questions:bank,players,tv,join};
@@ -293,12 +398,18 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'jlisten':{cancelVoice();const st=S.R.state;S.R.heardKey=st.i+':'+st.retry;phoneTurn({...st,say:null});break}
   case 'jleave':{const R=S.R;if(R){sendEv({t:'leave'});clearTimeout(R.timer)}cancelVoice();S.R=null;join();break}
   case 'gvoice':u.voice=v==='1';ls.set('voice',v);play();break;
+  case 'gopen':u.open=v==='1';ls.set('open',v);play();break;
+  case 'venroll':enrollVoice(id);break;case 'vtest':testVoices();break;case 'vforget':Speaker.forget(id);render();break;
+  case 'who':if(S.whoPick)S.whoPick(id);break;
+  case 'vclose':VS.tok++;modal.innerHTML='';break;
+  case 'ojudge':{const G=S.G;cancelVoice();if(id)answer(true,id);else answer(false);break}
+  case 'reassign':reassign(id);break;
   case 'dvoice':S.dset.voice=v==='1';ls.set('dvoice',v);drill();break;
   case 'vpause':{const X=S.G&&S.view==='play'?S.G:S.D;if(!X)break;X.paused=!X.paused;cancelVoice();if(S.view==='play')game();else session();break}
   case 'vlisten':{cancelVoice();const X=S.view==='play'?S.G:S.D;if(!X)break;X.paused=false;const tok=++VT.tok;
-    if(S.view==='play'){const G=S.G;if(G.phase!=='ask')break;await askVoice(tok,gamePrompt(G),G.qs[G.i],r=>{if(r.pause){G.paused=true;game();return}G.heard=r.skip?'':r.heard;if(r.index>=0)G.pick=r.index;answer(!!r.ok)})}
+    if(S.view==='play'){const G=S.G;if(G.phase!=='ask')break;if(G.open){openAsk(tok,gamePrompt(G),G.qs[G.i]);break}await askVoice(tok,gamePrompt(G),G.qs[G.i],r=>{if(r.pause){G.paused=true;game();return}G.heard=r.skip?'':r.heard;if(r.index>=0)G.pick=r.index;answer(!!r.ok)})}
     else drillVoice();break}
-  case 'override':{const G=S.G,q=G.qs[G.i],P=G.players[G.i%G.players.length];if(G.right)break;cancelVoice();G.right=true;P.right++;P.score+=q.diff;P.missed=P.missed.filter(x=>x!==q.id);G.paused=true;game();break}
+  case 'override':{const G=S.G,q=G.qs[G.i];if(G.right)break;if(G.open){const t=G.tries[G.tries.length-1];if(!t)break;G.by=t.pid}const P=curP(G);cancelVoice();G.right=true;P.right++;P.score+=q.diff;P.missed=P.missed.filter(x=>x!==q.id);G.paused=true;game();break}
   case 'giveup':cancelVoice();S.G.heard='';answer(false);break;
   case 'reveal':cancelVoice();S.G.phase='judge';game();break;case 'judge':answer(v==='1');break;
   case 'next':cancelVoice();S.G.paused=false;nextQ();break;
@@ -317,12 +428,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'forget':if(b.dataset.sure){if(Store.status.pending&&!b.dataset.sure2){b.dataset.sure2=1;b.textContent=`${Store.status.pending} changes not synced. Tap to sign out anyway`;break}await Store.forget();location.reload()}else{b.dataset.sure=1;b.textContent='Tap again to sign out'}break;
   case 'close':modal.innerHTML='';break;case 'more':S.bank.n+=60;bankList();break;
   case 'qdel':if(b.dataset.sure){Store.remove('questions',modal.querySelector('form').dataset.id);modal.innerHTML=''}else{b.dataset.sure=1;b.textContent='Tap again to delete'}break;
-  case 'pdel':if(b.dataset.sure){Store.remove('players',id);for(const k of [...Store.mem.cards.keys()])if(k.startsWith(id+'~'))Store.remove('cards',k)}else{b.dataset.sure=1;b.textContent='Tap again to remove'}break;
+  case 'pdel':if(b.dataset.sure){Store.remove('players',id);Speaker.forget(id);for(const k of [...Store.mem.cards.keys()])if(k.startsWith(id+'~'))Store.remove('cards',k)}else{b.dataset.sure=1;b.textContent='Tap again to remove'}break;
   }});
 document.addEventListener('keydown',e=>{if(S.view!=='flashcards'||!S.D||modal.innerHTML||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.key===' '||e.key==='Enter'){e.preventDefault();doFlip()}
   else if(S.D.flip&&'1234'.includes(e.key)&&e.key.length===1)rate(+e.key-1)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.innerHTML)modal.innerHTML=''});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.innerHTML){VS.tok++;modal.innerHTML=''}});
 
 /* ---------- TV mode: the TV shows and reads the game, phones are the microphones ---------- */
 function saveGame(players,cat,diff){if(!players.some(p=>p.total))return;

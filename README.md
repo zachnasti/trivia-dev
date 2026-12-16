@@ -23,6 +23,17 @@ In both the game and flashcard setup screens, you can pick **Voice, hands-free**
 
 To test matching, run `node test/voice.test.cjs`.
 
+## Anyone can answer: telling voices apart
+
+In a voice game with two or more players, **Who answers?** offers **Anyone, by voice**. Every question goes to everyone around one phone or tablet, and whoever says the right answer first gets the points. A wrong answer locks that player out of the question, and the others can still answer. If nobody gets it, it goes into everyone's flashcards.
+
+- **Setting up voices:** on the Players page, each player taps **Set up voice** and reads three short lines (about 15 seconds). **Test: who's talking?** shows who the app thinks is speaking. Voiceprints are kept in this device's local storage only. They're never synced or uploaded, so set them up on the device you play on.
+- **How it tells voices apart:** `public/speaker.js` records the microphone while the browser's speech recogniser listens (on Chrome it hands the recogniser the same microphone track). It keeps the parts with speech, computes Kaldi-style 80-bin filterbank features, and runs a speaker-recognition model, [CAM++](https://github.com/modelscope/3D-Speaker) trained on VoxCeleb (Apache-2.0), with [onnxruntime-web](https://github.com/microsoft/onnxruntime) (MIT) in WebAssembly. The result is a 512-number voiceprint, matched to the closest enrolled player by cosine similarity. It's only trusted when it's at least 0.30 and leads the next player by 0.08. Otherwise the app asks "Who said that?", and players tap or say their name.
+- **Getting better over time:** a confident match, or one a player corrected, is added to that player's voiceprint (the last 8 are kept).
+- **Mistakes:** after a correct answer, **Wrong person?** moves the points to whoever really said it.
+- **Files:** the model is `public/models/campplus-int8.onnx` (the sherpa-onnx export of `3dspeaker_speech_campplus_sv_en_voxceleb_16k`, weights quantised to 8 bits, 9 MB). The runtime is in `public/vendor/ort/` (onnxruntime-web 1.31.1, wasm-only build). Both download the first time someone sets up a voice or starts such a game. The service worker keeps them in a separate cache (`ft-voice-1`) so app updates don't download them again.
+- **Limits:** short answers ("Paris") carry less voice than a sentence, and the app asks more often when two players sound alike. Some browsers can't record and recognise speech at the same time. When that happens the app stops recording and asks who answered every time.
+
 ## TV mode (TV screen, phones as microphones)
 
 1. On the TV (for example Silk on a Fire TV Stick), open the site, then go to **Play**, then **Play on a TV**, then **Open a TV game**. The TV shows a 4-letter join code. A remote works: the arrow keys move between buttons and Select presses them.
