@@ -23,6 +23,15 @@ In both the game and flashcard setup screens, you can pick **Voice, hands-free**
 
 To test matching, run `node test/voice.test.cjs`.
 
+## Crossword
+
+The **Crossword** tab builds a crossword from the current question set: each question is a clue and its answer goes in the grid. Answers with numbers, under 3 letters, or longer than the grid are left out. Sizes: small (about 8 clues, up to 11x11), medium (12, 13x13), large (18, 15x15). Everything runs in the browser (`public/crossword.js`); the puzzle in progress is kept on the device so you can leave and come back.
+
+- **On the grid:** tap a square and type; tap it again to switch across/down. A word turns green once it's right. Hint gives one letter, Reveal word fills it in, Check puzzle marks wrong letters in red. The microphone button takes a spoken answer (Jeopardy-strict matching, same as games) or a spelled one ("B A C H"), with "Count it as right" when the matcher is too strict.
+- **Audio, hands-free:** each clue is read aloud with spoken cues: number and direction, letter count (word lengths for multi-word answers), and the letters already in place from crossing words. A rising tone means "speak now"; other tones mean right, wrong, and hint. Say the answer or spell it, or say "hint", "reveal", "skip", "back", "repeat", "pause", or a clue such as "5 down". After three wrong tries it moves on and comes back later.
+- Clues that were revealed or needed a letter hint go into the chosen solvers' flashcards, like missed game questions.
+- Test: `npm test` also runs `test/crossword.test.cjs` (grid rules, numbering, spoken commands).
+
 ## TV mode (TV screen, phones as microphones)
 
 1. On the TV (for example Silk on a Fire TV Stick), open the site, then go to **Play**, then **Play on a TV**, then **Open a TV game**. The TV shows a 4-letter join code. A remote works: the arrow keys move between buttons and Select presses them.

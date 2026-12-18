@@ -243,12 +243,12 @@ function players(){
   <div class="row"><button class="btn" data-act="syncnow">Sync now</button><button class="btn" data-act="export">Download a backup</button><button class="btn danger" data-act="forget">Sign out this device</button></div></div></div></section>`}
 
 /* ---------- routing & events ---------- */
-const VIEWS={home,play,flashcards:drill,questions:bank,players,tv,join};
-function route(){cancelVoice();document.body.classList.remove('tvmode');const v=location.hash.slice(1);S.view=VIEWS[v]?v:'home';
+const VIEWS={home,play,flashcards:drill,crossword:()=>Crossword.view(),questions:bank,players,tv,join};
+function route(){cancelVoice();Crossword.stop();document.body.classList.remove('tvmode');const v=location.hash.slice(1);S.view=VIEWS[v]?v:'home';
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+S.view));
   render();window.scrollTo(0,0)}
 function render(){VIEWS[S.view]()}
-function refresh(){if(!S.ready)return;if(S.view==='tv'&&S.T&&S.T.phase!=='lobby')return;if(S.view==='join'&&S.R&&S.R.state)return;if(S.view==='questions')return bankList();if((S.view==='play'&&S.G)||(S.view==='flashcards'&&S.D))return;render()}
+function refresh(){if(!S.ready)return;if(S.view==='tv'&&S.T&&S.T.phase!=='lobby')return;if(S.view==='join'&&S.R&&S.R.state)return;if(S.view==='crossword'&&Crossword.active())return;if(S.view==='questions')return bankList();if((S.view==='play'&&S.G)||(S.view==='flashcards'&&S.D))return;render()}
 addEventListener('hashchange',route);
 
 function addPlayer(f){const name=f.name.value.trim();if(!name)return;
@@ -500,6 +500,10 @@ async function seedStarter(){if(Store.status.state!=='ok')return;const Q=Store.m
     if(!n||n.q!==old.q)for(const k of [...Store.mem.cards.keys()])if(k.endsWith('~'+id))Store.remove('cards',k)}}
 function exportFile(){const blob=new Blob([JSON.stringify(Store.exportAll(),null,1)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='family-trivia-backup-'+new Date().toLocaleDateString('en-CA')+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+/* Crossword (crossword.js) uses these. Missed clues become due flashcards, as missed game questions do. */
+function addMissed(pid,ids){for(const id of ids){const c=(S.prog[pid]||{})[id];saveCard(pid,id,c?{...c,d:Math.min(c.d,Date.now())}:{e:2.5,i:0,d:Date.now(),r:0,l:0})}}
+window.ZT={get S(){return S},main,esc,pName,note,cats,setBar,setName,addMissed,Voice};
 
 (async()=>{await Store.load();
   if(!Store.hasKey())return loginView();
