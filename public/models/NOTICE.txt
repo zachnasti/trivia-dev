@@ -1,0 +1,3 @@
+campplus-int8.onnx: CAM++ speaker verification model trained on VoxCeleb (iic/speech_campplus_sv_en_voxceleb_16k)
+from the 3D-Speaker project (Apache License 2.0, https://github.com/modelscope/3D-Speaker), as exported to ONNX by
+sherpa-onnx (3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx), with weights dynamically quantised to 8 bits.

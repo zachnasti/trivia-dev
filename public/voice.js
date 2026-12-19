@@ -33,7 +33,9 @@
 
   // ---------- listening ----------
   let current = null;
-  function listen(ms = 8000, onInterim) {
+  // track: an optional microphone MediaStreamTrack to listen to (so another part of the app can record the same audio).
+  // Browsers that don't take a track ignore it or refuse it; then the recogniser opens the microphone itself.
+  function listen(ms = 8000, onInterim, track) {
     return new Promise(res => {
       if (!SR) return res({ alts: [], error: 'unsupported' });
       const r = new SR(); current = r;
@@ -53,7 +55,7 @@
       r.onerror = e => fin(e.error);
       r.onend = () => setTimeout(() => fin('no-speech'), 50);
       const t = setTimeout(() => { try { r.stop() } catch {} setTimeout(() => fin('timeout'), 900) }, ms);
-      try { r.start() } catch { fin('start-failed') }
+      try { track ? r.start(track) : r.start() } catch { if (!track) fin('start-failed'); else try { r.start() } catch { fin('start-failed') } }
     });
   }
   function stop() { try { synth && synth.cancel() } catch {} try { current && current.abort() } catch {} current = null }

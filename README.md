@@ -43,12 +43,25 @@ The **Crossword** tab builds a crossword from the current question set: each que
 
 ## Game extras (2 or more players)
 
+These apply when players take turns. **Anyone, by voice** games (below) already open every question to everyone, so they skip toss-ups, bonuses, steals and lightning rounds.
+
 - **Toss-ups:** every 5th regular question is open to everyone. On a shared device, whoever knows it taps their name and answers. On a TV game, each phone gets a **Buzz in** button and the first buzz answers. A wrong answer passes it to whoever hasn't tried yet, and **Nobody knows** reveals the answer. Whoever gets it right scores its normal points and wins a **bonus question** just for them, worth double. Bonus questions are extra, so they don't use up anyone's turns.
 - **Steals:** if the bonus question is missed, the other players get one try to steal it (tap your name, or buzz in on a TV game) for its normal points.
 - **Lightning round:** when a player falls 10 or more points behind the leader, they get a 60-second lightning round before the next question: as many questions as they can answer, each right answer scoring its points, with **Pass** to skip. Each player gets at most one per game. On a TV game it's played on that player's phone.
 - **Rivalries:** the Players page shows head-to-head records for every pair who have played each other, plus each player's best and current win streaks, high score, toss-ups won, steals and lightning points.
 
 Toss-ups, bonuses and lightning rounds use spare questions from the chosen set and category, so they're skipped when the set runs out.
+
+## Anyone can answer: telling voices apart
+
+In a voice game with two or more players, **Who answers?** offers **Anyone, by voice**. Every question goes to everyone around one phone or tablet, and whoever says the right answer first gets the points. A wrong answer locks that player out of the question, and the others can still answer. If nobody gets it, it goes into everyone's flashcards.
+
+- **Setting up voices:** on the Players page, each player taps **Set up voice** and reads three short lines (about 15 seconds). **Test: who's talking?** shows who the app thinks is speaking. Voiceprints are kept in this device's local storage only. They're never synced or uploaded, so set them up on the device you play on.
+- **How it tells voices apart:** `public/speaker.js` records the microphone while the browser's speech recogniser listens (on Chrome it hands the recogniser the same microphone track). It keeps the parts with speech, computes Kaldi-style 80-bin filterbank features, and runs a speaker-recognition model, [CAM++](https://github.com/modelscope/3D-Speaker) trained on VoxCeleb (Apache-2.0), with [onnxruntime-web](https://github.com/microsoft/onnxruntime) (MIT) in WebAssembly. The result is a 512-number voiceprint, matched to the closest enrolled player by cosine similarity. It's only trusted when it's at least 0.30 and leads the next player by 0.08. Otherwise the app asks "Who said that?", and players tap or say their name.
+- **Getting better over time:** a confident match, or one a player corrected, is added to that player's voiceprint (the last 8 are kept).
+- **Mistakes:** after a correct answer, **Wrong person?** moves the points to whoever really said it.
+- **Files:** the model is `public/models/campplus-int8.onnx` (the sherpa-onnx export of `3dspeaker_speech_campplus_sv_en_voxceleb_16k`, weights quantised to 8 bits, 9 MB). The runtime is in `public/vendor/ort/` (onnxruntime-web 1.31.1, wasm-only build). Both download the first time someone sets up a voice or starts such a game. The service worker keeps them in a separate cache (`ft-voice-1`) so app updates don't download them again.
+- **Limits:** short answers ("Paris") carry less voice than a sentence, and the app asks more often when two players sound alike. Some browsers can't record and recognise speech at the same time. When that happens the app stops recording and asks who answered every time.
 
 ## TV mode (TV screen, phones as microphones)
 
