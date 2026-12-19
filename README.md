@@ -41,6 +41,15 @@ The **Crossword** tab builds a crossword from the current question set: each que
 - Clues that were revealed or needed a letter hint go into the chosen solvers' flashcards, like missed game questions.
 - Test: `npm test` also runs `test/crossword.test.cjs` (grid rules, numbering, spoken commands).
 
+## Game extras (2 or more players)
+
+- **Toss-ups:** every 5th regular question is open to everyone. On a shared device, whoever knows it taps their name and answers. On a TV game, each phone gets a **Buzz in** button and the first buzz answers. A wrong answer passes it to whoever hasn't tried yet, and **Nobody knows** reveals the answer. Whoever gets it right scores its normal points and wins a **bonus question** just for them, worth double. Bonus questions are extra, so they don't use up anyone's turns.
+- **Steals:** if the bonus question is missed, the other players get one try to steal it (tap your name, or buzz in on a TV game) for its normal points.
+- **Lightning round:** when a player falls 10 or more points behind the leader, they get a 60-second lightning round before the next question: as many questions as they can answer, each right answer scoring its points, with **Pass** to skip. Each player gets at most one per game. On a TV game it's played on that player's phone.
+- **Rivalries:** the Players page shows head-to-head records for every pair who have played each other, plus each player's best and current win streaks, high score, toss-ups won, steals and lightning points.
+
+Toss-ups, bonuses and lightning rounds use spare questions from the chosen set and category, so they're skipped when the set runs out.
+
 ## TV mode (TV screen, phones as microphones)
 
 1. On the TV (for example Silk on a Fire TV Stick), open the site, then go to **Play**, then **Play on a TV**, then **Open a TV game**. The TV shows a 4-letter join code. A remote works: the arrow keys move between buttons and Select presses them.

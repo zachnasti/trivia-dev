@@ -178,3 +178,16 @@ code{font-size:14px;overflow-wrap:anywhere}
 .tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 .tbl th{font-size:13px;color:var(--mut);font-weight:700}
 .tbl tr:last-child td{border-bottom:0}
+/* toss-ups and bonus questions */
+.qc.special{background:linear-gradient(135deg,#ffd84d,#ff9f43);box-shadow:0 14px 0 #00000022,0 0 0 4px #ff4f81 inset}
+.tag.special{background:#ff4f81;color:#fff;font-weight:700}
+.fb.toss{background:#fff3c4}
+.btn.buzz{width:100%;font-size:28px;padding:28px}
+/* lightning round */
+.panel.lightning{background:linear-gradient(135deg,#2348d8,#8b5cf6);color:#fff;margin-top:16px}
+.panel.lightning h2{font-size:clamp(26px,5vw,40px)}
+.lclock{font-variant-numeric:tabular-nums;font-size:1.3em}.lclock.low{color:var(--bad)}
+.lflash{font-weight:700;margin:12px 0 0;padding:10px 14px;border-radius:12px}.lflash{color:var(--ink)}.lflash.ok{background:var(--okbg)}.lflash.no{background:var(--badbg)}
+/* rivalries */
+.item.rival .rv{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rvbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#e5e7ef;margin:8px 0 6px}.rvbar i{display:block;height:100%}
