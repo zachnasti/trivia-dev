@@ -347,8 +347,7 @@
   function finish() {
     stop();
     const z = ZT();
-    if (!X.saved) { X.saved = 1; const miss = X.puz.words.filter((w, i) => X.st[i].s !== 'ok').map(w => w.id).filter(id => z.S.all.some(q => q.id === id));
-      for (const pid of X.pids) z.addMissed(pid, miss); save() }
+    if (!X.saved) { X.saved = 1; for (const pid of X.pids) X.puz.words.forEach((w, i) => z.crosswordReview(pid, w.id, X.st[i].s === 'ok')); save() }
     const ok = X.st.filter(s => s.s === 'ok').length, help = X.st.filter(s => s.s === 'help').length, rev = X.st.filter(s => s.s === 'rev').length;
     const names = X.pids.map(id => z.S.players.find(p => p.id === id)).filter(Boolean).map(p => p.name);
     const box = `<div class="panel xdone"><h2>${rev === X.st.length ? 'Puzzle revealed' : ok === X.st.length ? 'Solved, every clue on your own!' : 'Puzzle complete'}</h2>

@@ -1,7 +1,7 @@
 // Local-first data store: everything lives in IndexedDB on the device and syncs
 // with the family's Cloudflare D1 database through /api/sync. Last write wins per record.
 (() => {
-  const KINDS = ['questions', 'players', 'cards', 'games', 'sets'];
+  const KINDS = ['questions', 'players', 'cards', 'games', 'sets', 'reviews'];
   const KEY = 'ft-passphrase';
   const ls = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch {} } };
 
