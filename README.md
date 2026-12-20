@@ -42,9 +42,11 @@ The **Crossword** tab builds a crossword from the current question set: each que
 - A clue that names another answer (say, "Which wolf swallows Odin?") never shares a grid with that answer, so one clue can't give away another.
 - Test: `npm test` also runs `test/crossword.test.cjs` (grid rules, numbering, spoken commands).
 
-### Ready-made sets
+### Built-in question sets
 
-On the **Questions** page, **Add a ready-made set** offers question sets written for crosswords: short, single-name answers that cross well. They also work in games and flashcards like any other set, and adding one shares it with the whole family.
+Besides the General Knowledge starter deck, the app ships 13 sets (about 14,400 questions) that load by themselves: once for the whole family, on whichever device syncs first. Everyone else gets them through normal sync.
+
+**Written for crosswords** (short, single-name answers that cross well):
 
 | Set | Questions | Categories |
 | --- | --- | --- |
@@ -55,10 +57,12 @@ On the **Questions** page, **Add a ready-made set** offers question sets written
 | Books & Authors | 80 | Characters, Novels, Authors, Poetry & Drama |
 | Art & Music | 77 | Painting & Sculpture, Classical Music, Instruments & Terms, Architecture |
 
-- Files: `public/packs/index.json` lists the sets; each set is `public/packs/<id>.json` with fixed question ids (`pk-geo-001`), so adding a set twice changes nothing.
-- To add questions or fix one, edit the set's file, raise its `v` in both the file and `index.json`, and deploy. The set then shows **Update**, which rewrites its ready-made questions (a reworded question starts fresh in everyone's flashcards). Questions the family added to the set themselves are kept.
-- To add a set, add its file and an entry in `index.json`. Every answer needs 3 to 15 letters, no digits and at most four words.
-- Test: `node test/packs.test.cjs` checks the index, ids, that every answer fits a crossword and accepts itself, and that each set and category makes full crosswords.
+**Classic Jeopardy! clues**, 2,000 per set, from [jwolle1/jeopardy_clue_dataset](https://github.com/jwolle1/jeopardy_clue_dataset) (seasons 1 to 42): Geography, History, Science & Nature, Literature, Art & Classical Music, Words & Language, and Religion, Myth & Philosophy. `tools/jeopardy_import.py` keeps straight-knowledge board categories only, and drops clues that need a picture or sound, say "now" or "current", or have multi-part answers. Short clues get their board category in front ("Greek Mythology: Hilltop home of the gods"). Difficulty comes from the dollar value. About 85 percent of the answers fit a crossword. The clues are Jeopardy!'s copyright, so keep the app private to the family.
+
+- Files: `public/packs/index.json` lists the sets; each is `public/packs/<id>.json` with fixed question ids (`pk-geo-001`, `jx-geo-0001`), so loading twice changes nothing.
+- To change a set, edit its file (or rerun the import), raise its `v` in both the file and `index.json`, and deploy. Its questions update everywhere on the next load; a reworded question starts fresh in everyone's flashcards. A set the family deleted stays deleted.
+- To add a set, add its file and an entry in `index.json`.
+- Test: `node test/packs.test.cjs` checks the index, ids, that answers accept themselves, that every crossword-written answer fits a grid, and that each set and category makes full crosswords.
 
 ## Game extras (2 or more players)
 

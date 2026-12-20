@@ -211,7 +211,7 @@
     ${chips ? '<p class="mut small" style="margin:8px 0 0">Clues you reveal or need letters for go into each solver\'s flashcards.</p>' : ''}</div>
     ${V.canSpeak ? `<div><h3>How to solve</h3><div class="row" style="margin-top:10px"><button class="chip" data-act="xwaudio" data-v="0" aria-pressed="${!cfg.audio}">On the grid</button><button class="chip" data-act="xwaudio" data-v="1" aria-pressed="${cfg.audio}">Audio, hands-free</button></div>
     <p class="mut small" style="margin:8px 0 0">${cfg.audio ? (V.canListen ? 'Each clue is read aloud with its number, length and any letters already in place. After the rising tone, say the answer, or spell it letter by letter. You can also say "hint" for a letter, "reveal", "skip", "back", "repeat", "pause", or a clue like "5 down". Allow the microphone when asked.' : 'This browser can read clues aloud but can\'t listen, so you\'ll type the answers on the grid.') : `Tap a square and type. Tap it again to switch between across and down.${V.canListen ? ' The microphone button lets you say an answer instead.' : ''}`}</p></div>` : ''}
-    <p class="mut small" style="margin:0">${n} answers in ${cfg.cat ? esc(cfg.cat) : 'this set'} fit a crossword. Answers with numbers, or under 3 letters, are left out. For more puzzles, <a href="#questions">add a ready-made set</a> on the Questions page.</p>
+    <p class="mut small" style="margin:0">${n} answers in ${cfg.cat ? esc(cfg.cat) : 'this set'} fit a crossword. Answers with numbers, or under 3 letters, are left out.</p>
     <button class="btn big pink" data-act="xwstart" ${n < 4 ? 'disabled' : ''}>${n < 4 ? 'Not enough answers yet' : 'Make a crossword'}</button></div></section>`;
   }
 

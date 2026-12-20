@@ -75,5 +75,106 @@
    "Instruments & Terms",
    "Painting & Sculpture"
   ]
+ },
+ {
+  "id": "jx-geo",
+  "name": "Jeopardy! Geography",
+  "note": "Classic Jeopardy! clues, free recall.",
+  "v": 1,
+  "n": 2000,
+  "cats": [
+   "Capitals",
+   "Cities",
+   "Islands & Mountains",
+   "U.S. Geography",
+   "Water",
+   "World Geography"
+  ]
+ },
+ {
+  "id": "jx-hist",
+  "name": "Jeopardy! History",
+  "note": "Classic Jeopardy! clues, free recall.",
+  "v": 1,
+  "n": 2000,
+  "cats": [
+   "American History",
+   "Ancient History",
+   "European History",
+   "People & Rulers",
+   "Presidents",
+   "World History"
+  ]
+ },
+ {
+  "id": "jx-sci",
+  "name": "Jeopardy! Science & Nature",
+  "note": "Classic Jeopardy! clues, free recall.",
+  "v": 1,
+  "n": 2000,
+  "cats": [
+   "Animals",
+   "Biology & Medicine",
+   "General Science",
+   "Physics & Chemistry",
+   "Plants & Earth",
+   "Space & Inventions"
+  ]
+ },
+ {
+  "id": "jx-lit",
+  "name": "Jeopardy! Literature",
+  "note": "Classic Jeopardy! clues, free recall.",
+  "v": 1,
+  "n": 2000,
+  "cats": [
+   "Authors",
+   "Literature",
+   "Novels & Characters",
+   "Poetry",
+   "Shakespeare",
+   "Theatre"
+  ]
+ },
+ {
+  "id": "jx-arts",
+  "name": "Jeopardy! Art & Classical Music",
+  "note": "Classic Jeopardy! clues, free recall.",
+  "v": 1,
+  "n": 2000,
+  "cats": [
+   "Art & Artists",
+   "Classical Music",
+   "Museums",
+   "Opera & Ballet",
+   "Sculpture & Architecture"
+  ]
+ },
+ {
+  "id": "jx-words",
+  "name": "Jeopardy! Words & Language",
+  "note": "Classic Jeopardy! clues, free recall.",
+  "v": 1,
+  "n": 2000,
+  "cats": [
+   "Crossword Clues",
+   "Foreign Words",
+   "Vocabulary",
+   "Word Origins",
+   "Words by Length"
+  ]
+ },
+ {
+  "id": "jx-rel",
+  "name": "Jeopardy! Religion, Myth & Philosophy",
+  "note": "Classic Jeopardy! clues, free recall.",
+  "v": 1,
+  "n": 2000,
+  "cats": [
+   "Mythology",
+   "Philosophy",
+   "Religion",
+   "The Bible"
+  ]
  }
 ]
