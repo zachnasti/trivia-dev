@@ -64,6 +64,17 @@ Besides the General Knowledge starter deck, the app ships 13 sets (about 14,400 
 - To add a set, add its file and an entry in `index.json`.
 - Test: `node test/packs.test.cjs` checks the index, ids, that answers accept themselves, that every crossword-written answer fits a grid, and that each set and category makes full crosswords.
 
+### Family-only sets: Our Trips and Places We've Been
+
+Two more sets come from the family travel Log sheet and are never in `public/`: **Our Trips** (29 categories, one per trip Zach and Ambreen took together, named like "Savannah (Oct 2026)") and **Places We've Been** (31 general categories about the places, with no answers shared with the trip set inside a category). Pick a set and then the trip or place as the crossword category; each one fills a Large puzzle.
+
+- Source: `private/src/*.txt`, one line per question, `clue | answer | alt;alt | diff`, under `## T | Category` (trip) or `## P | Category` (place) headers. A diff of `9` keeps a line as a draft that is not built.
+- Build: `node tools/build_my_packs.cjs` writes `private/packs/` (`--report` prints Large crossword fill per category, `--overlaps` lists answers shared across categories). Raise `v` in the script to push edits to devices.
+- Served only at `/api/packs` and `/api/packs/<id>` (`functions/api/packs/[[path]].js`), behind the family passphrase; `seedPacks()` loads them after sign-in alongside the public sets.
+- Test: `node test/mypacks.test.cjs`.
+
+Crossword grids now place words in random order rather than longest first, which packs noticeably more clues into Large puzzles.
+
 ## Game extras (2 or more players)
 
 These apply when players take turns. **Anyone, by voice** games (below) already open every question to everyone, so they skip toss-ups, bonuses, steals and lightning rounds.

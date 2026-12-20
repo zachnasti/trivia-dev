@@ -153,6 +153,7 @@
 
   window.Store = {
     mem, seen, status, load, write, writeMany, remove, sync, login, forget, exportAll,
+    get: path => api('GET', path), // signed-in GET, for the family-only question sets
     hasKey: () => !!ls.get(KEY),
     on: fn => listeners.push(fn),
   };

@@ -39,7 +39,8 @@
     const cells = new Map(), byLetter = new Map(), placed = [];
     const K = (r, c) => r + ',' + c;
     let minR = 0, maxR = 0, minC = 0, maxC = 0, crossings = 0;
-    const order = cands.map(w => [w, w.ans.length + rand() * 5]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    // Random order (not longest-first): it packs more words into the grid, so big puzzles fill up.
+    const order = cands.map(w => [w, rand()]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
     function fits(w, r, c, dir) {
       const dr = dir === 'd' ? 1 : 0, dc = dir === 'a' ? 1 : 0, L = w.length, r2 = r + dr * (L - 1), c2 = c + dc * (L - 1);
       if (placed.length && (Math.max(maxR, r2) - Math.min(minR, r) + 1 > max || Math.max(maxC, c2) - Math.min(minC, c) + 1 > max)) return -1;
