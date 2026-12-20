@@ -1,0 +1,79 @@
+[
+ {
+  "id": "pk-geo",
+  "name": "World Geography",
+  "note": "Capitals, rivers, mountains, seas and islands. Built for crosswords: short, single-name answers.",
+  "v": 1,
+  "n": 62,
+  "cats": [
+   "Capitals",
+   "Mountains & Deserts",
+   "Rivers & Lakes",
+   "Seas & Islands"
+  ]
+ },
+ {
+  "id": "pk-words",
+  "name": "Words & Wordplay",
+  "note": "Vocabulary, foreign phrases and word origins: classic crossword territory.",
+  "v": 1,
+  "n": 69,
+  "cats": [
+   "Foreign Phrases",
+   "Vocabulary",
+   "Word Origins"
+  ]
+ },
+ {
+  "id": "pk-myth",
+  "name": "Myth & Legend",
+  "note": "Greek, Roman, Norse, Egyptian and Mesopotamian myth, plus Arthurian legend and folklore.",
+  "v": 1,
+  "n": 59,
+  "cats": [
+   "Arthurian & Folklore",
+   "Egyptian & Near East",
+   "Greek & Roman",
+   "Norse"
+  ]
+ },
+ {
+  "id": "pk-sci",
+  "name": "Science & Nature",
+  "note": "Elements, the human body, animals and space.",
+  "v": 1,
+  "n": 62,
+  "cats": [
+   "Animals",
+   "Chemistry",
+   "Human Body",
+   "Space"
+  ]
+ },
+ {
+  "id": "pk-books",
+  "name": "Books & Authors",
+  "note": "Novels, characters, authors, poetry and plays.",
+  "v": 1,
+  "n": 80,
+  "cats": [
+   "Authors",
+   "Characters",
+   "Novels",
+   "Poetry & Drama"
+  ]
+ },
+ {
+  "id": "pk-arts",
+  "name": "Art & Music",
+  "note": "Painters, composers, musical terms and great buildings.",
+  "v": 1,
+  "n": 77,
+  "cats": [
+   "Architecture",
+   "Classical Music",
+   "Instruments & Terms",
+   "Painting & Sculpture"
+  ]
+ }
+]

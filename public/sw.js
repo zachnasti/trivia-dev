@@ -1,5 +1,5 @@
 // Offline support: serve the app shell from cache, refresh it in the background.
-const VERSION = 'ft-v10';
+const VERSION = 'ft-v11';
 // The voice model and its runtime are big and rarely change, so they live in their own cache that survives app updates.
 // Rename BIG when either file changes.
 const BIG = 'ft-voice-1';

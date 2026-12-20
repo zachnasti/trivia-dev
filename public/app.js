@@ -362,7 +362,7 @@ function rate(g){const D=S.D;if(!allowed(D).includes(g))return;cancelVoice();con
 function bank(){const b=S.bank;
   main.innerHTML=`<section class="band blue"><div class="wrap"><h1>Question sets</h1><p style="color:#e3e8ff">Games and flashcards draw from the set you pick. Add questions any time and the whole family gets them.</p>
   <div class="row" style="align-items:flex-end">${setBar(true)}<button class="btn ghost" data-act="setnew">New set</button><button class="btn ghost" data-act="setedit">Rename</button>${S.qs.length||S.sets.length<2?'':'<button class="btn ghost" data-act="setdel">Delete empty set</button>'}</div>
-  <div class="row"><button class="btn sun" data-act="qnew">Add a question</button><button class="btn ghost" data-act="qimport">Import into this set</button></div></div></section>
+  <div class="row"><button class="btn sun" data-act="qnew">Add a question</button><button class="btn ghost" data-act="qimport">Import into this set</button><button class="btn ghost" data-act="packs">Add a ready-made set</button></div></div></section>
   <section class="band"><div class="wrap"><div class="fg"><label class="f">Search<input id="bq" type="search" value="${esc(b.q)}" placeholder="Words, answers or tags"></label><label class="f">Category${catSel('bcat',b.cat)}</label>
 </div>
   <div id="blist" style="margin-top:18px"></div></div></section>`;bankList()}
@@ -393,6 +393,27 @@ function importForm(){modal.innerHTML=`<div class="modal"><form class="panel for
   <p class="mut small" style="margin:0">Every question is free recall: players type or say the answer. Rows whose answer is just True or False are skipped, and any wrong-answer columns are ignored. Difficulty is 1, 2 or 3. Separate tags, and extra accepted answers, with semicolons.</p>
   <textarea name="t" style="min-height:200px" placeholder="question,answer,category,difficulty,tags,note,accept&#10;Who wrote the Nicomachean Ethics?,Aristotle,Philosophy,2,ethics,,"></textarea>
   <p id="ferr" class="small" style="margin:0"></p><div class="row"><button class="btn pink">Import</button><button type="button" class="btn" data-act="close">Close</button></div></form></div>`}
+
+/* Ready-made sets (public/packs): question sets written to suit crosswords, with short answers that cross well. They play like any other set.
+   Question ids are fixed (pk-geo-001), so adding a set twice changes nothing, and a newer pack version updates its questions in place. */
+async function packsForm(){modal.innerHTML=`<div class="modal"><div class="panel form"><h2>Ready-made sets</h2><p id="pkmsg" class="mut" style="margin:0">Loading…</p><div class="list" id="pklist"></div>
+  <div class="row"><button type="button" class="btn" data-act="close">Close</button></div></div></div>`;
+  try{S.packs=await (await fetch('/packs/index.json',{cache:'no-store'})).json()}catch(e){const m=$('#pkmsg');if(m)m.textContent='Could not load the list. Check your connection and try again.';return}
+  packList()}
+function packList(){const el=$('#pklist');if(!el||!S.packs)return;
+  $('#pkmsg').textContent='Written for crosswords: short answers that cross well, and they work in games and flashcards too. Adding a set shares it with the whole family.';
+  el.innerHTML=S.packs.map(p=>{const have=Store.mem.sets.get(p.id);
+    const act=!have?`<button class="btn sun" data-act="pkadd" data-id="${esc(p.id)}">Add</button>`:(have.v||0)<p.v?`<button class="btn" data-act="pkadd" data-id="${esc(p.id)}">Update</button>`:'<span class="mut small">Added</span>';
+    return `<div class="item"><div><b>${esc(p.name)}</b> <span class="mut small">${p.n} questions</span><div class="mut small">${esc(p.note)}</div><div class="mut small">${p.cats.map(esc).join(' · ')}</div></div>${act}</div>`}).join('')}
+async function addPack(id,b){b.disabled=true;b.textContent='Adding…';let p;
+  try{p=await (await fetch('/packs/'+encodeURIComponent(id)+'.json',{cache:'no-store'})).json()}catch(e){b.disabled=false;b.textContent='Try again';return}
+  const now=Date.now(),old=Store.mem.sets.get(p.id);
+  W('sets',p.id,{...(old||{}),name:old?.name||p.name,note:old?.note||p.note,pack:p.id,v:p.v,at:old?.at||now});
+  p.questions.forEach((q,i)=>{const{id:qid,...rest}=q,prev=Store.mem.questions.get(qid);
+    // A reworded question is a new card for everyone, as with the starter deck.
+    if(prev&&prev.q!==rest.q)for(const k of [...Store.mem.cards.keys()])if(k.endsWith('~'+qid))Store.remove('cards',k);
+    W('questions',qid,{...rest,type:'short',set:p.id,at:prev?.at||now+i})});
+  modal.innerHTML='';pickSet(p.id);note(`${old?'Updated':'Added'} ${p.name}: ${p.questions.length} questions.`)}
 
 function parseRows(t){const d=t.split('\n')[0].includes('\t')?'\t':',',rows=[];let r=[],f='',q=false;
   for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
@@ -584,7 +605,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'dexit':cancelVoice();S.D=null;drill();break;
   case 'setnew':setForm();break;case 'setedit':setForm(S.sets.find(x=>x.id===S.set));break;
   case 'setdel':if(S.qs.length)break;if(b.dataset.sure){Store.remove('sets',S.set);pickSet((S.sets.find(x=>x.id!==S.set)||{}).id||DEFAULT_SET)}else{b.dataset.sure=1;b.textContent='Tap again to delete'}break;
-  case 'qnew':qForm();break;case 'qedit':qForm(qById(id));break;case 'qimport':importForm();break;
+  case 'qnew':qForm();break;case 'qedit':qForm(qById(id));break;case 'qimport':importForm();break;case 'packs':packsForm();break;case 'pkadd':addPack(id,b);break;
   case 'syncnow':Store.sync();break;case 'export':exportFile();break;
   case 'forget':if(b.dataset.sure){if(Store.status.pending&&!b.dataset.sure2){b.dataset.sure2=1;b.textContent=`${Store.status.pending} changes not synced. Tap to sign out anyway`;break}await Store.forget();location.reload()}else{b.dataset.sure=1;b.textContent='Tap again to sign out'}break;
   case 'close':modal.innerHTML='';break;case 'more':S.bank.n+=60;bankList();break;

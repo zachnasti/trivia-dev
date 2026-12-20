@@ -39,7 +39,26 @@ The **Crossword** tab builds a crossword from the current question set: each que
 - **On the grid:** tap a square and type; tap it again to switch across/down. A word turns green once it's right. Hint gives one letter, Reveal word fills it in, Check puzzle marks wrong letters in red. The microphone button takes a spoken answer (Jeopardy-strict matching, same as games) or a spelled one ("B A C H"), with "Count it as right" when the matcher is too strict.
 - **Audio, hands-free:** each clue is read aloud with spoken cues: number and direction, letter count (word lengths for multi-word answers), and the letters already in place from crossing words. A rising tone means "speak now"; other tones mean right, wrong, and hint. Say the answer or spell it, or say "hint", "reveal", "skip", "back", "repeat", "pause", or a clue such as "5 down". After three wrong tries it moves on and comes back later.
 - Clues that were revealed or needed a letter hint go into the chosen solvers' flashcards, like missed game questions.
+- A clue that names another answer (say, "Which wolf swallows Odin?") never shares a grid with that answer, so one clue can't give away another.
 - Test: `npm test` also runs `test/crossword.test.cjs` (grid rules, numbering, spoken commands).
+
+### Ready-made sets
+
+On the **Questions** page, **Add a ready-made set** offers question sets written for crosswords: short, single-name answers that cross well. They also work in games and flashcards like any other set, and adding one shares it with the whole family.
+
+| Set | Questions | Categories |
+| --- | --- | --- |
+| World Geography | 62 | Capitals, Rivers & Lakes, Mountains & Deserts, Seas & Islands |
+| Words & Wordplay | 69 | Vocabulary, Foreign Phrases, Word Origins |
+| Myth & Legend | 59 | Greek & Roman, Norse, Egyptian & Near East, Arthurian & Folklore |
+| Science & Nature | 62 | Chemistry, Human Body, Animals, Space |
+| Books & Authors | 80 | Characters, Novels, Authors, Poetry & Drama |
+| Art & Music | 77 | Painting & Sculpture, Classical Music, Instruments & Terms, Architecture |
+
+- Files: `public/packs/index.json` lists the sets; each set is `public/packs/<id>.json` with fixed question ids (`pk-geo-001`), so adding a set twice changes nothing.
+- To add questions or fix one, edit the set's file, raise its `v` in both the file and `index.json`, and deploy. The set then shows **Update**, which rewrites its ready-made questions (a reworded question starts fresh in everyone's flashcards). Questions the family added to the set themselves are kept.
+- To add a set, add its file and an entry in `index.json`. Every answer needs 3 to 15 letters, no digits and at most four words.
+- Test: `node test/packs.test.cjs` checks the index, ids, that every answer fits a crossword and accepts itself, and that each set and category makes full crosswords.
 
 ## Game extras (2 or more players)
 

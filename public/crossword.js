@@ -17,6 +17,20 @@
     return { id: q.id, ans, clue: q.q, en: enumOf(q.a), a: q.a, alt: q.alt || [], note: q.note || '', cat: q.cat || '' };
   }
 
+  // Two answers can't share a grid when one's clue names the other ("Which wolf swallows Odin?" next to ODIN gives it away).
+  // Text becomes " WORD WORD " so a whole-word search is a plain substring search.
+  const words = s => ' ' + String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().split(/[^A-Z]+/).filter(Boolean).join(' ') + ' ';
+  const NAMES = new WeakMap();
+  function namesOf(w) {
+    let n = NAMES.get(w);
+    if (!n) {
+      n = { clue: words(w.clue), forms: [w.a, ...w.alt].map((f, i) => words(answerForm(f)).replace(/^ (THE|A|AN) /, ' ')).filter((f, i) => f.length > (i ? 5 : 4)) };
+      NAMES.set(w, n);
+    }
+    return n;
+  }
+  const clash = (x, y) => { const a = namesOf(x), b = namesOf(y); return a.forms.some(f => b.clue.includes(f)) || b.forms.some(f => a.clue.includes(f)) };
+
   function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296 } }
 
   // One attempt: place the longest words first, each new word must cross a word already in the grid,
@@ -52,7 +66,7 @@
     const skipped = [];
     for (const w of order) {
       if (placed.length >= target) break;
-      if (w.ans.length > max) continue;
+      if (w.ans.length > max || placed.some(p => clash(w, p))) continue;
       if (!placed.length) { put(w, 0, 0, rand() < 0.5 ? 'a' : 'd'); continue }
       let best = null, bs = -Infinity;
       for (let i = 0; i < w.ans.length; i++) for (const cell of byLetter.get(w.ans[i]) || []) {
@@ -69,6 +83,7 @@
     // A second pass gives skipped words a chance to cross words placed after them.
     for (const w of skipped) {
       if (placed.length >= target) break;
+      if (placed.some(p => clash(w, p))) continue;
       let best = null, bs = -Infinity;
       for (let i = 0; i < w.ans.length; i++) for (const cell of byLetter.get(w.ans[i]) || []) {
         const dir = cell.a == null ? 'a' : cell.d == null ? 'd' : null; if (!dir) continue;
@@ -135,7 +150,7 @@
     return null;
   }
 
-  const core = { letters, enumOf, eligible, generate, command, spelled };
+  const core = { letters, enumOf, eligible, clash, generate, command, spelled };
   if (typeof module !== 'undefined') module.exports = core;
   if (typeof window === 'undefined') return;
 
@@ -196,7 +211,7 @@
     ${chips ? '<p class="mut small" style="margin:8px 0 0">Clues you reveal or need letters for go into each solver\'s flashcards.</p>' : ''}</div>
     ${V.canSpeak ? `<div><h3>How to solve</h3><div class="row" style="margin-top:10px"><button class="chip" data-act="xwaudio" data-v="0" aria-pressed="${!cfg.audio}">On the grid</button><button class="chip" data-act="xwaudio" data-v="1" aria-pressed="${cfg.audio}">Audio, hands-free</button></div>
     <p class="mut small" style="margin:8px 0 0">${cfg.audio ? (V.canListen ? 'Each clue is read aloud with its number, length and any letters already in place. After the rising tone, say the answer, or spell it letter by letter. You can also say "hint" for a letter, "reveal", "skip", "back", "repeat", "pause", or a clue like "5 down". Allow the microphone when asked.' : 'This browser can read clues aloud but can\'t listen, so you\'ll type the answers on the grid.') : `Tap a square and type. Tap it again to switch between across and down.${V.canListen ? ' The microphone button lets you say an answer instead.' : ''}`}</p></div>` : ''}
-    <p class="mut small" style="margin:0">${n} answers in ${cfg.cat ? esc(cfg.cat) : 'this set'} fit a crossword. Answers with numbers, or under 3 letters, are left out.</p>
+    <p class="mut small" style="margin:0">${n} answers in ${cfg.cat ? esc(cfg.cat) : 'this set'} fit a crossword. Answers with numbers, or under 3 letters, are left out. For more puzzles, <a href="#questions">add a ready-made set</a> on the Questions page.</p>
     <button class="btn big pink" data-act="xwstart" ${n < 4 ? 'disabled' : ''}>${n < 4 ? 'Not enough answers yet' : 'Make a crossword'}</button></div></section>`;
   }
 

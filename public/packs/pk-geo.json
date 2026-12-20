@@ -1,0 +1,722 @@
+{
+ "id": "pk-geo",
+ "name": "World Geography",
+ "note": "Capitals, rivers, mountains, seas and islands. Built for crosswords: short, single-name answers.",
+ "v": 1,
+ "questions": [
+  {
+   "id": "pk-geo-001",
+   "q": "What is the capital of Kazakhstan?",
+   "a": "Astana",
+   "alt": [
+    "Nur-Sultan"
+   ],
+   "cat": "Capitals",
+   "diff": 2,
+   "tags": [],
+   "note": "Called Nur-Sultan from 2019 to 2022; the capital moved there from Almaty in 1997."
+  },
+  {
+   "id": "pk-geo-002",
+   "q": "What is the capital of Morocco?",
+   "a": "Rabat",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 2,
+   "tags": [],
+   "note": "Casablanca is the largest city, but Rabat is the capital."
+  },
+  {
+   "id": "pk-geo-003",
+   "q": "What is the capital of Vietnam?",
+   "a": "Hanoi",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-004",
+   "q": "What is the capital of Kenya?",
+   "a": "Nairobi",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-005",
+   "q": "What is the capital of Switzerland, officially its \"federal city\"?",
+   "a": "Bern",
+   "alt": [
+    "Berne"
+   ],
+   "cat": "Capitals",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-006",
+   "q": "Which purpose-built city became the capital of Myanmar in 2005?",
+   "a": "Naypyidaw",
+   "alt": [
+    "Nay Pyi Taw",
+    "Naypyitaw"
+   ],
+   "cat": "Capitals",
+   "diff": 3,
+   "tags": [],
+   "note": "It replaced Yangon (Rangoon)."
+  },
+  {
+   "id": "pk-geo-007",
+   "q": "Which planned city replaced Lagos as Nigeria's capital in 1991?",
+   "a": "Abuja",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-008",
+   "q": "What is the capital of Pakistan?",
+   "a": "Islamabad",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-009",
+   "q": "Which modernist city, designed by Oscar Niemeyer and Lúcio Costa, became Brazil's capital in 1960?",
+   "a": "Brasília",
+   "alt": [
+    "Brasilia"
+   ],
+   "cat": "Capitals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-010",
+   "q": "What is the capital of Mongolia?",
+   "a": "Ulaanbaatar",
+   "alt": [
+    "Ulan Bator",
+    "Ulaan Baatar"
+   ],
+   "cat": "Capitals",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-011",
+   "q": "What is the capital of Ethiopia?",
+   "a": "Addis Ababa",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 2,
+   "tags": [],
+   "note": "Its name means \"new flower\" in Amharic."
+  },
+  {
+   "id": "pk-geo-012",
+   "q": "What is the capital of Iceland?",
+   "a": "Reykjavík",
+   "alt": [
+    "Reykjavik"
+   ],
+   "cat": "Capitals",
+   "diff": 1,
+   "tags": [],
+   "note": "The world's northernmost capital of a sovereign state."
+  },
+  {
+   "id": "pk-geo-013",
+   "q": "Which city on the Danube, formed from three towns in 1873, is the capital of Hungary?",
+   "a": "Budapest",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 1,
+   "tags": [],
+   "note": "Buda, Óbuda and Pest."
+  },
+  {
+   "id": "pk-geo-014",
+   "q": "Which city is the constitutional capital of Bolivia, though the government sits in La Paz?",
+   "a": "Sucre",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 3,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-015",
+   "q": "What is the capital of Laos?",
+   "a": "Vientiane",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 3,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-016",
+   "q": "What is the capital of Ghana?",
+   "a": "Accra",
+   "alt": [],
+   "cat": "Capitals",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-017",
+   "q": "Which river flows through Baghdad?",
+   "a": "Tigris",
+   "alt": [
+    "Tigris River"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 2,
+   "tags": [],
+   "note": "The Tigris and Euphrates frame ancient Mesopotamia."
+  },
+  {
+   "id": "pk-geo-018",
+   "q": "What is the longest river in Europe?",
+   "a": "Volga",
+   "alt": [
+    "Volga River"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": "It flows into the Caspian Sea."
+  },
+  {
+   "id": "pk-geo-019",
+   "q": "Which river flows through Vienna, Budapest and Belgrade?",
+   "a": "Danube",
+   "alt": [
+    "Danube River"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-020",
+   "q": "Which river forms much of the border between the United States and Mexico?",
+   "a": "Rio Grande",
+   "alt": [
+    "Río Bravo",
+    "Rio Bravo"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": "Mexicans call it the Río Bravo del Norte."
+  },
+  {
+   "id": "pk-geo-021",
+   "q": "What is the largest lake in Africa by area?",
+   "a": "Lake Victoria",
+   "alt": [
+    "Victoria"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-022",
+   "q": "What is the largest inland body of water in the world by area?",
+   "a": "Caspian Sea",
+   "alt": [
+    "Caspian",
+    "the Caspian"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-023",
+   "q": "Kinshasa and Brazzaville face each other across which river?",
+   "a": "Congo",
+   "alt": [
+    "Congo River",
+    "Zaire"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 2,
+   "tags": [],
+   "note": "The two closest capital cities in the world, apart from Rome and Vatican City."
+  },
+  {
+   "id": "pk-geo-024",
+   "q": "Which lake on the Peru–Bolivia border is often called the highest navigable lake in the world?",
+   "a": "Lake Titicaca",
+   "alt": [
+    "Titicaca"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-025",
+   "q": "Which river flows through Paris?",
+   "a": "Seine",
+   "alt": [
+    "Seine River"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-026",
+   "q": "Which river, Pakistan's longest, gave India its name?",
+   "a": "Indus",
+   "alt": [
+    "Indus River"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 2,
+   "tags": [],
+   "note": "From the Sanskrit Sindhu."
+  },
+  {
+   "id": "pk-geo-027",
+   "q": "What is the longest river in Asia?",
+   "a": "Yangtze",
+   "alt": [
+    "Yangtze River",
+    "Chang Jiang",
+    "Yangzi"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-028",
+   "q": "Which waterfall on the Zambezi did David Livingstone name after his queen?",
+   "a": "Victoria Falls",
+   "alt": [
+    "Mosi-oa-Tunya"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": "Its local name means \"the smoke that thunders\"."
+  },
+  {
+   "id": "pk-geo-029",
+   "q": "Florence and Pisa both stand on which river?",
+   "a": "Arno",
+   "alt": [
+    "Arno River"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-030",
+   "q": "Which salt lake on the border of Israel and Jordan lies at the lowest land elevation on Earth?",
+   "a": "Dead Sea",
+   "alt": [],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-031",
+   "q": "Which river, sacred in Hinduism, flows past Varanasi?",
+   "a": "Ganges",
+   "alt": [
+    "Ganga"
+   ],
+   "cat": "Rivers & Lakes",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-032",
+   "q": "What is the highest mountain in South America?",
+   "a": "Aconcagua",
+   "alt": [],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": "About 6,960 m, in Argentina."
+  },
+  {
+   "id": "pk-geo-033",
+   "q": "What is the highest mountain in North America?",
+   "a": "Denali",
+   "alt": [
+    "Mount McKinley",
+    "McKinley"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": "In Alaska."
+  },
+  {
+   "id": "pk-geo-034",
+   "q": "Which mountain range in Russia is the traditional boundary between Europe and Asia?",
+   "a": "Ural Mountains",
+   "alt": [
+    "Urals",
+    "the Urals"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-035",
+   "q": "Which cold desert covers much of Mongolia and northern China?",
+   "a": "Gobi",
+   "alt": [
+    "Gobi Desert"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-036",
+   "q": "What is the largest hot desert in the world?",
+   "a": "Sahara",
+   "alt": [
+    "Sahara Desert"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-037",
+   "q": "What is the highest mountain in the Alps?",
+   "a": "Mont Blanc",
+   "alt": [
+    "Monte Bianco"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-038",
+   "q": "Which mountain range runs across Morocco, Algeria and Tunisia?",
+   "a": "Atlas Mountains",
+   "alt": [
+    "Atlas"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 2,
+   "tags": [],
+   "note": "Named for the Titan Atlas."
+  },
+  {
+   "id": "pk-geo-039",
+   "q": "Which coastal desert gave Namibia its name?",
+   "a": "Namib",
+   "alt": [
+    "Namib Desert"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-040",
+   "q": "Which active volcano dominates eastern Sicily?",
+   "a": "Mount Etna",
+   "alt": [
+    "Etna"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-041",
+   "q": "What is the highest mountain in Japan?",
+   "a": "Mount Fuji",
+   "alt": [
+    "Fuji",
+    "Fujisan",
+    "Fuji-san"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-042",
+   "q": "Which mountain range separates Spain from France?",
+   "a": "Pyrenees",
+   "alt": [],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-043",
+   "q": "In which mountain range is Mount Everest?",
+   "a": "Himalayas",
+   "alt": [
+    "Himalaya"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-044",
+   "q": "What is the Arabic name of the Empty Quarter, the largest sand desert in the world?",
+   "a": "Rub' al Khali",
+   "alt": [
+    "Rub al Khali"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 3,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-045",
+   "q": "What is the highest mountain on mainland Australia?",
+   "a": "Kosciuszko",
+   "alt": [
+    "Mount Kosciuszko",
+    "Kosciusko"
+   ],
+   "cat": "Mountains & Deserts",
+   "diff": 3,
+   "tags": [],
+   "note": "Named after the Polish patriot Tadeusz Kościuszko."
+  },
+  {
+   "id": "pk-geo-046",
+   "q": "What is the longest continental mountain range in the world?",
+   "a": "Andes",
+   "alt": [],
+   "cat": "Mountains & Deserts",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-047",
+   "q": "What is the largest island in the world that is not a continent?",
+   "a": "Greenland",
+   "alt": [],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-048",
+   "q": "Which island nation lies off the southeast coast of Africa?",
+   "a": "Madagascar",
+   "alt": [],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": "Most of its wildlife is found nowhere else."
+  },
+  {
+   "id": "pk-geo-049",
+   "q": "Which sea separates Italy from the Balkan Peninsula?",
+   "a": "Adriatic Sea",
+   "alt": [
+    "Adriatic"
+   ],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-050",
+   "q": "Which sea lies between Turkey and Ukraine?",
+   "a": "Black Sea",
+   "alt": [],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-051",
+   "q": "Which island is divided between Indonesia, Malaysia and Brunei?",
+   "a": "Borneo",
+   "alt": [],
+   "cat": "Seas & Islands",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-052",
+   "q": "What is the largest island in the Mediterranean?",
+   "a": "Sicily",
+   "alt": [],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-053",
+   "q": "Which sea lies between Saudi Arabia and northeast Africa?",
+   "a": "Red Sea",
+   "alt": [],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-054",
+   "q": "Which strait separates Asia from North America?",
+   "a": "Bering Strait",
+   "alt": [
+    "Bering"
+   ],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-055",
+   "q": "Which Ecuadorian islands did Darwin visit aboard HMS Beagle?",
+   "a": "Galápagos",
+   "alt": [
+    "Galapagos",
+    "Galapagos Islands",
+    "Galápagos Islands"
+   ],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-056",
+   "q": "What is the deepest known part of the world's oceans?",
+   "a": "Mariana Trench",
+   "alt": [
+    "Marianas Trench",
+    "Challenger Deep"
+   ],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": "Its deepest point is the Challenger Deep."
+  },
+  {
+   "id": "pk-geo-057",
+   "q": "On which remote South Atlantic island did Napoleon die in exile?",
+   "a": "Saint Helena",
+   "alt": [
+    "St Helena",
+    "St. Helena"
+   ],
+   "cat": "Seas & Islands",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-058",
+   "q": "Which sea is bordered by Sweden, Finland and the three states named after it?",
+   "a": "Baltic Sea",
+   "alt": [
+    "Baltic"
+   ],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-059",
+   "q": "Which island state lies south of mainland Australia?",
+   "a": "Tasmania",
+   "alt": [],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-060",
+   "q": "Which canal links the Mediterranean to the Red Sea?",
+   "a": "Suez Canal",
+   "alt": [
+    "Suez"
+   ],
+   "cat": "Seas & Islands",
+   "diff": 1,
+   "tags": [],
+   "note": "Opened in 1869."
+  },
+  {
+   "id": "pk-geo-061",
+   "q": "Which Caribbean island is shared by Haiti and the Dominican Republic?",
+   "a": "Hispaniola",
+   "alt": [],
+   "cat": "Seas & Islands",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-geo-062",
+   "q": "Which warm Atlantic current carries water from the Gulf of Mexico toward Europe?",
+   "a": "Gulf Stream",
+   "alt": [],
+   "cat": "Seas & Islands",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  }
+ ]
+}
