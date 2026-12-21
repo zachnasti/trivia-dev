@@ -501,7 +501,8 @@ function retention(){const pid=pById(S.dset.pid)?S.dset.pid:(S.players[0]||{}).i
   ${sets?`<div class="panel" style="margin-top:20px"><h3>By question set</h3><table class="tbl"><thead><tr><th>Set</th><th>Learned</th><th>Recall today</th><th>In a year</th></tr></thead><tbody>${sets}</tbody></table></div>`:''}
   <p class="mut small" style="margin-top:20px">Every flashcard and every game answer counts as a review. A review is one try at one card.</p></div></section>`}
 const VIEWS={home,play,flashcards:drill,crossword:()=>Crossword.view(),retention,questions:bank,players,tv,join};
-function route(){cancelVoice();Crossword.stop();document.body.classList.remove('tvmode');const v=location.hash.slice(1);S.view=VIEWS[v]?v:'home';
+function route(){cancelVoice();Crossword.stop();document.body.classList.remove('tvmode');const[v,arg]=location.hash.slice(1).split('/');S.view=VIEWS[v]?v:'home';
+  if(v==='flashcards'&&arg&&pById(decodeURIComponent(arg))){S.dset.pid=decodeURIComponent(arg);ls.set('me',S.dset.pid)} // #flashcards/<player id>: links from zhome open a player's drill
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+S.view));
   render();window.scrollTo(0,0)}
 function render(){VIEWS[S.view]()}

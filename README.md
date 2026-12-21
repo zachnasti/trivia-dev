@@ -144,3 +144,11 @@ npm test      # answer matching and FSRS scheduler
 ## Backups
 
 On the Players tab, Download a backup saves everything as JSON. You can also export from D1 in the Cloudflare dashboard.
+
+## zhome (home.nalaspace.com)
+
+The family site's **Virtue** page shows a zTrivia card: each player's flashcards due, cards learned and reviews this week, plus the last game, with buttons that open zTrivia.
+
+- **Endpoint:** `GET /api/summary` (`functions/api/summary.js`) returns that summary as JSON. It needs the same `Authorization: Bearer <FAMILY_PASSPHRASE>` as the rest of `/api`, and it only reads.
+- **zhome side:** zhome's server calls it with its `TRIVIA_KEY` secret (set to the same value as `FAMILY_PASSPHRASE`) and the `TRIVIA_URL` variable (`https://virtue.nalaspace.com`). The passphrase never reaches the browser.
+- **Deep link:** `#flashcards/<player id>` opens flashcards with that player picked, so zhome's "Practice" buttons land on the right person.
