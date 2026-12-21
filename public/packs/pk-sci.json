@@ -1,0 +1,669 @@
+{
+ "id": "pk-sci",
+ "name": "Science & Nature",
+ "note": "Elements, the human body, animals and space.",
+ "v": 1,
+ "questions": [
+  {
+   "id": "pk-sci-001",
+   "q": "Which element has the chemical symbol Au?",
+   "a": "Gold",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": "From Latin aurum."
+  },
+  {
+   "id": "pk-sci-002",
+   "q": "Which element has the chemical symbol Pb?",
+   "a": "Lead",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": "From Latin plumbum, the root of \"plumber\"."
+  },
+  {
+   "id": "pk-sci-003",
+   "q": "Which element has the chemical symbol K?",
+   "a": "Potassium",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": "From Latin kalium."
+  },
+  {
+   "id": "pk-sci-004",
+   "q": "Which noble gas is the second-lightest element?",
+   "a": "Helium",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": "First detected in the Sun's spectrum, hence Greek helios."
+  },
+  {
+   "id": "pk-sci-005",
+   "q": "Which metal is liquid at room temperature?",
+   "a": "Mercury",
+   "alt": [
+    "quicksilver"
+   ],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-006",
+   "q": "Which element did Marie Curie name after her homeland?",
+   "a": "Polonium",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-007",
+   "q": "Which element is the backbone of all organic compounds?",
+   "a": "Carbon",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-008",
+   "q": "What is the most abundant element in the universe?",
+   "a": "Hydrogen",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-009",
+   "q": "What is the most abundant element in Earth's crust by mass?",
+   "a": "Oxygen",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 2,
+   "tags": [],
+   "note": "About 46 percent, mostly bound in silicate minerals."
+  },
+  {
+   "id": "pk-sci-010",
+   "q": "Which element has the chemical symbol Na?",
+   "a": "Sodium",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": "From Latin natrium."
+  },
+  {
+   "id": "pk-sci-011",
+   "q": "What is the common name for solid carbon dioxide?",
+   "a": "Dry ice",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": "It turns straight from solid to gas."
+  },
+  {
+   "id": "pk-sci-012",
+   "q": "Which noble gas glows red-orange in advertising signs?",
+   "a": "Neon",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-013",
+   "q": "Which element has the chemical symbol Sn?",
+   "a": "Tin",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": "From Latin stannum."
+  },
+  {
+   "id": "pk-sci-014",
+   "q": "Which noble gas takes its name from the Greek word for \"stranger\"?",
+   "a": "Xenon",
+   "alt": [],
+   "cat": "Chemistry",
+   "diff": 3,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-015",
+   "q": "Which Russian chemist published the periodic table in 1869?",
+   "a": "Dmitri Mendeleev",
+   "alt": [
+    "Mendeleev",
+    "Mendeleyev",
+    "Dmitri Mendeleyev"
+   ],
+   "cat": "Chemistry",
+   "diff": 1,
+   "tags": [],
+   "note": "He left gaps for elements not yet discovered."
+  },
+  {
+   "id": "pk-sci-016",
+   "q": "What is the largest organ of the human body?",
+   "a": "Skin",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-017",
+   "q": "What is the longest bone in the human body?",
+   "a": "Femur",
+   "alt": [
+    "thigh bone",
+    "thighbone"
+   ],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-018",
+   "q": "What is the smallest bone in the human body?",
+   "a": "Stapes",
+   "alt": [
+    "stirrup"
+   ],
+   "cat": "Human Body",
+   "diff": 2,
+   "tags": [],
+   "note": "It sits in the middle ear."
+  },
+  {
+   "id": "pk-sci-019",
+   "q": "Which organ produces insulin?",
+   "a": "Pancreas",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-020",
+   "q": "What is the coloured part of the eye called?",
+   "a": "Iris",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-021",
+   "q": "What is the medical name for the kneecap?",
+   "a": "Patella",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-022",
+   "q": "What is the medical name for the voice box?",
+   "a": "Larynx",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-023",
+   "q": "What is the medical name for the windpipe?",
+   "a": "Trachea",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-024",
+   "q": "Which dome-shaped muscle beneath the lungs does most of the work of breathing?",
+   "a": "Diaphragm",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-025",
+   "q": "What is the largest internal organ of the human body?",
+   "a": "Liver",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-026",
+   "q": "What is the medical name for the collarbone?",
+   "a": "Clavicle",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-027",
+   "q": "Which pigment gives skin, hair and eyes their colour?",
+   "a": "Melanin",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-028",
+   "q": "Which bean-shaped organs filter waste from the blood?",
+   "a": "Kidneys",
+   "alt": [
+    "kidney"
+   ],
+   "cat": "Human Body",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-029",
+   "q": "Which part of the brain, at the back beneath the cerebrum, coordinates balance and movement?",
+   "a": "Cerebellum",
+   "alt": [],
+   "cat": "Human Body",
+   "diff": 2,
+   "tags": [],
+   "note": "Latin for \"little brain\"."
+  },
+  {
+   "id": "pk-sci-030",
+   "q": "What are the tiny air sacs in the lungs where gas exchange happens?",
+   "a": "Alveoli",
+   "alt": [
+    "alveolus"
+   ],
+   "cat": "Human Body",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-031",
+   "q": "What is the largest animal that has ever lived?",
+   "a": "Blue whale",
+   "alt": [],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-032",
+   "q": "What is the fastest land animal?",
+   "a": "Cheetah",
+   "alt": [],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-033",
+   "q": "What is the only mammal capable of true flight?",
+   "a": "Bat",
+   "alt": [],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-034",
+   "q": "Which egg-laying Australian mammal has a duck-like bill?",
+   "a": "Platypus",
+   "alt": [
+    "duck-billed platypus"
+   ],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-035",
+   "q": "What is the collective noun for a group of crows?",
+   "a": "Murder",
+   "alt": [
+    "a murder"
+   ],
+   "cat": "Animals",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-036",
+   "q": "Which seabird has the largest wingspan of any living bird?",
+   "a": "Albatross",
+   "alt": [
+    "wandering albatross"
+   ],
+   "cat": "Animals",
+   "diff": 2,
+   "tags": [],
+   "note": "The wandering albatross, up to about 3.5 m."
+  },
+  {
+   "id": "pk-sci-037",
+   "q": "What is the tallest living animal?",
+   "a": "Giraffe",
+   "alt": [],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-038",
+   "q": "What is the largest marsupial?",
+   "a": "Kangaroo",
+   "alt": [
+    "red kangaroo"
+   ],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": "The red kangaroo."
+  },
+  {
+   "id": "pk-sci-039",
+   "q": "What is the largest living lizard?",
+   "a": "Komodo dragon",
+   "alt": [],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-040",
+   "q": "Which black-and-white bear lives almost entirely on bamboo?",
+   "a": "Giant panda",
+   "alt": [
+    "panda"
+   ],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-041",
+   "q": "Which flightless bird is the national symbol of New Zealand?",
+   "a": "Kiwi",
+   "alt": [],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-042",
+   "q": "Which lizard can change colour and move its eyes independently?",
+   "a": "Chameleon",
+   "alt": [],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-043",
+   "q": "What is a baby swan called?",
+   "a": "Cygnet",
+   "alt": [],
+   "cat": "Animals",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-044",
+   "q": "What is the largest species of penguin?",
+   "a": "Emperor penguin",
+   "alt": [
+    "emperor"
+   ],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-045",
+   "q": "Which great ape lives only on Borneo and Sumatra?",
+   "a": "Orangutan",
+   "alt": [
+    "orang-utan"
+   ],
+   "cat": "Animals",
+   "diff": 1,
+   "tags": [],
+   "note": "Its name is Malay for \"person of the forest\"."
+  },
+  {
+   "id": "pk-sci-046",
+   "q": "What is a male bee, whose only role is to mate with the queen, called?",
+   "a": "Drone",
+   "alt": [],
+   "cat": "Animals",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-047",
+   "q": "What is the largest planet in the solar system?",
+   "a": "Jupiter",
+   "alt": [],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-048",
+   "q": "Which planet is known as the Red Planet?",
+   "a": "Mars",
+   "alt": [],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": "Iron oxide dust gives it its colour."
+  },
+  {
+   "id": "pk-sci-049",
+   "q": "Which planet has the most prominent rings?",
+   "a": "Saturn",
+   "alt": [],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-050",
+   "q": "Which planet rotates on its side, with an axial tilt of about 98 degrees?",
+   "a": "Uranus",
+   "alt": [],
+   "cat": "Space",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-051",
+   "q": "What is the hottest planet in the solar system?",
+   "a": "Venus",
+   "alt": [],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": "Its thick carbon dioxide atmosphere traps heat."
+  },
+  {
+   "id": "pk-sci-052",
+   "q": "What is the largest moon of Saturn, the only moon with a thick atmosphere?",
+   "a": "Titan",
+   "alt": [],
+   "cat": "Space",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-053",
+   "q": "What is the name of our home galaxy?",
+   "a": "Milky Way",
+   "alt": [],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-054",
+   "q": "What is the nearest large spiral galaxy to the Milky Way?",
+   "a": "Andromeda",
+   "alt": [
+    "Andromeda Galaxy"
+   ],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-055",
+   "q": "What is the brightest star in the night sky?",
+   "a": "Sirius",
+   "alt": [
+    "Dog Star"
+   ],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-056",
+   "q": "Which body was reclassified as a dwarf planet in 2006?",
+   "a": "Pluto",
+   "alt": [],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-057",
+   "q": "Who was the first person to walk on the Moon?",
+   "a": "Neil Armstrong",
+   "alt": [
+    "Armstrong"
+   ],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": "July 1969, Apollo 11."
+  },
+  {
+   "id": "pk-sci-058",
+   "q": "What is the largest volcano in the solar system, on Mars?",
+   "a": "Olympus Mons",
+   "alt": [],
+   "cat": "Space",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-059",
+   "q": "What is the larger of the two moons of Mars?",
+   "a": "Phobos",
+   "alt": [],
+   "cat": "Space",
+   "diff": 3,
+   "tags": [],
+   "note": "The smaller is Deimos."
+  },
+  {
+   "id": "pk-sci-060",
+   "q": "Which space telescope was launched in 1990 and repaired by astronauts in orbit?",
+   "a": "Hubble",
+   "alt": [
+    "Hubble Space Telescope"
+   ],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-061",
+   "q": "What was the name of the first artificial satellite, launched by the Soviet Union in 1957?",
+   "a": "Sputnik",
+   "alt": [
+    "Sputnik 1"
+   ],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-sci-062",
+   "q": "Which astronomer put the Sun at the centre of the solar system in a book published in 1543?",
+   "a": "Copernicus",
+   "alt": [
+    "Nicolaus Copernicus"
+   ],
+   "cat": "Space",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  }
+ ]
+}

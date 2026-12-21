@@ -1,0 +1,656 @@
+{
+ "id": "pk-myth",
+ "name": "Myth & Legend",
+ "note": "Greek, Roman, Norse, Egyptian and Mesopotamian myth, plus Arthurian legend and folklore.",
+ "v": 1,
+ "questions": [
+  {
+   "id": "pk-myth-001",
+   "q": "Who is the Roman god of war?",
+   "a": "Mars",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": "The month of March is named after him."
+  },
+  {
+   "id": "pk-myth-002",
+   "q": "Who is the Greek goddess of wisdom and warfare, patron of Athens?",
+   "a": "Athena",
+   "alt": [
+    "Athene",
+    "Pallas Athena"
+   ],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-003",
+   "q": "Which Athenian hero killed the Minotaur in the Labyrinth?",
+   "a": "Theseus",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": "Ariadne's thread led him back out."
+  },
+  {
+   "id": "pk-myth-004",
+   "q": "Who ferries the souls of the dead across the river Styx?",
+   "a": "Charon",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": "The dead were buried with a coin to pay him."
+  },
+  {
+   "id": "pk-myth-005",
+   "q": "Which Titan stole fire from the gods and gave it to humankind?",
+   "a": "Prometheus",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-006",
+   "q": "Which king's touch turned everything to gold?",
+   "a": "Midas",
+   "alt": [
+    "King Midas"
+   ],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-007",
+   "q": "Which Greek god, messenger of Olympus, wore winged sandals?",
+   "a": "Hermes",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": "The Roman Mercury."
+  },
+  {
+   "id": "pk-myth-008",
+   "q": "Which Gorgon, whose gaze turned people to stone, was beheaded by Perseus?",
+   "a": "Medusa",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-009",
+   "q": "What is the name of the three-headed dog that guards the underworld?",
+   "a": "Cerberus",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-010",
+   "q": "Who is the Roman goddess of love?",
+   "a": "Venus",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": "The Greek Aphrodite."
+  },
+  {
+   "id": "pk-myth-011",
+   "q": "Who opened a jar that released all the evils into the world, leaving only hope inside?",
+   "a": "Pandora",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-012",
+   "q": "Who led the Argonauts in search of the Golden Fleece?",
+   "a": "Jason",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-013",
+   "q": "Which musician went into the underworld to bring back his wife Eurydice?",
+   "a": "Orpheus",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": "He looked back too soon."
+  },
+  {
+   "id": "pk-myth-014",
+   "q": "Which king was condemned to roll a boulder up a hill for eternity?",
+   "a": "Sisyphus",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-015",
+   "q": "Which daughter of Demeter became queen of the underworld?",
+   "a": "Persephone",
+   "alt": [
+    "Proserpina"
+   ],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": "She returns to the world each spring."
+  },
+  {
+   "id": "pk-myth-016",
+   "q": "Which twin killed his brother Remus and founded Rome?",
+   "a": "Romulus",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-017",
+   "q": "Who flew too close to the sun on wings of feathers and wax?",
+   "a": "Icarus",
+   "alt": [],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": "Son of Daedalus."
+  },
+  {
+   "id": "pk-myth-018",
+   "q": "Who is the king of the Roman gods?",
+   "a": "Jupiter",
+   "alt": [
+    "Jove"
+   ],
+   "cat": "Greek & Roman",
+   "diff": 1,
+   "tags": [],
+   "note": "The Greek Zeus."
+  },
+  {
+   "id": "pk-myth-019",
+   "q": "Who is the Norse god of thunder?",
+   "a": "Thor",
+   "alt": [],
+   "cat": "Norse",
+   "diff": 1,
+   "tags": [],
+   "note": "Thursday is named after him."
+  },
+  {
+   "id": "pk-myth-020",
+   "q": "What is the name of Thor's hammer?",
+   "a": "Mjölnir",
+   "alt": [
+    "Mjolnir"
+   ],
+   "cat": "Norse",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-021",
+   "q": "Which one-eyed god rules the Norse gods?",
+   "a": "Odin",
+   "alt": [
+    "Woden",
+    "Wotan",
+    "Odinn"
+   ],
+   "cat": "Norse",
+   "diff": 1,
+   "tags": [],
+   "note": "He gave an eye to drink from Mimir's well of wisdom."
+  },
+  {
+   "id": "pk-myth-022",
+   "q": "What is the name of the great hall where Odin receives warriors slain in battle?",
+   "a": "Valhalla",
+   "alt": [],
+   "cat": "Norse",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-023",
+   "q": "Which shape-shifting trickster god was bound beneath a serpent dripping venom?",
+   "a": "Loki",
+   "alt": [],
+   "cat": "Norse",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-024",
+   "q": "What is the name of the immense ash tree that holds the nine worlds together?",
+   "a": "Yggdrasil",
+   "alt": [],
+   "cat": "Norse",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-025",
+   "q": "What is the name of the final battle in which the Norse gods are destroyed?",
+   "a": "Ragnarök",
+   "alt": [
+    "Ragnarok",
+    "Ragnarøk"
+   ],
+   "cat": "Norse",
+   "diff": 2,
+   "tags": [],
+   "note": "\"Fate of the gods\"."
+  },
+  {
+   "id": "pk-myth-026",
+   "q": "What is the name of the rainbow bridge between Midgard and Asgard?",
+   "a": "Bifröst",
+   "alt": [
+    "Bifrost"
+   ],
+   "cat": "Norse",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-027",
+   "q": "What are the female spirits called who choose which warriors die in battle?",
+   "a": "Valkyries",
+   "alt": [
+    "Valkyrie"
+   ],
+   "cat": "Norse",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-028",
+   "q": "What is the name of Odin's eight-legged horse?",
+   "a": "Sleipnir",
+   "alt": [],
+   "cat": "Norse",
+   "diff": 3,
+   "tags": [],
+   "note": "Loki is its mother."
+  },
+  {
+   "id": "pk-myth-029",
+   "q": "What is the name of the home of the Aesir gods?",
+   "a": "Asgard",
+   "alt": [],
+   "cat": "Norse",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-030",
+   "q": "Which monstrous wolf, a son of Loki, swallows Odin at Ragnarök?",
+   "a": "Fenrir",
+   "alt": [
+    "Fenris",
+    "Fenrisulfr"
+   ],
+   "cat": "Norse",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-031",
+   "q": "Which Norse goddess of love rides a chariot pulled by cats?",
+   "a": "Freyja",
+   "alt": [
+    "Freya",
+    "Freja"
+   ],
+   "cat": "Norse",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-032",
+   "q": "Which beloved son of Odin was killed by a dart of mistletoe?",
+   "a": "Baldur",
+   "alt": [
+    "Balder",
+    "Baldr"
+   ],
+   "cat": "Norse",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-033",
+   "q": "Which Egyptian god of the dead was murdered by his brother and became ruler of the afterlife?",
+   "a": "Osiris",
+   "alt": [],
+   "cat": "Egyptian & Near East",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-034",
+   "q": "Which falcon-headed Egyptian god, son of Osiris, avenged his father?",
+   "a": "Horus",
+   "alt": [],
+   "cat": "Egyptian & Near East",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-035",
+   "q": "Which jackal-headed Egyptian god presides over embalming?",
+   "a": "Anubis",
+   "alt": [],
+   "cat": "Egyptian & Near East",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-036",
+   "q": "Which Egyptian goddess of magic reassembled her husband Osiris?",
+   "a": "Isis",
+   "alt": [],
+   "cat": "Egyptian & Near East",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-037",
+   "q": "Which Egyptian goddess was depicted as a cat or a woman with a cat's head?",
+   "a": "Bastet",
+   "alt": [
+    "Bast"
+   ],
+   "cat": "Egyptian & Near East",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-038",
+   "q": "Which ibis-headed Egyptian god was the god of writing and wisdom?",
+   "a": "Thoth",
+   "alt": [
+    "Djehuty"
+   ],
+   "cat": "Egyptian & Near East",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-039",
+   "q": "Which king of Uruk is the hero of the oldest surviving great epic?",
+   "a": "Gilgamesh",
+   "alt": [],
+   "cat": "Egyptian & Near East",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-040",
+   "q": "Who is the wild man who becomes Gilgamesh's closest friend?",
+   "a": "Enkidu",
+   "alt": [],
+   "cat": "Egyptian & Near East",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-041",
+   "q": "Which Babylonian god slew the sea monster Tiamat and became king of the gods?",
+   "a": "Marduk",
+   "alt": [],
+   "cat": "Egyptian & Near East",
+   "diff": 2,
+   "tags": [],
+   "note": "Told in the Enuma Elish."
+  },
+  {
+   "id": "pk-myth-042",
+   "q": "What is the Akkadian name of the Mesopotamian goddess of love and war, called Inanna by the Sumerians?",
+   "a": "Ishtar",
+   "alt": [],
+   "cat": "Egyptian & Near East",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-043",
+   "q": "Which Egyptian god of chaos and the desert murdered Osiris?",
+   "a": "Set",
+   "alt": [
+    "Seth",
+    "Sutekh"
+   ],
+   "cat": "Egyptian & Near East",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-044",
+   "q": "Which mythical bird is reborn from its own ashes?",
+   "a": "Phoenix",
+   "alt": [],
+   "cat": "Egyptian & Near East",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-045",
+   "q": "What creature with a lion's body and a human head guards the pyramids at Giza?",
+   "a": "Sphinx",
+   "alt": [
+    "Great Sphinx"
+   ],
+   "cat": "Egyptian & Near East",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-046",
+   "q": "What is the name of King Arthur's sword?",
+   "a": "Excalibur",
+   "alt": [
+    "Caliburn"
+   ],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-047",
+   "q": "Which wizard counselled King Arthur?",
+   "a": "Merlin",
+   "alt": [
+    "Myrddin"
+   ],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-048",
+   "q": "Which Knight of the Round Table loved Queen Guinevere?",
+   "a": "Lancelot",
+   "alt": [
+    "Sir Lancelot",
+    "Launcelot"
+   ],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-049",
+   "q": "What is the name of King Arthur's castle and court?",
+   "a": "Camelot",
+   "alt": [],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-050",
+   "q": "Which pure knight, son of Lancelot, achieved the Holy Grail?",
+   "a": "Galahad",
+   "alt": [
+    "Sir Galahad"
+   ],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-051",
+   "q": "To which island was the wounded Arthur carried after his last battle?",
+   "a": "Avalon",
+   "alt": [],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-052",
+   "q": "Which traitor fought Arthur at the Battle of Camlann, where both fell?",
+   "a": "Mordred",
+   "alt": [
+    "Modred",
+    "Medraut"
+   ],
+   "cat": "Arthurian & Folklore",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-053",
+   "q": "Which outlaw of Sherwood Forest robbed the rich to give to the poor?",
+   "a": "Robin Hood",
+   "alt": [],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-054",
+   "q": "Which Swiss folk hero shot an apple off his son's head with a crossbow?",
+   "a": "William Tell",
+   "alt": [
+    "Wilhelm Tell"
+   ],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-055",
+   "q": "From which German town did the Pied Piper lead the children away?",
+   "a": "Hamelin",
+   "alt": [
+    "Hameln"
+   ],
+   "cat": "Arthurian & Folklore",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-056",
+   "q": "Which witch of Slavic folklore lives in a hut that stands on chicken legs?",
+   "a": "Baba Yaga",
+   "alt": [],
+   "cat": "Arthurian & Folklore",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-057",
+   "q": "Which Irish fairy cobbler hides a pot of gold at the end of the rainbow?",
+   "a": "Leprechaun",
+   "alt": [],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-058",
+   "q": "What is the shape-shifting water horse of Scottish folklore called?",
+   "a": "Kelpie",
+   "alt": [],
+   "cat": "Arthurian & Folklore",
+   "diff": 3,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-myth-059",
+   "q": "Which female spirit of Irish folklore wails to foretell a death?",
+   "a": "Banshee",
+   "alt": [
+    "bean sidhe"
+   ],
+   "cat": "Arthurian & Folklore",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  }
+ ]
+}

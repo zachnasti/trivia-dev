@@ -21,6 +21,7 @@
     put: (s, k, v) => tx(s, 'readwrite', st => st.put(v, k)),
     del: (s, k) => tx(s, 'readwrite', st => st.delete(k)),
     putMany: (s, list) => tx(s, 'readwrite', st => { for (const [k, v] of list) st.put(v, k) }),
+    delMany: (s, keys) => tx(s, 'readwrite', st => { for (const k of keys) st.delete(k) }),
     clear: s => tx(s, 'readwrite', st => st.clear()),
   };
 
@@ -53,6 +54,18 @@
     emit(); schedule(800);
   }
   const remove = (kind, id) => write(kind, id, null, true);
+  // Many records at once ([[kind, id, data]]): one change notice and one IndexedDB transaction, so loading thousands of questions stays quick.
+  function writeMany(list) {
+    const now = Date.now(), recs = [], outs = [];
+    for (const [kind, id, data] of list) {
+      if (!KINDS.includes(kind)) throw new Error('Unknown kind ' + kind);
+      applyLocal(kind, id, data, false);
+      const k = kind + '/' + id, o = { kind, id, data, deleted: false, seq: ++seq };
+      outbox.set(k, o); recs.push([k, { kind, id, data, deleted: false, updated_at: now }]); outs.push([k, o]);
+    }
+    idb.putMany('rec', recs).catch(() => {}); idb.putMany('out', outs).catch(() => {});
+    emit(); schedule(800);
+  }
 
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(() => sync(), ms) }
 
@@ -69,14 +82,16 @@
     while (outbox.size) {
       const batch = [...outbox.values()].slice(0, 200);
       await api('POST', '/api/sync', { changes: batch.map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted })) });
-      for (const o of batch) { const k = o.kind + '/' + o.id; if (outbox.get(k)?.seq === o.seq) { outbox.delete(k); idb.del('out', k).catch(() => {}) } }
+      const done = [];
+      for (const o of batch) { const k = o.kind + '/' + o.id; if (outbox.get(k)?.seq === o.seq) { outbox.delete(k); done.push(k) } }
+      idb.delMany('out', done).catch(() => {}); emit();
     }
   }
 
   async function pull() {
     let changed = false, cursor = Math.max(0, since - 5000); // small overlap; merging is idempotent
-    for (;;) {
-      const { rows, more } = await api('GET', '/api/sync?since=' + cursor);
+    for (let from = cursor; ;) {
+      const { rows, more } = await api('GET', '/api/sync?since=' + from);
       const puts = [];
       for (const r of rows) {
         cursor = Math.max(cursor, r.updated_at);
@@ -85,6 +100,9 @@
       }
       if (puts.length) await idb.putMany('rec', puts).catch(() => {});
       if (!more) break;
+      // Several rows can share one server time, and a page can end in the middle of them, so the next page
+      // starts just before the last time seen (re-reading a few rows is harmless).
+      from = cursor - 1 > from ? cursor - 1 : cursor;
     }
     since = Math.max(since, cursor); idb.put('meta', 'since', since).catch(() => {});
     return changed;
@@ -127,7 +145,8 @@
   setInterval(() => { if (document.visibilityState === 'visible') sync() }, 60000);
 
   window.Store = {
-    mem, seen, status, load, write, remove, sync, forget, exportAll,
+    mem, seen, status, load, write, writeMany, remove, sync, forget, exportAll,
+    get: path => api('GET', path), // signed-in GET, for the family-only question sets
     on: fn => listeners.push(fn),
   };
 })();

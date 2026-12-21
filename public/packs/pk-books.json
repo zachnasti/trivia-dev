@@ -1,0 +1,906 @@
+{
+ "id": "pk-books",
+ "name": "Books & Authors",
+ "note": "Novels, characters, authors, poetry and plays.",
+ "v": 1,
+ "questions": [
+  {
+   "id": "pk-books-001",
+   "q": "Who captains the whaling ship Pequod in Moby-Dick?",
+   "a": "Ahab",
+   "alt": [
+    "Captain Ahab"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-002",
+   "q": "Which fictional detective lives at 221B Baker Street?",
+   "a": "Sherlock Holmes",
+   "alt": [
+    "Holmes"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-003",
+   "q": "Who is the heroine of Pride and Prejudice?",
+   "a": "Elizabeth Bennet",
+   "alt": [
+    "Lizzy Bennet",
+    "Eliza Bennet"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-004",
+   "q": "Who narrates The Great Gatsby?",
+   "a": "Nick Carraway",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-005",
+   "q": "Which hobbit carries the One Ring to Mordor?",
+   "a": "Frodo Baggins",
+   "alt": [
+    "Frodo"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-006",
+   "q": "Who is Don Quixote's squire?",
+   "a": "Sancho Panza",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-007",
+   "q": "Which boy in J. M. Barrie's play never grows up?",
+   "a": "Peter Pan",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-008",
+   "q": "Which Dickens orphan asks for more gruel?",
+   "a": "Oliver Twist",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-009",
+   "q": "Whom does Jane Eyre marry?",
+   "a": "Edward Rochester",
+   "alt": [
+    "Rochester",
+    "Mr Rochester",
+    "Mr. Rochester"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-010",
+   "q": "What is Scrooge's first name in A Christmas Carol?",
+   "a": "Ebenezer",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-011",
+   "q": "What is the surname of Victor, the scientist who builds a creature from corpses in an 1818 Gothic novel?",
+   "a": "Frankenstein",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": "The creature itself is never named."
+  },
+  {
+   "id": "pk-books-012",
+   "q": "What is the nickname of Jean Louise Finch, who narrates To Kill a Mockingbird?",
+   "a": "Scout",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-013",
+   "q": "Which impoverished student murders a pawnbroker in Crime and Punishment?",
+   "a": "Raskolnikov",
+   "alt": [
+    "Rodion Raskolnikov"
+   ],
+   "cat": "Characters",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-014",
+   "q": "Which Greek hero takes ten years to get home from the Trojan War?",
+   "a": "Odysseus",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": "The Romans called him Ulysses."
+  },
+  {
+   "id": "pk-books-015",
+   "q": "Which 1932 Aldous Huxley novel imagines a society of test-tube babies and the drug soma?",
+   "a": "Brave New World",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-016",
+   "q": "Which Cervantes novel follows a man who reads so many romances of chivalry that he becomes a knight-errant?",
+   "a": "Don Quixote",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-017",
+   "q": "Which Tolstoy novel begins \"Happy families are all alike\"?",
+   "a": "Anna Karenina",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-018",
+   "q": "Which Flaubert novel tells of a doctor's wife bored by provincial life?",
+   "a": "Madame Bovary",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-019",
+   "q": "Which James Joyce novel takes place in Dublin on 16 June 1904?",
+   "a": "Ulysses",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": "16 June is celebrated as Bloomsday."
+  },
+  {
+   "id": "pk-books-020",
+   "q": "Which Orwell novella is an allegory set on a farm run by pigs?",
+   "a": "Animal Farm",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-021",
+   "q": "In which 1915 novella does the travelling salesman Gregor Samsa wake up as a giant insect?",
+   "a": "Metamorphosis",
+   "alt": [
+    "The Metamorphosis"
+   ],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-022",
+   "q": "Which Nabokov novel is narrated by Humbert Humbert?",
+   "a": "Lolita",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-023",
+   "q": "Which Daniel Defoe novel features a castaway and his companion Friday?",
+   "a": "Robinson Crusoe",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-024",
+   "q": "Which 1897 Bram Stoker novel is told through letters and diary entries?",
+   "a": "Dracula",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-025",
+   "q": "Which Albert Camus novel is narrated by Meursault?",
+   "a": "The Stranger",
+   "alt": [
+    "The Outsider",
+    "L'Étranger"
+   ],
+   "cat": "Novels",
+   "diff": 2,
+   "tags": [],
+   "note": "British editions are titled The Outsider."
+  },
+  {
+   "id": "pk-books-026",
+   "q": "Which William Golding novel follows schoolboys stranded on an island?",
+   "a": "Lord of the Flies",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-027",
+   "q": "Which Victor Hugo novel follows the ex-convict Jean Valjean?",
+   "a": "Les Misérables",
+   "alt": [
+    "Les Miserables"
+   ],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-028",
+   "q": "Which 1987 Toni Morrison novel is about Sethe, a woman who escaped slavery?",
+   "a": "Beloved",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 2,
+   "tags": [],
+   "note": "It won the 1988 Pulitzer Prize."
+  },
+  {
+   "id": "pk-books-029",
+   "q": "Which Jane Austen novel's heroine is a matchmaker, Miss Woodhouse?",
+   "a": "Emma",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-030",
+   "q": "Which Cormac McCarthy novel follows a father and son across a ruined America?",
+   "a": "The Road",
+   "alt": [],
+   "cat": "Novels",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-031",
+   "q": "Who wrote The Old Man and the Sea?",
+   "a": "Ernest Hemingway",
+   "alt": [
+    "Hemingway"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-032",
+   "q": "What was the pen name of Mary Ann Evans, author of Middlemarch?",
+   "a": "George Eliot",
+   "alt": [],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-033",
+   "q": "Who wrote the Divine Comedy?",
+   "a": "Dante Alighieri",
+   "alt": [
+    "Dante"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-034",
+   "q": "Who wrote Gulliver's Travels?",
+   "a": "Jonathan Swift",
+   "alt": [
+    "Swift"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-035",
+   "q": "Who wrote Moby-Dick?",
+   "a": "Herman Melville",
+   "alt": [
+    "Melville"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-036",
+   "q": "Who wrote Dead Souls and The Overcoat?",
+   "a": "Nikolai Gogol",
+   "alt": [
+    "Gogol"
+   ],
+   "cat": "Authors",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-037",
+   "q": "Who wrote Mrs Dalloway and To the Lighthouse?",
+   "a": "Virginia Woolf",
+   "alt": [
+    "Woolf"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-038",
+   "q": "Who wrote The Trial and The Castle?",
+   "a": "Franz Kafka",
+   "alt": [
+    "Kafka"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-039",
+   "q": "Who wrote The Sound and the Fury?",
+   "a": "William Faulkner",
+   "alt": [
+    "Faulkner"
+   ],
+   "cat": "Authors",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-040",
+   "q": "Under what pen name did François-Marie Arouet write Candide?",
+   "a": "Voltaire",
+   "alt": [],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-041",
+   "q": "Who wrote Jane Eyre?",
+   "a": "Charlotte Brontë",
+   "alt": [
+    "Charlotte Bronte",
+    "Currer Bell"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": "She first published as Currer Bell."
+  },
+  {
+   "id": "pk-books-042",
+   "q": "Who wrote The Picture of Dorian Gray?",
+   "a": "Oscar Wilde",
+   "alt": [
+    "Wilde"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-043",
+   "q": "Who wrote Heart of Darkness?",
+   "a": "Joseph Conrad",
+   "alt": [
+    "Conrad"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-044",
+   "q": "Which Italian semiotician wrote The Name of the Rose?",
+   "a": "Umberto Eco",
+   "alt": [
+    "Eco"
+   ],
+   "cat": "Authors",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-045",
+   "q": "Who wrote The Handmaid's Tale?",
+   "a": "Margaret Atwood",
+   "alt": [
+    "Atwood"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-046",
+   "q": "Which Shakespeare tragedy follows a prince of Denmark avenging his father?",
+   "a": "Hamlet",
+   "alt": [],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-047",
+   "q": "In which Shakespeare play do three witches prophesy that a Scottish thane will be king?",
+   "a": "Macbeth",
+   "alt": [],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-048",
+   "q": "Which Shakespeare tragedy is about two young lovers from feuding families in Verona?",
+   "a": "Romeo and Juliet",
+   "alt": [],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-049",
+   "q": "In which Samuel Beckett play do Vladimir and Estragon wait for someone who never comes?",
+   "a": "Waiting for Godot",
+   "alt": [],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-050",
+   "q": "Which Ibsen play ends with Nora walking out on her husband?",
+   "a": "A Doll's House",
+   "alt": [],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-051",
+   "q": "Which Chekhov play is about Olga, Masha and Irina, who long to return to Moscow?",
+   "a": "Three Sisters",
+   "alt": [
+    "The Three Sisters"
+   ],
+   "cat": "Poetry & Drama",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-052",
+   "q": "Which Arthur Miller play is set during the Salem witch trials?",
+   "a": "The Crucible",
+   "alt": [],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-053",
+   "q": "Which ancient Greek epic tells of the wrath of Achilles in the Trojan War?",
+   "a": "The Iliad",
+   "alt": [
+    "Iliad"
+   ],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-054",
+   "q": "Who wrote the poem \"The Raven\"?",
+   "a": "Edgar Allan Poe",
+   "alt": [
+    "Poe"
+   ],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-055",
+   "q": "Who wrote the poem \"The Waste Land\"?",
+   "a": "T. S. Eliot",
+   "alt": [
+    "TS Eliot",
+    "Eliot"
+   ],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-056",
+   "q": "Who wrote the poem \"The Road Not Taken\"?",
+   "a": "Robert Frost",
+   "alt": [
+    "Frost"
+   ],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-057",
+   "q": "Which Old English hero kills the monster Grendel?",
+   "a": "Beowulf",
+   "alt": [],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-058",
+   "q": "Which Persian poet and astronomer wrote the Rubaiyat?",
+   "a": "Omar Khayyam",
+   "alt": [
+    "Khayyam"
+   ],
+   "cat": "Poetry & Drama",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-059",
+   "q": "Which Shakespeare play features Prospero, Ariel and Caliban?",
+   "a": "The Tempest",
+   "alt": [],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-060",
+   "q": "Which Latin epic follows a Trojan prince to Italy?",
+   "a": "The Aeneid",
+   "alt": [
+    "Aeneid"
+   ],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-061",
+   "q": "Which creature in The Lord of the Rings calls the Ring \"my precious\"?",
+   "a": "Gollum",
+   "alt": [
+    "Sméagol",
+    "Smeagol"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-062",
+   "q": "Which brooding foundling is the antihero of Wuthering Heights?",
+   "a": "Heathcliff",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-063",
+   "q": "Which girl follows a White Rabbit down a rabbit hole?",
+   "a": "Alice",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-064",
+   "q": "Who is Othello's wife?",
+   "a": "Desdemona",
+   "alt": [],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-065",
+   "q": "Which mischievous sprite serves Oberon in A Midsummer Night's Dream?",
+   "a": "Puck",
+   "alt": [
+    "Robin Goodfellow"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-066",
+   "q": "What is the name of Don Quixote's horse?",
+   "a": "Rocinante",
+   "alt": [
+    "Rosinante"
+   ],
+   "cat": "Characters",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-067",
+   "q": "What is the name of Dr Jekyll's evil alter ego?",
+   "a": "Mr Hyde",
+   "alt": [
+    "Hyde",
+    "Edward Hyde",
+    "Mr. Hyde"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-068",
+   "q": "Which boy rafts down the Mississippi with the runaway slave Jim?",
+   "a": "Huckleberry Finn",
+   "alt": [
+    "Huck Finn",
+    "Huck"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-069",
+   "q": "Which escaped convict secretly becomes Pip's benefactor in Great Expectations?",
+   "a": "Magwitch",
+   "alt": [
+    "Abel Magwitch"
+   ],
+   "cat": "Characters",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-070",
+   "q": "Which wizard guides the Fellowship of the Ring?",
+   "a": "Gandalf",
+   "alt": [
+    "Mithrandir"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-071",
+   "q": "Who commands the submarine Nautilus in Twenty Thousand Leagues Under the Seas?",
+   "a": "Captain Nemo",
+   "alt": [
+    "Nemo"
+   ],
+   "cat": "Characters",
+   "diff": 1,
+   "tags": [],
+   "note": "Nemo is Latin for \"no one\"."
+  },
+  {
+   "id": "pk-books-072",
+   "q": "Who wrote the poetry collection Les Fleurs du mal?",
+   "a": "Baudelaire",
+   "alt": [
+    "Charles Baudelaire"
+   ],
+   "cat": "Authors",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-073",
+   "q": "Which Roman poet wrote the Georgics and the Aeneid?",
+   "a": "Virgil",
+   "alt": [
+    "Vergil",
+    "Publius Vergilius Maro"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-074",
+   "q": "To which ancient Greek poet are the Iliad and the Odyssey attributed?",
+   "a": "Homer",
+   "alt": [],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-075",
+   "q": "Who wrote Siddhartha and Steppenwolf?",
+   "a": "Hermann Hesse",
+   "alt": [
+    "Hesse"
+   ],
+   "cat": "Authors",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-076",
+   "q": "Who wrote the verse novel Eugene Onegin?",
+   "a": "Pushkin",
+   "alt": [
+    "Alexander Pushkin"
+   ],
+   "cat": "Authors",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-077",
+   "q": "Who wrote Ivanhoe and Rob Roy?",
+   "a": "Walter Scott",
+   "alt": [
+    "Sir Walter Scott",
+    "Scott"
+   ],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-078",
+   "q": "Which Athenian comic playwright wrote Lysistrata and The Clouds?",
+   "a": "Aristophanes",
+   "alt": [],
+   "cat": "Authors",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-079",
+   "q": "Which Athenian tragedian wrote Oedipus Rex and Antigone?",
+   "a": "Sophocles",
+   "alt": [],
+   "cat": "Authors",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-books-080",
+   "q": "Which Shakespeare king divides his kingdom between his daughters Goneril and Regan?",
+   "a": "King Lear",
+   "alt": [
+    "Lear"
+   ],
+   "cat": "Poetry & Drama",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  }
+ ]
+}

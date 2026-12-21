@@ -830,6 +830,23 @@ async function seedStarter(){if(Store.status.state!=='ok')return;const Q=Store.m
   const byId=new Map(qs.map(q=>[q.id,q]));
   for(const[id,old]of stale){const n=byId.get(id);if(n){const{id:_,...rest}=n;W('questions',id,rest)}else Store.remove('questions',id);
     if(!n||n.q!==old.q)for(const k of [...Store.mem.cards.keys()])if(k.endsWith('~'+id))Store.remove('cards',k)}}
+/* Built-in question sets (public/packs, listed in index.json) load by themselves, like the starter deck: once for the whole family,
+   on whichever device syncs first. Question ids are fixed (pk-geo-001, jx-geo-0001), so loading twice changes nothing.
+   Raising a set's v in index.json and its file updates its questions everywhere; a set the family deleted stays deleted. */
+async function seedPacks(){if(Store.status.state!=='ok')return;
+  // Two sources: public sets in /packs, and family-only sets (our trips) behind the passphrase at /api/packs.
+  const srcs=[{idx:()=>fetch('/packs/index.json',{cache:'no-store'}).then(r=>r.json()),one:id=>fetch('/packs/'+encodeURIComponent(id)+'.json',{cache:'no-store'}).then(r=>r.json())},
+    {idx:()=>Store.get('/api/packs'),one:id=>Store.get('/api/packs/'+encodeURIComponent(id))}];
+  for(const src of srcs){let idx;
+  try{idx=await src.idx()}catch(e){console.warn('Question sets not loaded',e);continue}
+  for(const e of idx){const have=Store.mem.sets.get(e.id);if(Store.seen.sets.has(e.id)&&(!have||(have.v||0)>=e.v))continue;
+    let p;try{p=await src.one(e.id)}catch(x){console.warn('Set not loaded',e.id,x);continue}
+    const now=Date.now(),list=[['sets',p.id,{...(have||{}),name:have?.name||p.name,note:have?.note||p.note,pack:p.id,v:p.v,at:have?.at||now}]];
+    p.questions.forEach((q,i)=>{const{id:qid,...rest}=q,prev=Store.mem.questions.get(qid);
+      // A reworded question is a new card for everyone, as with the starter deck.
+      if(prev&&prev.q!==rest.q)for(const k of [...Store.mem.cards.keys()])if(k.endsWith('~'+qid))Store.remove('cards',k);
+      list.push(['questions',qid,{...rest,type:'short',set:p.id,at:prev?.at||now+i}])});
+    Store.writeMany(list)}}}
 function exportFile(){const blob=new Blob([JSON.stringify(Store.exportAll(),null,1)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='family-trivia-backup-'+new Date().toLocaleDateString('en-CA')+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
@@ -842,7 +859,7 @@ window.ZT={get S(){return S},main,esc,pName,note,cats,setBar,setName,crosswordRe
   derive();S.ready=true;route();
   let last=0;Store.on(st=>{showSync(st);if(st.needsLogin&&st.state==='login'&&!busy())return loginView();
     derive();const now=Date.now();if(now-last>150){last=now;refresh()}else setTimeout(refresh,160)});
-  await Store.sync();await seedStarter();
+  await Store.sync();await seedStarter();await seedPacks();
   if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 })();
 

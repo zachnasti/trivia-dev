@@ -62,5 +62,15 @@ ok(J('across 3').num === 3, 'across 3'); ok(J('go to 7 across').num === 7, 'go t
 ok(C('nitrogen') === undefined, 'answer is not a command');
 ok(X.spelled(['B A C H']) === 'BACH', 'spelled'); ok(X.spelled(['b-a-c-h']) === 'BACH', 'spelled dashes'); ok(X.spelled(['bach']) === null, 'not spelled');
 
+// A clue that names another answer keeps the two out of the same grid.
+const E = (q, a, alt) => X.eligible({ q, a, alt });
+ok(X.clash(E("Which wolf swallows Odin at Ragnarök?", 'Fenrir'), E('Who rules the Norse gods?', 'Odin')), 'clue naming an answer clashes');
+ok(X.clash(E('Which art movement do Dalí and Magritte belong to?', 'Surrealism'), E('Who painted The Son of Man?', 'René Magritte', ['Magritte'])), 'clue naming an accepted answer clashes');
+ok(X.clash(E("Who is Odin's horse?", 'Sleipnir'), E('Who rules the Norse gods?', 'Odin')), "possessive still clashes");
+ok(!X.clash(E('Which river flows through Paris?', 'Seine'), E('What is the capital of Kenya?', 'Nairobi')), 'unrelated clues do not clash');
+ok(!X.clash(E('What sets the oven temperature?', 'Thermostat'), E('Which Egyptian god murdered Osiris?', 'Set')), 'part of a word does not clash');
+const myth = [["Which wolf swallows Odin?", 'Fenrir'], ['Who rules the Norse gods?', 'Odin'], ['Who is the Norse god of thunder?', 'Thor'], ['What is the hall of slain warriors?', 'Valhalla'], ['Who is the trickster god?', 'Loki'], ['What is the world tree?', 'Yggdrasil']].map(([q, a], i) => ({ id: 'm' + i, q, a }));
+for (let s = 1; s <= 20; s++) { const p = X.generate(myth, { target: 6, max: 13, seed: s }); ok(!p || !(p.words.some(w => w.ans === 'FENRIR') && p.words.some(w => w.ans === 'ODIN')), `seed ${s}: Fenrir and Odin never share a grid`) }
+
 console.log(`${pass} passed, ${failN} failed`);
 process.exit(failN ? 1 : 0);
