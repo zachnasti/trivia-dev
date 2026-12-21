@@ -1,4 +1,4 @@
-// Every /api request: check the family passphrase, make sure the table exists.
+// Every /api request: make sure the database and tables exist. Sign-in is checked first, in functions/_middleware.js.
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
@@ -18,24 +18,11 @@ async function ensureSchema(db) {
   schemaReady = true;
 }
 
-// Constant-time comparison so the passphrase can't be guessed by timing.
-function same(a, b) {
-  const ea = new TextEncoder().encode(a), eb = new TextEncoder().encode(b);
-  let diff = ea.length ^ eb.length;
-  for (let i = 0; i < Math.max(ea.length, eb.length); i++) diff |= (ea[i] || 0) ^ (eb[i] || 0);
-  return diff === 0;
-}
-
 export async function onRequest(ctx) {
   const { request, env } = ctx;
+  const url = new URL(request.url);
+  if (url.pathname.startsWith('/api/auth/')) return ctx.next(); // sign-in round trip needs no database
   if (!env.DB) return json({ error: 'The database is not connected. Add a D1 binding named DB.' }, 500);
-  if (!env.FAMILY_PASSPHRASE) return json({ error: 'Set the FAMILY_PASSPHRASE secret in Cloudflare.' }, 500);
-  const header = request.headers.get('authorization') || '';
-  const key = header.startsWith('Bearer ') ? header.slice(7) : '';
-  if (!key || !same(key, env.FAMILY_PASSPHRASE)) {
-    await new Promise(r => setTimeout(r, 400)); // slow down guessing
-    return json({ error: 'Wrong passphrase' }, 401);
-  }
   await ensureSchema(env.DB);
   return ctx.next();
 }

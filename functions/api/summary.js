@@ -1,7 +1,7 @@
 // Read-only summary for other family apps (zhome's Virtue page shows it).
 //   GET /api/summary -> { players: [{ id, name, color, due, learned, cards, reviewsToday, reviews7d }],
 //                         lastGame, questions, now }
-// Same passphrase check as the rest of /api (see _middleware.js). Counts only cards whose question
+// zhome's server reads it with "Authorization: Bearer <ZHOME_SSO_SECRET>" (functions/_middleware.js). Counts only cards whose question
 // still exists, like the app's own "due" numbers.
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
