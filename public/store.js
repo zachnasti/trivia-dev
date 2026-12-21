@@ -2,7 +2,6 @@
 // with the family's Cloudflare D1 database through /api/sync. Last write wins per record.
 (() => {
   const KINDS = ['questions', 'players', 'cards', 'games', 'sets', 'reviews'];
-  const KEY = 'ft-passphrase';
   const ls = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch {} } };
 
   // --- tiny IndexedDB wrapper ---
@@ -70,10 +69,9 @@
 
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(() => sync(), ms) }
 
+  // Signed in through zhome: the session is an HttpOnly cookie the browser sends by itself.
   async function api(method, path, body) {
-    const key = ls.get(KEY);
-    if (!key) { status.needsLogin = true; throw Object.assign(new Error('login'), { code: 401 }) }
-    const res = await fetch(path, { method, headers: { 'authorization': 'Bearer ' + key, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+    const res = await fetch(path, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', credentials: 'same-origin' });
     if (res.status === 401) { status.needsLogin = true; throw Object.assign(new Error('login'), { code: 401 }) }
     const j = await res.json().catch(() => ({}));
     if (!res.ok) throw Object.assign(new Error(j.error || 'Server error ' + res.status), { code: res.status });
@@ -129,13 +127,8 @@
     return syncing;
   }
 
-  async function login(passphrase) {
-    const prev = ls.get(KEY); ls.set(KEY, passphrase);
-    try { await api('GET', '/api/ping'); status.needsLogin = false; await sync(); return true }
-    catch (e) { ls.set(KEY, prev); if (e.code === 401) return false; throw e }
-  }
   async function forget() {
-    ls.set(KEY, null);
+    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
     for (const s of ['rec', 'out', 'meta']) await idb.clear(s).catch(() => {});
     for (const k of KINDS) { mem[k].clear(); seen[k].clear() }
     outbox.clear(); since = 0; status.needsLogin = true; emit();
@@ -152,9 +145,8 @@
   setInterval(() => { if (document.visibilityState === 'visible') sync() }, 60000);
 
   window.Store = {
-    mem, seen, status, load, write, writeMany, remove, sync, login, forget, exportAll,
+    mem, seen, status, load, write, writeMany, remove, sync, forget, exportAll,
     get: path => api('GET', path), // signed-in GET, for the family-only question sets
-    hasKey: () => !!ls.get(KEY),
     on: fn => listeners.push(fn),
   };
 })();

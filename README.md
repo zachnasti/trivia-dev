@@ -8,7 +8,7 @@ It's an installable web app (PWA) that runs on Cloudflare Pages, with a D1 datab
 - **The app** (`public/`) is plain HTML, CSS and JavaScript, with no build step. It keeps all data on the device in IndexedDB, so it works offline. A service worker caches the app itself.
 - **Sync** (`public/store.js`): changes go into an outbox and are sent to `/api/sync` when online. Other devices' changes are pulled by timestamp. Each record is last-write-wins.
 - **The API** (`functions/api/`) runs as Cloudflare Pages Functions. A single `records` table stores JSON by kind (`questions`, `sets`, `players`, `cards`, `games`, `reviews`). The table is created automatically on the first request.
-- **Sign-in** is a shared family passphrase, stored in the `FAMILY_PASSPHRASE` secret. Each device asks for it once.
+- **Sign-in** goes through zhome (home.nalaspace.com): there's no zTrivia password. See "zhome" below.
 - **Starter deck**: if the database has never held questions, the first device to sync loads `public/starter.json` (100 questions).
 
 ## Long-term retention
@@ -121,10 +121,9 @@ How it works: `functions/api/room/[[path]].js` stores each room's state and even
 1. **D1 database:** go to Workers & Pages, then D1, then Create, and name it `family-trivia`.
 2. **Pages project:** go to Workers & Pages, then Create, then Pages, then Connect to Git, and pick this repo. Set the framework preset to None, leave the build command empty, and set the build output directory to `public`.
 3. **Settings, then Bindings:** add a D1 database binding with the variable name `DB` pointing to `family-trivia`.
-4. **Settings, then Variables and secrets:** add `FAMILY_PASSPHRASE` as a secret. Use a long phrase that's easy to remember.
-5. Redeploy from the Deployments tab, then open the site and enter the passphrase.
+4. **Secret:** run `set-trivia-sso.cmd` in zhome's folder. It sets `ZHOME_SSO_SECRET` in this project and in zhome.
+5. Redeploy from the Deployments tab, then open the site. It sends you to home.nalaspace.com to sign in.
 6. **Custom domains:** in the Pages project, add `virtue.nalaspace.com`. Because nalaspace.com's DNS is on the same Cloudflare account, the CNAME record and certificate are created for you (allow a few minutes).
-7. (Optional) Link to `https://virtue.nalaspace.com` from the nalaspace.com family site.
 
 After that, every push to `main` deploys automatically.
 
@@ -137,7 +136,7 @@ After that, every push to `main` deploys automatically.
 
 ```
 npm install
-npm run dev   # http://localhost:8788, passphrase: dev-passphrase
+npm run dev   # sign-in expects zhome running locally on :8788 with ZHOME_SSO_SECRET=dev-secret
 npm test      # answer matching and FSRS scheduler
 ```
 
@@ -147,8 +146,13 @@ On the Players tab, Download a backup saves everything as JSON. You can also exp
 
 ## zhome (home.nalaspace.com)
 
-The family site's **Virtue** page shows a zTrivia card: each player's flashcards due, cards learned and reviews this week, plus the last game, with buttons that open zTrivia.
+zTrivia has no login of its own. Everyone signs in with their zhome account, and zhome's Virtue page shows a zTrivia card (flashcards due per player, last game).
 
-- **Endpoint:** `GET /api/summary` (`functions/api/summary.js`) returns that summary as JSON. It needs the same `Authorization: Bearer <FAMILY_PASSPHRASE>` as the rest of `/api`, and it only reads.
-- **zhome side:** zhome's server calls it with its `TRIVIA_KEY` secret (set to the same value as `FAMILY_PASSPHRASE`) and the `TRIVIA_URL` variable (`https://virtue.nalaspace.com`). The passphrase never reaches the browser.
-- **Deep link:** `#flashcards/<player id>` opens flashcards with that player picked, so zhome's "Practice" buttons land on the right person.
+- **Sign-in round trip** (`functions/_middleware.js`, `lib/sso.js`, `functions/api/auth/`): a visitor without a session is sent to `/api/auth/start`, then to zhome's `/sso/ztrivia` (zhome asks them to log in if needed). zhome sends them back to `/api/auth/callback` with a 2-minute token signed with the shared `ZHOME_SSO_SECRET`; zTrivia swaps it for its own 30-day HttpOnly cookie, `zt_session`. Everything except the round trip, the manifest, icons and the service worker needs that cookie.
+- **Shared secret:** `ZHOME_SSO_SECRET` must be the same in both Cloudflare projects (`trivia-dev` and `zhome`). `set-trivia-sso.cmd` in zhome's folder makes one and sets it in both. Redeploy both afterwards. Optional variable `ZHOME_URL` (default `https://home.nalaspace.com`).
+- **Summary for zhome:** `GET /api/summary` (`functions/api/summary.js`) returns each player's due cards, learned cards and recent reviews plus the last game. zhome's server calls it with `Authorization: Bearer <ZHOME_SSO_SECRET>`.
+- **Who's signed in:** `GET /api/me` returns the zhome username.
+- **Deep link:** `#flashcards/<player id>` opens flashcards with that player picked.
+- **Signing out:** "Sign out this device" clears zTrivia's data and cookie on that device. While still signed in to zhome, the next visit signs straight back in.
+- **TV mode:** the Fire TV browser has to sign in to zhome once too.
+- `FAMILY_PASSPHRASE` is no longer used and can be deleted from the Cloudflare project.

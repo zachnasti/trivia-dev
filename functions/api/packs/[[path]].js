@@ -1,5 +1,5 @@
 // Family-only question sets (our trips and the places we went). They hold personal travel details,
-// so they live in private/packs (not public/) and are only served here, behind the passphrase check in /api/_middleware.js.
+// so they live in private/packs (not public/) and are only served here, behind the zhome sign-in check in functions/_middleware.js.
 //   GET /api/packs       -> index of the sets
 //   GET /api/packs/<id>  -> one set
 import index from '../../../private/packs/index.json';

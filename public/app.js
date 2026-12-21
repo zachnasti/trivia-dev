@@ -605,7 +605,7 @@ function saveGame(players,cat,diff,src='game'){if(!players.some(p=>p.total))retu
   for(const p of players){if(!pById(p.id))continue;const got=new Set(p.got||[]);
     for(const id of got)recordReview(p.id,id,2,true,src);
     for(const id of new Set(p.missed))if(!got.has(id))recordReview(p.id,id,0,false,src)}}
-async function rapi(method,path,body){const r=await fetch('/api/room'+path,{method,cache:'no-store',headers:{authorization:'Bearer '+(ls.get('ft-passphrase')||''),...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+async function rapi(method,path,body){const r=await fetch('/api/room'+path,{method,cache:'no-store',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Error '+r.status),{status:r.status});return j}
 const DEV=ls.get('ft-dev')||(()=>{const d=uid();ls.set('ft-dev',d);return d})();
 const IS_TV=/AFT|AFTM|AFTS|Silk\/.*TV|SMART-TV|SmartTV|BRAVIA|Android TV|GoogleTV|CrKey|Tizen|Web0S/i.test(navigator.userAgent);
@@ -814,14 +814,12 @@ function derive(){const M=Store.mem;
   const p={};for(const c of M.cards.values()){if(!c||!c.pid)continue;(p[c.pid]||(p[c.pid]={}))[c.qid]=c}
   if(S.D)p[S.D.pid]={...(p[S.D.pid]||{}),...S.D.cards};S.prog=p;
   S.games=[...M.games].map(([id,x])=>({...x,id})).sort((a,b)=>b.at-a.at).slice(0,200)}
-function showSync(st){const el=$('#sync');el.textContent=st.text+(st.pending&&st.state!=='syncing'?` · ${st.pending} waiting`:'');el.className='sync '+(st.state==='offline'?'off':st.state==='error'||st.state==='login'?'err':'')}
-function loginView(msg){document.body.innerHTML=`<div class="login"><form class="panel form" id="login"><h1 style="color:var(--ink)">zTrivia</h1>
-  <p class="mut" style="margin:0">Enter the family passphrase to join. You only need to do this once on each device.</p>
-  <label class="f">Family passphrase<input name="p" type="password" autocomplete="current-password" required autofocus></label>
-  <p id="lerr" class="small" style="color:var(--bad);margin:0">${esc(msg||'')}</p><button class="btn big pink">Join</button></form></div>`;
-  document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,err=document.getElementById('lerr');f.querySelector('button').disabled=true;err.textContent='Checking…';
-    try{if(await Store.login(f.p.value.trim()))location.reload();else{err.textContent='That passphrase is not right.';f.querySelector('button').disabled=false}}
-    catch(x){err.textContent=navigator.onLine?'Could not reach the server: '+x.message:'You are offline. Connect to the internet to join the first time.';f.querySelector('button').disabled=false}})}
+function showSync(st){const el=$('#sync');el.textContent=st.text+(st.pending&&st.state!=='syncing'?` · ${st.pending} waiting`:'');el.className='sync '+(st.state==='offline'?'off':st.state==='error'||st.state==='login'?'err':'');if(st.state==='login'){el.textContent='Signed out · tap to sign in';el.style.cursor='pointer';el.onclick=signIn}else{el.style.cursor='';el.onclick=null}}
+// No passwords here: zhome (home.nalaspace.com) signs people in and sends them back (functions/_middleware.js, lib/sso.js).
+// Mid-game, mid-drill or on the TV: don't yank the page away; the sync badge becomes a sign-in button instead.
+const busy=()=>!!(S.G||S.D||S.T||S.R||Crossword.active());
+function signIn(){location.replace('/api/auth/start?r='+encodeURIComponent('/'+location.hash))}
+function loginView(){if(!navigator.onLine){document.body.innerHTML=`<div class="login"><div class="panel form"><h1 style="color:var(--ink)">zTrivia</h1><p class="mut" style="margin:0">You're offline. Connect to the internet to sign in through home.nalaspace.com the first time.</p></div></div>`;addEventListener('online',signIn,{once:true});return}signIn()}
 /* Loads the starter deck into an empty bank, and replaces starter questions from an older deck version (the first deck had multiple choice). */
 const STARTER_V=3;
 async function seedStarter(){if(Store.status.state!=='ok')return;const Q=Store.mem.questions,empty=!Store.seen.questions.size;
@@ -857,9 +855,9 @@ function crosswordReview(pid,qid,ok){if(pById(pid)&&S.all.some(q=>q.id===qid))re
 window.ZT={get S(){return S},main,esc,pName,note,cats,setBar,setName,crosswordReview,Voice};
 
 (async()=>{await Store.load();
-  if(!Store.hasKey())return loginView();
+  try{localStorage.removeItem('ft-passphrase')}catch(e){} // left over from the old family passphrase
   derive();S.ready=true;route();
-  let last=0;Store.on(st=>{showSync(st);if(st.needsLogin&&st.state==='login'&&!Store.seen.players.size&&!Store.seen.questions.size)return loginView('Please sign in again.');
+  let last=0;Store.on(st=>{showSync(st);if(st.needsLogin&&st.state==='login'&&!busy())return loginView();
     derive();const now=Date.now();if(now-last>150){last=now;refresh()}else setTimeout(refresh,160)});
   await Store.sync();await seedStarter();await seedPacks();
   if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
