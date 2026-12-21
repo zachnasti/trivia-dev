@@ -1,8 +1,11 @@
 // Every request: only people signed in through zhome (or zhome's own server) get in. See lib/sso.js.
 import { COOKIE, readCookie, verify, same, secretOf } from '../lib/sso.js';
 
-// Needed before sign-in: the sign-in round trip itself, and what the browser fetches without cookies.
-const OPEN = (p) => p.startsWith('/api/auth/') || p === '/manifest.webmanifest' || p === '/sw.js' || p.startsWith('/icons/');
+// Open without sign-in: the sign-in round trip, and the app's own code (HTML, JS, CSS, icons, voice model).
+// The code must stay open so phones still running the old passphrase version can install the update:
+// its service worker downloads the new files without a session. The app then sends the person to
+// zhome itself (loginView in app.js). The family's data (/api/*) and the question packs stay behind sign-in.
+const OPEN = (p) => p.startsWith('/api/auth/') || (!p.startsWith('/api/') && !p.startsWith('/packs/'));
 
 export async function onRequest(ctx) {
   const { request, env, data } = ctx;
