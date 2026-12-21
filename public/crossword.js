@@ -17,6 +17,20 @@
     return { id: q.id, ans, clue: q.q, en: enumOf(q.a), a: q.a, alt: q.alt || [], note: q.note || '', cat: q.cat || '' };
   }
 
+  // Two answers can't share a grid when one's clue names the other ("Which wolf swallows Odin?" next to ODIN gives it away).
+  // Text becomes " WORD WORD " so a whole-word search is a plain substring search.
+  const words = s => ' ' + String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().split(/[^A-Z]+/).filter(Boolean).join(' ') + ' ';
+  const NAMES = new WeakMap();
+  function namesOf(w) {
+    let n = NAMES.get(w);
+    if (!n) {
+      n = { clue: words(w.clue), forms: [w.a, ...w.alt].map((f, i) => words(answerForm(f)).replace(/^ (THE|A|AN) /, ' ')).filter((f, i) => f.length > (i ? 5 : 4)) };
+      NAMES.set(w, n);
+    }
+    return n;
+  }
+  const clash = (x, y) => { const a = namesOf(x), b = namesOf(y); return a.forms.some(f => b.clue.includes(f)) || b.forms.some(f => a.clue.includes(f)) };
+
   function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296 } }
 
   // One attempt: place the longest words first, each new word must cross a word already in the grid,
@@ -25,7 +39,8 @@
     const cells = new Map(), byLetter = new Map(), placed = [];
     const K = (r, c) => r + ',' + c;
     let minR = 0, maxR = 0, minC = 0, maxC = 0, crossings = 0;
-    const order = cands.map(w => [w, w.ans.length + rand() * 5]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    // Random order (not longest-first): it packs more words into the grid, so big puzzles fill up.
+    const order = cands.map(w => [w, rand()]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
     function fits(w, r, c, dir) {
       const dr = dir === 'd' ? 1 : 0, dc = dir === 'a' ? 1 : 0, L = w.length, r2 = r + dr * (L - 1), c2 = c + dc * (L - 1);
       if (placed.length && (Math.max(maxR, r2) - Math.min(minR, r) + 1 > max || Math.max(maxC, c2) - Math.min(minC, c) + 1 > max)) return -1;
@@ -52,7 +67,7 @@
     const skipped = [];
     for (const w of order) {
       if (placed.length >= target) break;
-      if (w.ans.length > max) continue;
+      if (w.ans.length > max || placed.some(p => clash(w, p))) continue;
       if (!placed.length) { put(w, 0, 0, rand() < 0.5 ? 'a' : 'd'); continue }
       let best = null, bs = -Infinity;
       for (let i = 0; i < w.ans.length; i++) for (const cell of byLetter.get(w.ans[i]) || []) {
@@ -69,6 +84,7 @@
     // A second pass gives skipped words a chance to cross words placed after them.
     for (const w of skipped) {
       if (placed.length >= target) break;
+      if (placed.some(p => clash(w, p))) continue;
       let best = null, bs = -Infinity;
       for (let i = 0; i < w.ans.length; i++) for (const cell of byLetter.get(w.ans[i]) || []) {
         const dir = cell.a == null ? 'a' : cell.d == null ? 'd' : null; if (!dir) continue;
@@ -135,7 +151,7 @@
     return null;
   }
 
-  const core = { letters, enumOf, eligible, generate, command, spelled };
+  const core = { letters, enumOf, eligible, clash, generate, command, spelled };
   if (typeof module !== 'undefined') module.exports = core;
   if (typeof window === 'undefined') return;
 

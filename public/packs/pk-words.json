@@ -1,0 +1,732 @@
+{
+ "id": "pk-words",
+ "name": "Words & Wordplay",
+ "note": "Vocabulary, foreign phrases and word origins: classic crossword territory.",
+ "v": 1,
+ "questions": [
+  {
+   "id": "pk-words-001",
+   "q": "What is the word for an irrational fear of confined spaces?",
+   "a": "Claustrophobia",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": "From Latin claustrum, \"a shut-in place\"."
+  },
+  {
+   "id": "pk-words-002",
+   "q": "What is the word for a person who dislikes and distrusts humankind?",
+   "a": "Misanthrope",
+   "alt": [
+    "misanthropist"
+   ],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-003",
+   "q": "What is the word for government by the wealthy?",
+   "a": "Plutocracy",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": "From Greek ploutos, \"wealth\"."
+  },
+  {
+   "id": "pk-words-004",
+   "q": "What Greek word names the excessive pride that leads a tragic hero to downfall?",
+   "a": "Hubris",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-005",
+   "q": "What is the word for a speech in which a character alone on stage speaks their thoughts aloud?",
+   "a": "Soliloquy",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": "Hamlet's \"To be, or not to be\" is the most famous."
+  },
+  {
+   "id": "pk-words-006",
+   "q": "What adjective describes something that lasts a very short time?",
+   "a": "Ephemeral",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": "From Greek ephemeros, \"lasting a day\"."
+  },
+  {
+   "id": "pk-words-007",
+   "q": "What is the word for a word that means the opposite of another?",
+   "a": "Antonym",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-008",
+   "q": "What is the word for an extreme fear of spiders?",
+   "a": "Arachnophobia",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": "Arachne was turned into a spider by Athena."
+  },
+  {
+   "id": "pk-words-009",
+   "q": "What is the word for a false name used by an author?",
+   "a": "Pseudonym",
+   "alt": [
+    "pen name",
+    "nom de plume"
+   ],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-010",
+   "q": "What is the word for the study of the origins of words?",
+   "a": "Etymology",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": "Not entomology, the study of insects."
+  },
+  {
+   "id": "pk-words-011",
+   "q": "What is the word for a word that imitates the sound it names, like buzz or sizzle?",
+   "a": "Onomatopoeia",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-012",
+   "q": "What is the word for rule by a small group of people?",
+   "a": "Oligarchy",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-013",
+   "q": "What adjective, from a character in Voltaire's Candide, describes naive, unshakeable optimism?",
+   "a": "Panglossian",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 3,
+   "tags": [],
+   "note": "Dr Pangloss teaches that all is for the best in the best of all possible worlds."
+  },
+  {
+   "id": "pk-words-014",
+   "q": "What word for an imaginary perfect society did Thomas More coin in 1516?",
+   "a": "Utopia",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": "It puns on Greek \"no place\" and \"good place\"."
+  },
+  {
+   "id": "pk-words-015",
+   "q": "What is the word for a long, angry speech of criticism?",
+   "a": "Tirade",
+   "alt": [
+    "diatribe",
+    "harangue"
+   ],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-016",
+   "q": "What is the formal word for a sleepwalker?",
+   "a": "Somnambulist",
+   "alt": [
+    "somnambulant"
+   ],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-017",
+   "q": "What German word means the spirit of the age?",
+   "a": "Zeitgeist",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-018",
+   "q": "What German word means pleasure taken in someone else's misfortune?",
+   "a": "Schadenfreude",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": "Literally \"harm-joy\"."
+  },
+  {
+   "id": "pk-words-019",
+   "q": "What French phrase names the feeling that you have already lived through the present moment?",
+   "a": "Déjà vu",
+   "alt": [
+    "deja vu"
+   ],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": "Literally \"already seen\"."
+  },
+  {
+   "id": "pk-words-020",
+   "q": "What Latin phrase means \"in good faith\", or genuine?",
+   "a": "Bona fide",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-021",
+   "q": "What Latin phrase means \"the other way around\"?",
+   "a": "Vice versa",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-022",
+   "q": "What French phrase means a thing already done that cannot be reversed?",
+   "a": "Fait accompli",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-023",
+   "q": "What Latin phrase, meaning \"for this\", describes something improvised for one purpose?",
+   "a": "Ad hoc",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-024",
+   "q": "What Italian phrase means \"the sweetness of doing nothing\"?",
+   "a": "Dolce far niente",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 3,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-025",
+   "q": "What Latin phrase, meaning \"scraped tablet\", names the idea that the mind starts out blank?",
+   "a": "Tabula rasa",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 2,
+   "tags": [],
+   "note": "Associated with John Locke."
+  },
+  {
+   "id": "pk-words-026",
+   "q": "What Yiddish word means shameless audacity?",
+   "a": "Chutzpah",
+   "alt": [
+    "chutzpa",
+    "hutzpah"
+   ],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-027",
+   "q": "What Japanese word names the art of paper folding?",
+   "a": "Origami",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-028",
+   "q": "What German word means a strong desire to travel?",
+   "a": "Wanderlust",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-029",
+   "q": "What French phrase means a cheerful enjoyment of life?",
+   "a": "Joie de vivre",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-030",
+   "q": "What Latin phrase means the existing state of affairs?",
+   "a": "Status quo",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-031",
+   "q": "What Latin phrase means \"let the buyer beware\"?",
+   "a": "Caveat emptor",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-032",
+   "q": "What Latin phrase, meaning \"something for something\", describes an exchange of favours?",
+   "a": "Quid pro quo",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-033",
+   "q": "What word for refusing to deal with someone comes from an Irish land agent shunned by his community in 1880?",
+   "a": "Boycott",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": "Captain Charles Boycott, in County Mayo."
+  },
+  {
+   "id": "pk-words-034",
+   "q": "What word for an independent-minded rebel comes from a Texas rancher who didn't brand his calves?",
+   "a": "Maverick",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": "Samuel Maverick."
+  },
+  {
+   "id": "pk-words-035",
+   "q": "What word for wanton destruction of property comes from a Germanic people who sacked Rome in AD 455?",
+   "a": "Vandalism",
+   "alt": [
+    "vandal",
+    "vandals"
+   ],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-036",
+   "q": "What word for aggressive, excessive patriotism comes from a legendary French soldier, Nicolas Chauvin?",
+   "a": "Chauvinism",
+   "alt": [
+    "chauvinist"
+   ],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-037",
+   "q": "What word for an overwhelming, unstoppable force comes from the temple chariot of the Hindu god Jagannath?",
+   "a": "Juggernaut",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-038",
+   "q": "What word for a trusted adviser comes from the friend Odysseus left to guide his son?",
+   "a": "Mentor",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 1,
+   "tags": [],
+   "note": "In the Odyssey, Athena often takes Mentor's form."
+  },
+  {
+   "id": "pk-words-039",
+   "q": "What word for sudden overwhelming fear comes from the Greek god of shepherds and the wild?",
+   "a": "Panic",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 1,
+   "tags": [],
+   "note": "The god Pan."
+  },
+  {
+   "id": "pk-words-040",
+   "q": "What adjective for something tiny comes from an island in Gulliver's Travels?",
+   "a": "Lilliputian",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-041",
+   "q": "What word for a person obsessed with themselves comes from a youth in Greek myth who fell in love with his reflection?",
+   "a": "Narcissist",
+   "alt": [
+    "narcissism"
+   ],
+   "cat": "Word Origins",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-042",
+   "q": "What long-distance race takes its name from a Greek battlefield of 490 BC?",
+   "a": "Marathon",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-043",
+   "q": "What word for a traitor who collaborates with an occupying enemy comes from a Norwegian wartime leader?",
+   "a": "Quisling",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": "Vidkun Quisling, who led Norway's puppet government under the Nazis."
+  },
+  {
+   "id": "pk-words-044",
+   "q": "What word for a dark outline against a light background comes from an 18th-century French finance minister?",
+   "a": "Silhouette",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 3,
+   "tags": [],
+   "note": "Étienne de Silhouette, known for his austerity."
+  },
+  {
+   "id": "pk-words-045",
+   "q": "What is the word for a lover and connoisseur of wine?",
+   "a": "Oenophile",
+   "alt": [
+    "enophile"
+   ],
+   "cat": "Vocabulary",
+   "diff": 3,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-046",
+   "q": "What word names a long narrative poem about heroic deeds?",
+   "a": "Epic",
+   "alt": [
+    "epic poem"
+   ],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-047",
+   "q": "What is the word for a statement accepted as true without proof, as a starting point for reasoning?",
+   "a": "Axiom",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-048",
+   "q": "What is the word for a newly coined word or expression?",
+   "a": "Neologism",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-049",
+   "q": "What is the word for words that sound alike but differ in meaning, like pair and pear?",
+   "a": "Homophone",
+   "alt": [
+    "homophones"
+   ],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-050",
+   "q": "What is the word for a mild expression used in place of a blunt one, like \"passed away\"?",
+   "a": "Euphemism",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-051",
+   "q": "What is the word for a phrase that combines contradictory terms, like \"deafening silence\"?",
+   "a": "Oxymoron",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": "From Greek for \"sharp-dull\"."
+  },
+  {
+   "id": "pk-words-052",
+   "q": "What is the word for a word formed by rearranging the letters of another, like listen and silent?",
+   "a": "Anagram",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-053",
+   "q": "What Japanese verse form has three lines of five, seven and five syllables?",
+   "a": "Haiku",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-054",
+   "q": "What adjective means happening every two years?",
+   "a": "Biennial",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": "Not biannual, which means twice a year."
+  },
+  {
+   "id": "pk-words-055",
+   "q": "What is the word for an extreme fear of heights?",
+   "a": "Acrophobia",
+   "alt": [],
+   "cat": "Vocabulary",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-056",
+   "q": "What word for a cure-all comes from the Greek goddess of universal remedy?",
+   "a": "Panacea",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-057",
+   "q": "What word for a long, eventful journey comes from Homer's epic?",
+   "a": "Odyssey",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-058",
+   "q": "What phrase for a hidden threat inside a harmless-looking gift comes from the fall of Troy?",
+   "a": "Trojan horse",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 1,
+   "tags": [],
+   "note": "Also the name for a type of malicious software."
+  },
+  {
+   "id": "pk-words-059",
+   "q": "What adjective for wildly impractical idealism comes from a Spanish knight-errant?",
+   "a": "Quixotic",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-060",
+   "q": "What word for a long-standing, unbeatable rival comes from the Greek goddess of retribution?",
+   "a": "Nemesis",
+   "alt": [],
+   "cat": "Word Origins",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-061",
+   "q": "What verb meaning to tease with something just out of reach comes from a king punished in the underworld?",
+   "a": "Tantalize",
+   "alt": [
+    "tantalise"
+   ],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": "Tantalus stood in water that drained away whenever he stooped to drink."
+  },
+  {
+   "id": "pk-words-062",
+   "q": "What verb meaning to shock into action comes from an Italian scientist who made frogs' legs twitch with electricity?",
+   "a": "Galvanize",
+   "alt": [
+    "galvanise"
+   ],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": "Luigi Galvani."
+  },
+  {
+   "id": "pk-words-063",
+   "q": "What word for a wild frenzy comes from Norse warriors said to fight in bearskin shirts?",
+   "a": "Berserk",
+   "alt": [
+    "berserker"
+   ],
+   "cat": "Word Origins",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-064",
+   "q": "What Spanish word names an afternoon nap?",
+   "a": "Siesta",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": "From Latin sexta hora, \"the sixth hour\"."
+  },
+  {
+   "id": "pk-words-065",
+   "q": "What Russian word names a country house or cottage?",
+   "a": "Dacha",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-066",
+   "q": "What Hawaiian word means both hello and goodbye?",
+   "a": "Aloha",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-067",
+   "q": "What Sanskrit word names the moral force of a person's actions that shapes their future?",
+   "a": "Karma",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 1,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-068",
+   "q": "What Latin word, meaning \"elsewhere\", names a defence that you were somewhere else at the time of a crime?",
+   "a": "Alibi",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 2,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "pk-words-069",
+   "q": "What Japanese word names sudden enlightenment in Zen Buddhism?",
+   "a": "Satori",
+   "alt": [],
+   "cat": "Foreign Phrases",
+   "diff": 3,
+   "tags": [],
+   "note": ""
+  }
+ ]
+}
